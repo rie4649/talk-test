@@ -2391,7 +2391,7 @@ var qrcode = function() {
 </script>
 <script src="config.js"></script>
 <script type="module">
-const APP='関根商店', VER='版 12/24-2';
+const SLOW='つながるのに時間がかかっています', APP='関根商店', VER='版 12/25-1';
 const CFG=window.TALK_CONFIG||{};
 const NOSET=!CFG.apiKey;
 const PAGE=30, FB='https://www.gstatic.com/firebasejs/13.5.1/';
@@ -2437,8 +2437,11 @@ async function cloud(){
     un.push(F.onSnapshot(F.query(col('rooms'),F.where('members','array-contains',me)),q=>{S.rooms=q.docs.map(d=>{const x=at(d);return{...x,id:d.id,lt:ms(x.last?.at)||ms(x.at)}});draw();api.mark()},lost));
   }
   const stop=()=>{un.forEach(f=>f());un=[];started=false};
-  F.onSnapshot(doc('members',me),d=>{ S.ready=true;
-    if(d.metadata.fromCache&&!d.exists()&&navigator.onLine)S.ready=false;
+  /* 手元の控えに「登録なし」と残っていると、確かめが終わった知らせが来ない。知らせも受け取る形にする */
+  let sig;const slow=setTimeout(()=>{if(!S.ready){S.err=SLOW;draw()}},12000);
+  F.onSnapshot(doc('members',me),{includeMetadataChanges:true},d=>{
+    if(!S.ready&&d.metadata.fromCache&&!d.exists()&&navigator.onLine)return;
+    const g=JSON.stringify(d.data()||0);if(S.ready&&g===sig)return;sig=g;S.ready=true;clearTimeout(slow);if(S.err===SLOW)S.err='';
     S.me=d.exists()?{...d.data(),id:me}:null;if(S.me&&!staff())S.members={[me]:S.me};
     if(S.me?.status==='ok')begin(); else stop();
     draw()},lost);
@@ -2491,7 +2494,7 @@ function draw(){
   if(['join','setup','pick'].includes(k)&&!fresh)return;
   if(k.startsWith('room:'))return room(fresh);
   const y=fresh?0:$('main')?.scrollTop||0;
-  if(k==='load')app.innerHTML=head(APP)+`<main class="emp">${S.err?esc(S.err):'読み込み中です'}</main>`;
+  if(k==='load')app.innerHTML=head(APP)+`<main class="emp">${S.err?esc(S.err)+'<br><br><button class="big" onclick="location.reload()">開き直す</button>':'読み込み中です'}</main>`;
   else if(k==='join')app.innerHTML=join();
   else if(k==='setup')app.innerHTML=head('管理者の最初の登録',{back:'nosetup'})+`<main class="pad"><label class="f">名前<input id="nm" maxlength="20" autocomplete="name"></label><label class="f">管理者の合言葉<input id="cd" autocomplete="off" autocapitalize="off"></label><button class="big" data-a="first">登録する</button></main>`;
   else if(k==='wait')app.innerHTML=head(APP)+(S.me.status==='wait'?`<main class="pad"><b style="font-size:24px">許可を待っています</b><div class="box">管理者が許可すると、自動で使えるようになります。この画面は閉じてもかまいません。</div></main>`:`<main class="pad"><b style="font-size:24px">今は使えません</b><div class="box">もう一度使うときは、管理者に伝えてください。</div></main>`);
@@ -2557,7 +2560,7 @@ async function act(a,v,el){
     case'chk':S.pick.ids.has(v)?S.pick.ids.delete(v):S.pick.ids.add(v);return el.setAttribute('aria-checked',S.pick.ids.has(v));
     case'savepick':{const n=$('#gn').value.trim(),p=S.pick;if(!n)return toast('グループの名前を入れてください');if(!p.ids.size)return toast('入れる人を選んでください');el.disabled=true;try{if(p.id){await api.saveGroup(p.id,n,[S.uid,...p.ids]);go(p.id)}else go(await api.group(n,[...p.ids]))}catch(e){el.disabled=false;fail(e)}return}
     case'direct':{const id=await api.direct(v);push();return go(id)}
-    case'invite':return sheet(`<b style="font-size:20px">誰を招待しますか？</b><button class="big" data-a="inv2" data-v="staff">社員</button><button class="big w" data-a="inv2" data-v="out">外注さん</button><small>外注さんには、入れたグループの会話だけが見えます。社員の一覧は見えません。</small>${shut}`);
+    case'invite':return sheet(`<b style="font-size:20px">誰を招待しますか？</b><button class="big" data-a="inv2" data-v="staff">社員</button>${shut}`);
     case'inv2':{const c=await api.invite(v),u=location.href.split('#')[0]+'#i='+c,q=qrcode(0,'M');q.addData(u);q.make();S.link=u;return sheet(`<b style="font-size:20px">${KIND[v]}用の招待</b><div class="qr">${q.createSvgTag({scalable:true,margin:2})}</div><div style="text-align:center">スマホのカメラで読み取ってもらう<br><b>3日間だけ使えます</b></div><button class="big" data-a="share">招待を送る</button>${shut}`)}
     case'share':try{navigator.share?await navigator.share({title:APP,text:APP+'の会話アプリへの招待です',url:S.link}):(await navigator.clipboard.writeText(S.link),toast('招待の住所を写しました。貼り付けて送れます'))}catch{}return;
     case'judge':{const m=S.members[v],o=m.status==='out';return sheet(`<b style="font-size:22px">${esc(m.name)}</b><small>${KIND[m.kind]}・${esc(m.os)}</small><div>${o?'もう一度使えるようにしますか？':'知っている仲間にまちがいありませんか？ 知らない名前なら断ってください。'}</div><button class="big" data-a="yes" data-v="${v}">${o?'使えるようにする':'許可する'}</button>${o?'':`<button class="big w" data-a="no" data-v="${v}">断る</button>`}${shut}`)}
