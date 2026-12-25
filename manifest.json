@@ -1,1 +1,1 @@
-{"name": "関根商店", "short_name": "関根商店", "lang": "ja", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#ffc800", "icons": [{"src": "icon2.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
+{"id": "./index.html", "name": "関根商店", "short_name": "関根商店", "lang": "ja", "start_url": "./index.html", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#ffffff", "icons": [{"src": "icon3.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}

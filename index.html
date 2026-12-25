@@ -4,86 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffc800">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="関根商店">
-<link rel="apple-touch-icon" href="icon2.png">
-<link rel="icon" href="icon2.png">
+<link rel="apple-touch-icon" href="icon3.png">
+<link rel="icon" href="icon3.png">
 <title>関根商店</title>
 <style>
-:root{color-scheme:light;--n:#111111;--h:#ffc800;--g:#f3f5f8;--l:#d5dce5;--s:#55606e;--t:#17212e}
+:root{color-scheme:light;--c:#1463d8;--t:#17212e;--s:#55606e;--l:#e3e7eb;--g:#f1f5fb;--z:1}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--h);color:var(--t);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;font-size:17px;line-height:1.5}
+html,body{margin:0;height:100%;background:#fff;color:var(--t);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid #7fa3d1;outline-offset:2px}
 [hidden]{display:none!important}
-#app{height:100dvh;max-width:640px;margin:0 auto;background:#fff;display:flex;flex-direction:column;overflow:hidden}
-header{background:var(--h);color:#111;display:flex;align-items:center;gap:6px;min-height:68px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
-header h1{margin:0;font-size:21px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-header .c{flex:1;min-width:0;padding-left:2px}
-header small{font-size:13px;display:block}
-.hb{min-height:44px;padding:0 14px;border:1px solid #111;border-radius:22px;background:none;color:#111;flex:none;font-size:15px;font-weight:700;white-space:nowrap}
-.bk{width:44px;height:44px;margin-left:-10px;border:0;background:none;color:#111;padding:9px}
-.bar{padding:8px 16px;background:#e4e9f0;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#app{zoom:var(--z);height:calc(100dvh / var(--z));max-width:600px;margin:0 auto;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:8px;min-height:58px;padding:calc(10px + env(safe-area-inset-top)) 16px 8px;flex:none}
+header h1{margin:0;flex:1;min-width:0;font-size:26px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header.b h1{font-size:21px}
+.ib{width:44px;height:44px;flex:none;border:0;background:none;padding:8px;color:var(--t)}
+.ib:first-child{margin-left:-10px}.ib:last-child{margin-right:-8px}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;width:28px;height:28px}
+.tx{border:0;background:none;color:var(--c);font-weight:700;min-height:44px;padding:0 6px;font-size:18px;white-space:nowrap}
+.sr{flex:none;margin:0 16px 6px;min-height:44px;border-radius:22px;background:#f1f3f5;display:flex;align-items:center;gap:8px;padding:0 16px;color:var(--s)}
+.sr svg{width:20px;height:20px;flex:none}
+.sr input{flex:1;min-width:0;border:0;background:none;height:44px;font-size:16px;outline:0}
+.sr:focus-within{outline:2px solid var(--c)}
 main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.pad{padding:20px 16px 32px;display:flex;flex-direction:column;gap:18px}
-h2{margin:0;padding:14px 16px 4px;font-size:14px;font-weight:500;color:var(--s)}
-.pad h2{padding:0}
-.row{display:flex;align-items:center;gap:14px;width:100%;min-height:74px;padding:10px 16px;border:0;background:none;text-align:left}
-.row:active{background:var(--g)}
-.av{width:50px;height:50px;flex:none;border-radius:25px;background:var(--l);color:var(--n);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700}
-.av.g{border-radius:14px}
+h2{margin:0;padding:12px 16px 4px;font-size:14px;font-weight:500;color:var(--s)}
+.row{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:7px 16px;border:0;background:none;text-align:left}
+.row:active,.li:active{background:var(--g)}
+.av{width:52px;height:52px;flex:none;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.12;font-weight:700}
+.av.g{background:#17212e}.av.off{background:#e6eaee;color:var(--t)}
 .rm{flex:1;min-width:0;display:flex;flex-direction:column}
 .rm b,.rm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rm span{font-size:15px;color:var(--s)}
-.rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-height:46px;font-size:13px;color:var(--s)}
-.n{min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--n);color:#fff;font-size:14px;font-weight:700;line-height:24px;text-align:center}
-nav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-top:1px solid var(--l);padding:4px 8px calc(6px + env(safe-area-inset-bottom))}
-nav button{min-height:58px;border:0;background:none;color:var(--s);font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
-nav button[aria-current=page]{color:var(--n);font-weight:700}
-nav .n{position:absolute;top:2px;left:calc(50% + 8px)}
-svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
-.big{min-height:58px;padding:0 20px;border:1px solid var(--n);border-radius:14px;background:var(--n);color:#fff;font-size:18px;font-weight:700;width:100%}
-.big.w{background:#fff;color:var(--n)}
-header .lg{width:min(100%,236px);height:auto;fill:#111;stroke:none}header.top{min-height:104px}header.top b{display:block;margin-top:5px;font-size:16px;letter-spacing:.2em;line-height:1.2}
-@media(display-mode:standalone){header{padding-top:calc(18px + env(safe-area-inset-top))}}
-@media(min-width:641px){html,body{background:var(--g)}}
-.big:disabled{background:#8a95a3;border-color:#8a95a3}
-label.f{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:500}
-label.f input{height:54px;padding:0 16px;border:1px solid #8a95a3;border-radius:12px;background:#fff;font-size:18px;font-weight:400;width:100%}
-.box{padding:16px 18px;border-radius:14px;background:var(--g)}
-.err{color:#9b1c1c;font-weight:700}
-.ck{width:28px;height:28px;flex:none;border:1.5px solid #8a95a3;border-radius:14px;color:#fff;padding:3px}
-[aria-checked=true] .ck{background:var(--n);border-color:var(--n)}
-.ck svg{width:19px;height:19px;stroke-width:3}
-#log{background:var(--g);padding:16px;display:flex;flex-direction:column;gap:14px}
+.rm b{font-size:18px}.rm span{font-size:15px;color:var(--s)}
+.rt{align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;gap:5px;padding-top:5px;font-size:13px;color:var(--s)}
+.n{min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--c);color:#fff;font-size:14px;font-weight:700;line-height:24px;text-align:center}
+.mine{border-bottom:1px solid var(--l);padding-bottom:14px;padding-top:8px}.mine b{font-size:21px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--l);padding:4px 12px calc(4px + env(safe-area-inset-bottom));flex:none}
+nav button{min-height:56px;border:0;background:none;color:var(--s);font-size:13px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative}
+nav button[aria-current=page]{color:var(--c);font-weight:700}
+nav .n{position:absolute;top:0;left:calc(50% + 6px)}
+.pad{padding:12px 24px 32px;display:flex;flex-direction:column;gap:18px}
+.mid{justify-content:center;align-items:center;text-align:center;min-height:100%}
+.pad>*{flex:none}
+.big{min-height:58px;padding:8px 20px;border:1px solid var(--c);border-radius:14px;background:var(--c);color:#fff;font-size:18px;font-weight:700;width:100%}
+.big.w{background:#fff;color:var(--c)}.big.r{background:#fff;color:#b3261e;border-color:#b3261e}.big.p{border-color:transparent;background:none;color:#45505e;font-weight:500}
+.big:disabled{opacity:.5}
+.ft{padding:10px 24px calc(24px + env(safe-area-inset-bottom));flex:none}
+.h{font-size:25px;line-height:1.45;font-weight:700}
+.sub{color:#45505e;font-size:16px;line-height:1.75;word-break:auto-phrase}.box,.h{word-break:auto-phrase}
+label.f{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:500}
+.in{height:60px;padding:0 18px;border:1px solid #8b95a1;border-radius:14px;background:#fff;font-size:24px;font-weight:700;width:100%}
+.box{padding:16px 18px;border-radius:16px;background:var(--g);line-height:1.8;font-size:16px}
+.req{margin:4px 14px 10px;padding:14px;border-radius:16px;background:var(--g);display:flex;flex-direction:column;gap:12px}
+.req>div{display:flex;align-items:center;gap:12px}.req .bt{justify-content:flex-end;gap:10px}
+.req .rm span{white-space:normal}
+.sm{min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--c);color:#fff;font-size:16px;font-weight:700}
+.sm.q{background:none;color:#45505e;font-weight:500;padding:0 10px}
+.li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;width:calc(100% - 32px);margin:0 16px;padding:0;border:0;border-bottom:1px solid var(--l);background:none;font-size:18px;text-align:left}
+.li span{font-size:16px;color:var(--s)}
+.ck{width:28px;height:28px;flex:none;border:1px solid #8b95a1;border-radius:50%;color:#fff;padding:3px}
+[aria-checked=true] .ck{background:var(--c);border-color:var(--c)}
+.ck svg{width:20px;height:20px;stroke-width:3}
+dialog{border:0;border-radius:20px;padding:24px;width:min(92vw,420px);max-height:86dvh;color:var(--t);background:#fff}
+dialog::backdrop{background:rgba(23,33,46,.42)}
+dialog .st{display:flex;flex-direction:column;gap:12px;zoom:var(--z)}
+dialog.bs{width:100%;max-width:600px;margin:auto auto 0;border-radius:24px 24px 0 0;padding:26px 16px calc(34px + env(safe-area-inset-bottom))}
+.mn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mn button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:15px;font-weight:700;padding:0;white-space:nowrap}
+.mn i{width:68px;height:68px;border:1px solid var(--c);border-radius:50%;color:var(--c);display:flex;align-items:center;justify-content:center}
+.qr{width:min(64vw,250px);margin:0 auto}.qr svg{width:100%;height:auto;stroke:none}
+.emp{padding:70px 28px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#17212e;color:#fff;padding:12px 20px;border-radius:22px;font-size:16px;width:max-content;max-width:88vw;z-index:9;text-align:center;text-wrap:balance}
+.lg{width:230px;height:auto;fill:#0b1a33;stroke:none}
+.lgo{padding:calc(26px + env(safe-area-inset-top)) 24px 6px;flex:none}.lgo b{display:block;margin-top:6px;font-size:15px;letter-spacing:.22em}
+ol,ul{margin:0;padding-left:1.4em}li+li{margin-top:6px}
+@media(display-mode:standalone){header{padding-top:calc(16px + env(safe-area-inset-top))}}
+@media(min-width:601px){html,body{background:#eef1f4}}
+#log{background:#e8edf3;padding:14px 12px;display:flex;flex-direction:column;gap:12px}
 #log>:first-child{margin-top:auto}
 .day{align-self:center;font-size:13px;color:var(--s)}
-.m{display:flex;flex-direction:column;align-items:flex-start;gap:3px;max-width:82%}
-.m small{font-size:13px;color:var(--s)}
-.m.me{align-self:flex-end;align-items:flex-end}
-.b{padding:10px 15px;border:0;border-radius:4px 16px 16px 16px;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
-.me .b{background:var(--n);color:#fff;border-radius:16px 4px 16px 16px}
-.b.x{background:none;border:1px solid var(--l);color:var(--s);font-size:15px}
-.ph{padding:0;border:0;background:none;border-radius:14px;overflow:hidden;line-height:0}
-.ph img{display:block;max-width:240px;max-height:260px;min-width:90px;min-height:60px;object-fit:cover}
-.lk{border:0;background:none;padding:8px 0;margin:-6px 0;font-size:13px;color:var(--n);text-decoration:underline}
-.cp{display:flex;align-items:flex-end;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--l)}
-.cp textarea{flex:1;min-width:0;min-height:48px;max-height:130px;padding:11px 16px;border:1px solid #8a95a3;border-radius:24px;resize:none;line-height:1.4;background:#fff}
-.cp .ib{width:48px;height:48px;flex:none;padding:10px;border:0;border-radius:24px;background:none;color:var(--n)}
-.cp .ib.s{background:var(--n);color:#fff}
-dialog{border:0;border-radius:18px;padding:22px;width:min(92vw,420px);max-height:86dvh;color:var(--t)}
-dialog::backdrop{background:rgba(15,25,40,.55)}
-dialog .st{display:flex;flex-direction:column;gap:12px}
+.m{display:flex;align-items:flex-end;gap:6px;max-width:100%}
+.m.me{flex-direction:row-reverse}
+.m .av{align-self:flex-start;border:0;padding:0}
+.wr{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;max-width:72%}
+.wr>small{font-size:13px;color:#3f4a56}
+.b{padding:9px 14px;border:0;border-radius:18px;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;font-size:17px;max-width:100%}
+.me .b{background:var(--c);color:#fff}
+.b.x{background:none!important;color:var(--s)!important;font-size:14px;padding:4px}
+.tm{flex:none;border:0;background:none;padding:0;font-size:12px;line-height:1.4;color:var(--s);text-align:left}.me .tm{text-align:right}
+.ph{padding:0;border:0;background:none;border-radius:16px;overflow:hidden;line-height:0}
+.ph img{display:block;max-width:220px;max-height:260px;min-width:90px;min-height:60px;object-fit:cover}
+.cp{display:flex;align-items:flex-end;gap:4px;padding:8px 8px calc(10px + env(safe-area-inset-bottom));flex:none}
+.cp textarea{flex:1;min-width:0;min-height:44px;max-height:130px;padding:9px 16px;border:0;border-radius:22px;resize:none;line-height:1.5;background:#f1f3f5}
+.cp .ib{margin:0}.cp .s{color:var(--c)}
 dialog.pic{padding:0;background:#000;width:auto;max-width:98vw}
-dialog.pic img{display:block;max-width:98vw;max-height:80dvh;margin:auto}
+dialog.pic img{display:block;max-width:98vw;max-height:78dvh;margin:auto}
 dialog.pic .big{border-radius:0}
-.qr{display:block;width:min(64vw,240px);margin:0 auto}
-.qr svg{width:100%;height:auto;stroke:none}
-.emp{padding:40px 24px;text-align:center;color:var(--s)}
-ol,ul{margin:0;padding-left:1.3em}li+li{margin-top:6px}
-#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#17212e;color:#fff;padding:12px 20px;border-radius:24px;font-size:15px;max-width:90vw;z-index:9}
+.cam{position:relative;flex:1;min-height:260px;max-height:430px;margin:4px 24px 0;border-radius:24px;overflow:hidden;background:#2b3441;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam svg{position:relative;width:62%;height:auto;stroke-width:.5}.cam p{position:absolute;padding:0 30px;margin:0}
+.cl{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px}
+.cl button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;padding:0}
+.cl i{width:58px;height:58px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center}
+.cl [aria-checked=false] svg{visibility:hidden}
 </style>
 </head>
 <body>
@@ -91,2504 +117,278 @@ ol,ul{margin:0;padding-left:1.3em}li+li{margin-top:6px}
 <div id="toast" role="status" hidden></div>
 <dialog id="dlg"></dialog>
 <input id="file" type="file" accept="image/*" hidden aria-label="写真を選ぶ">
-<script>//---------------------------------------------------------------------
-//
-// QR Code Generator for JavaScript
-//
-// Copyright (c) 2009 Kazuhiko Arase
-//
-// URL: http://www.d-project.com/
-//
-// Licensed under the MIT license:
-//  http://www.opensource.org/licenses/mit-license.php
-//
-// The word 'QR Code' is registered trademark of
-// DENSO WAVE INCORPORATED
-//  http://www.denso-wave.com/qrcode/faqpatent-e.html
-//
-//---------------------------------------------------------------------
-
-var qrcode = function() {
-
-  //---------------------------------------------------------------------
-  // qrcode
-  //---------------------------------------------------------------------
-
-  /**
-   * qrcode
-   * @param typeNumber 1 to 40
-   * @param errorCorrectionLevel 'L','M','Q','H'
-   */
-  var qrcode = function(typeNumber, errorCorrectionLevel) {
-
-    var PAD0 = 0xEC;
-    var PAD1 = 0x11;
-
-    var _typeNumber = typeNumber;
-    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
-    var _modules = null;
-    var _moduleCount = 0;
-    var _dataCache = null;
-    var _dataList = [];
-
-    var _this = {};
-
-    var makeImpl = function(test, maskPattern) {
-
-      _moduleCount = _typeNumber * 4 + 17;
-      _modules = function(moduleCount) {
-        var modules = new Array(moduleCount);
-        for (var row = 0; row < moduleCount; row += 1) {
-          modules[row] = new Array(moduleCount);
-          for (var col = 0; col < moduleCount; col += 1) {
-            modules[row][col] = null;
-          }
-        }
-        return modules;
-      }(_moduleCount);
-
-      setupPositionProbePattern(0, 0);
-      setupPositionProbePattern(_moduleCount - 7, 0);
-      setupPositionProbePattern(0, _moduleCount - 7);
-      setupPositionAdjustPattern();
-      setupTimingPattern();
-      setupTypeInfo(test, maskPattern);
-
-      if (_typeNumber >= 7) {
-        setupTypeNumber(test);
-      }
-
-      if (_dataCache == null) {
-        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
-      }
-
-      mapData(_dataCache, maskPattern);
-    };
-
-    var setupPositionProbePattern = function(row, col) {
-
-      for (var r = -1; r <= 7; r += 1) {
-
-        if (row + r <= -1 || _moduleCount <= row + r) continue;
-
-        for (var c = -1; c <= 7; c += 1) {
-
-          if (col + c <= -1 || _moduleCount <= col + c) continue;
-
-          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
-              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
-              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
-            _modules[row + r][col + c] = true;
-          } else {
-            _modules[row + r][col + c] = false;
-          }
-        }
-      }
-    };
-
-    var getBestMaskPattern = function() {
-
-      var minLostPoint = 0;
-      var pattern = 0;
-
-      for (var i = 0; i < 8; i += 1) {
-
-        makeImpl(true, i);
-
-        var lostPoint = QRUtil.getLostPoint(_this);
-
-        if (i == 0 || minLostPoint > lostPoint) {
-          minLostPoint = lostPoint;
-          pattern = i;
-        }
-      }
-
-      return pattern;
-    };
-
-    var setupTimingPattern = function() {
-
-      for (var r = 8; r < _moduleCount - 8; r += 1) {
-        if (_modules[r][6] != null) {
-          continue;
-        }
-        _modules[r][6] = (r % 2 == 0);
-      }
-
-      for (var c = 8; c < _moduleCount - 8; c += 1) {
-        if (_modules[6][c] != null) {
-          continue;
-        }
-        _modules[6][c] = (c % 2 == 0);
-      }
-    };
-
-    var setupPositionAdjustPattern = function() {
-
-      var pos = QRUtil.getPatternPosition(_typeNumber);
-
-      for (var i = 0; i < pos.length; i += 1) {
-
-        for (var j = 0; j < pos.length; j += 1) {
-
-          var row = pos[i];
-          var col = pos[j];
-
-          if (_modules[row][col] != null) {
-            continue;
-          }
-
-          for (var r = -2; r <= 2; r += 1) {
-
-            for (var c = -2; c <= 2; c += 1) {
-
-              if (r == -2 || r == 2 || c == -2 || c == 2
-                  || (r == 0 && c == 0) ) {
-                _modules[row + r][col + c] = true;
-              } else {
-                _modules[row + r][col + c] = false;
-              }
-            }
-          }
-        }
-      }
-    };
-
-    var setupTypeNumber = function(test) {
-
-      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
-
-      for (var i = 0; i < 18; i += 1) {
-        var mod = (!test && ( (bits >> i) & 1) == 1);
-        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
-      }
-
-      for (var i = 0; i < 18; i += 1) {
-        var mod = (!test && ( (bits >> i) & 1) == 1);
-        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
-      }
-    };
-
-    var setupTypeInfo = function(test, maskPattern) {
-
-      var data = (_errorCorrectionLevel << 3) | maskPattern;
-      var bits = QRUtil.getBCHTypeInfo(data);
-
-      // vertical
-      for (var i = 0; i < 15; i += 1) {
-
-        var mod = (!test && ( (bits >> i) & 1) == 1);
-
-        if (i < 6) {
-          _modules[i][8] = mod;
-        } else if (i < 8) {
-          _modules[i + 1][8] = mod;
-        } else {
-          _modules[_moduleCount - 15 + i][8] = mod;
-        }
-      }
-
-      // horizontal
-      for (var i = 0; i < 15; i += 1) {
-
-        var mod = (!test && ( (bits >> i) & 1) == 1);
-
-        if (i < 8) {
-          _modules[8][_moduleCount - i - 1] = mod;
-        } else if (i < 9) {
-          _modules[8][15 - i - 1 + 1] = mod;
-        } else {
-          _modules[8][15 - i - 1] = mod;
-        }
-      }
-
-      // fixed module
-      _modules[_moduleCount - 8][8] = (!test);
-    };
-
-    var mapData = function(data, maskPattern) {
-
-      var inc = -1;
-      var row = _moduleCount - 1;
-      var bitIndex = 7;
-      var byteIndex = 0;
-      var maskFunc = QRUtil.getMaskFunction(maskPattern);
-
-      for (var col = _moduleCount - 1; col > 0; col -= 2) {
-
-        if (col == 6) col -= 1;
-
-        while (true) {
-
-          for (var c = 0; c < 2; c += 1) {
-
-            if (_modules[row][col - c] == null) {
-
-              var dark = false;
-
-              if (byteIndex < data.length) {
-                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
-              }
-
-              var mask = maskFunc(row, col - c);
-
-              if (mask) {
-                dark = !dark;
-              }
-
-              _modules[row][col - c] = dark;
-              bitIndex -= 1;
-
-              if (bitIndex == -1) {
-                byteIndex += 1;
-                bitIndex = 7;
-              }
-            }
-          }
-
-          row += inc;
-
-          if (row < 0 || _moduleCount <= row) {
-            row -= inc;
-            inc = -inc;
-            break;
-          }
-        }
-      }
-    };
-
-    var createBytes = function(buffer, rsBlocks) {
-
-      var offset = 0;
-
-      var maxDcCount = 0;
-      var maxEcCount = 0;
-
-      var dcdata = new Array(rsBlocks.length);
-      var ecdata = new Array(rsBlocks.length);
-
-      for (var r = 0; r < rsBlocks.length; r += 1) {
-
-        var dcCount = rsBlocks[r].dataCount;
-        var ecCount = rsBlocks[r].totalCount - dcCount;
-
-        maxDcCount = Math.max(maxDcCount, dcCount);
-        maxEcCount = Math.max(maxEcCount, ecCount);
-
-        dcdata[r] = new Array(dcCount);
-
-        for (var i = 0; i < dcdata[r].length; i += 1) {
-          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
-        }
-        offset += dcCount;
-
-        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
-        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
-
-        var modPoly = rawPoly.mod(rsPoly);
-        ecdata[r] = new Array(rsPoly.getLength() - 1);
-        for (var i = 0; i < ecdata[r].length; i += 1) {
-          var modIndex = i + modPoly.getLength() - ecdata[r].length;
-          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
-        }
-      }
-
-      var totalCodeCount = 0;
-      for (var i = 0; i < rsBlocks.length; i += 1) {
-        totalCodeCount += rsBlocks[i].totalCount;
-      }
-
-      var data = new Array(totalCodeCount);
-      var index = 0;
-
-      for (var i = 0; i < maxDcCount; i += 1) {
-        for (var r = 0; r < rsBlocks.length; r += 1) {
-          if (i < dcdata[r].length) {
-            data[index] = dcdata[r][i];
-            index += 1;
-          }
-        }
-      }
-
-      for (var i = 0; i < maxEcCount; i += 1) {
-        for (var r = 0; r < rsBlocks.length; r += 1) {
-          if (i < ecdata[r].length) {
-            data[index] = ecdata[r][i];
-            index += 1;
-          }
-        }
-      }
-
-      return data;
-    };
-
-    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
-
-      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
-
-      var buffer = qrBitBuffer();
-
-      for (var i = 0; i < dataList.length; i += 1) {
-        var data = dataList[i];
-        buffer.put(data.getMode(), 4);
-        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
-        data.write(buffer);
-      }
-
-      // calc num max data.
-      var totalDataCount = 0;
-      for (var i = 0; i < rsBlocks.length; i += 1) {
-        totalDataCount += rsBlocks[i].dataCount;
-      }
-
-      if (buffer.getLengthInBits() > totalDataCount * 8) {
-        throw 'code length overflow. ('
-          + buffer.getLengthInBits()
-          + '>'
-          + totalDataCount * 8
-          + ')';
-      }
-
-      // end code
-      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
-        buffer.put(0, 4);
-      }
-
-      // padding
-      while (buffer.getLengthInBits() % 8 != 0) {
-        buffer.putBit(false);
-      }
-
-      // padding
-      while (true) {
-
-        if (buffer.getLengthInBits() >= totalDataCount * 8) {
-          break;
-        }
-        buffer.put(PAD0, 8);
-
-        if (buffer.getLengthInBits() >= totalDataCount * 8) {
-          break;
-        }
-        buffer.put(PAD1, 8);
-      }
-
-      return createBytes(buffer, rsBlocks);
-    };
-
-    _this.addData = function(data, mode) {
-
-      mode = mode || 'Byte';
-
-      var newData = null;
-
-      switch(mode) {
-      case 'Numeric' :
-        newData = qrNumber(data);
-        break;
-      case 'Alphanumeric' :
-        newData = qrAlphaNum(data);
-        break;
-      case 'Byte' :
-        newData = qr8BitByte(data);
-        break;
-      case 'Kanji' :
-        newData = qrKanji(data);
-        break;
-      default :
-        throw 'mode:' + mode;
-      }
-
-      _dataList.push(newData);
-      _dataCache = null;
-    };
-
-    _this.isDark = function(row, col) {
-      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
-        throw row + ',' + col;
-      }
-      return _modules[row][col];
-    };
-
-    _this.getModuleCount = function() {
-      return _moduleCount;
-    };
-
-    _this.make = function() {
-      if (_typeNumber < 1) {
-        var typeNumber = 1;
-
-        for (; typeNumber < 40; typeNumber++) {
-          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
-          var buffer = qrBitBuffer();
-
-          for (var i = 0; i < _dataList.length; i++) {
-            var data = _dataList[i];
-            buffer.put(data.getMode(), 4);
-            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
-            data.write(buffer);
-          }
-
-          var totalDataCount = 0;
-          for (var i = 0; i < rsBlocks.length; i++) {
-            totalDataCount += rsBlocks[i].dataCount;
-          }
-
-          if (buffer.getLengthInBits() <= totalDataCount * 8) {
-            break;
-          }
-        }
-
-        _typeNumber = typeNumber;
-      }
-
-      makeImpl(false, getBestMaskPattern() );
-    };
-
-    _this.createTableTag = function(cellSize, margin) {
-
-      cellSize = cellSize || 2;
-      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
-
-      var qrHtml = '';
-
-      qrHtml += '<table style="';
-      qrHtml += ' border-width: 0px; border-style: none;';
-      qrHtml += ' border-collapse: collapse;';
-      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
-      qrHtml += '">';
-      qrHtml += '<tbody>';
-
-      for (var r = 0; r < _this.getModuleCount(); r += 1) {
-
-        qrHtml += '<tr>';
-
-        for (var c = 0; c < _this.getModuleCount(); c += 1) {
-          qrHtml += '<td style="';
-          qrHtml += ' border-width: 0px; border-style: none;';
-          qrHtml += ' border-collapse: collapse;';
-          qrHtml += ' padding: 0px; margin: 0px;';
-          qrHtml += ' width: ' + cellSize + 'px;';
-          qrHtml += ' height: ' + cellSize + 'px;';
-          qrHtml += ' background-color: ';
-          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
-          qrHtml += ';';
-          qrHtml += '"/>';
-        }
-
-        qrHtml += '</tr>';
-      }
-
-      qrHtml += '</tbody>';
-      qrHtml += '</table>';
-
-      return qrHtml;
-    };
-
-    _this.createSvgTag = function(cellSize, margin, alt, title) {
-
-      var opts = {};
-      if (typeof arguments[0] == 'object') {
-        // Called by options.
-        opts = arguments[0];
-        // overwrite cellSize and margin.
-        cellSize = opts.cellSize;
-        margin = opts.margin;
-        alt = opts.alt;
-        title = opts.title;
-      }
-
-      cellSize = cellSize || 2;
-      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
-
-      // Compose alt property surrogate
-      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
-      alt.text = alt.text || null;
-      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
-
-      // Compose title property surrogate
-      title = (typeof title === 'string') ? {text: title} : title || {};
-      title.text = title.text || null;
-      title.id = (title.text) ? title.id || 'qrcode-title' : null;
-
-      var size = _this.getModuleCount() * cellSize + margin * 2;
-      var c, mc, r, mr, qrSvg='', rect;
-
-      rect = 'l' + cellSize + ',0 0,' + cellSize +
-        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
-
-      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
-      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
-      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
-      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
-      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
-          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
-      qrSvg += '>';
-      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
-          escapeXml(title.text) + '</title>' : '';
-      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
-          escapeXml(alt.text) + '</description>' : '';
-      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
-      qrSvg += '<path d="';
-
-      for (r = 0; r < _this.getModuleCount(); r += 1) {
-        mr = r * cellSize + margin;
-        for (c = 0; c < _this.getModuleCount(); c += 1) {
-          if (_this.isDark(r, c) ) {
-            mc = c*cellSize+margin;
-            qrSvg += 'M' + mc + ',' + mr + rect;
-          }
-        }
-      }
-
-      qrSvg += '" stroke="transparent" fill="black"/>';
-      qrSvg += '</svg>';
-
-      return qrSvg;
-    };
-
-    _this.createDataURL = function(cellSize, margin) {
-
-      cellSize = cellSize || 2;
-      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
-
-      var size = _this.getModuleCount() * cellSize + margin * 2;
-      var min = margin;
-      var max = size - margin;
-
-      return createDataURL(size, size, function(x, y) {
-        if (min <= x && x < max && min <= y && y < max) {
-          var c = Math.floor( (x - min) / cellSize);
-          var r = Math.floor( (y - min) / cellSize);
-          return _this.isDark(r, c)? 0 : 1;
-        } else {
-          return 1;
-        }
-      } );
-    };
-
-    _this.createImgTag = function(cellSize, margin, alt) {
-
-      cellSize = cellSize || 2;
-      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
-
-      var size = _this.getModuleCount() * cellSize + margin * 2;
-
-      var img = '';
-      img += '<img';
-      img += '\u0020src="';
-      img += _this.createDataURL(cellSize, margin);
-      img += '"';
-      img += '\u0020width="';
-      img += size;
-      img += '"';
-      img += '\u0020height="';
-      img += size;
-      img += '"';
-      if (alt) {
-        img += '\u0020alt="';
-        img += escapeXml(alt);
-        img += '"';
-      }
-      img += '/>';
-
-      return img;
-    };
-
-    var escapeXml = function(s) {
-      var escaped = '';
-      for (var i = 0; i < s.length; i += 1) {
-        var c = s.charAt(i);
-        switch(c) {
-        case '<': escaped += '&lt;'; break;
-        case '>': escaped += '&gt;'; break;
-        case '&': escaped += '&amp;'; break;
-        case '"': escaped += '&quot;'; break;
-        default : escaped += c; break;
-        }
-      }
-      return escaped;
-    };
-
-    var _createHalfASCII = function(margin) {
-      var cellSize = 1;
-      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
-
-      var size = _this.getModuleCount() * cellSize + margin * 2;
-      var min = margin;
-      var max = size - margin;
-
-      var y, x, r1, r2, p;
-
-      var blocks = {
-        '██': '█',
-        '█ ': '▀',
-        ' █': '▄',
-        '  ': ' '
-      };
-
-      var blocksLastLineNoMargin = {
-        '██': '▀',
-        '█ ': '▀',
-        ' █': ' ',
-        '  ': ' '
-      };
-
-      var ascii = '';
-      for (y = 0; y < size; y += 2) {
-        r1 = Math.floor((y - min) / cellSize);
-        r2 = Math.floor((y + 1 - min) / cellSize);
-        for (x = 0; x < size; x += 1) {
-          p = '█';
-
-          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
-            p = ' ';
-          }
-
-          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
-            p += ' ';
-          }
-          else {
-            p += '█';
-          }
-
-          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
-          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
-        }
-
-        ascii += '\n';
-      }
-
-      if (size % 2 && margin > 0) {
-        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
-      }
-
-      return ascii.substring(0, ascii.length-1);
-    };
-
-    _this.createASCII = function(cellSize, margin) {
-      cellSize = cellSize || 1;
-
-      if (cellSize < 2) {
-        return _createHalfASCII(margin);
-      }
-
-      cellSize -= 1;
-      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
-
-      var size = _this.getModuleCount() * cellSize + margin * 2;
-      var min = margin;
-      var max = size - margin;
-
-      var y, x, r, p;
-
-      var white = Array(cellSize+1).join('██');
-      var black = Array(cellSize+1).join('  ');
-
-      var ascii = '';
-      var line = '';
-      for (y = 0; y < size; y += 1) {
-        r = Math.floor( (y - min) / cellSize);
-        line = '';
-        for (x = 0; x < size; x += 1) {
-          p = 1;
-
-          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
-            p = 0;
-          }
-
-          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
-          line += p ? white : black;
-        }
-
-        for (r = 0; r < cellSize; r += 1) {
-          ascii += line + '\n';
-        }
-      }
-
-      return ascii.substring(0, ascii.length-1);
-    };
-
-    _this.renderTo2dContext = function(context, cellSize) {
-      cellSize = cellSize || 2;
-      var length = _this.getModuleCount();
-      for (var row = 0; row < length; row++) {
-        for (var col = 0; col < length; col++) {
-          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
-          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
-        }
-      }
-    }
-
-    return _this;
-  };
-
-  //---------------------------------------------------------------------
-  // qrcode.stringToBytes
-  //---------------------------------------------------------------------
-
-  qrcode.stringToBytesFuncs = {
-    'default' : function(s) {
-      var bytes = [];
-      for (var i = 0; i < s.length; i += 1) {
-        var c = s.charCodeAt(i);
-        bytes.push(c & 0xff);
-      }
-      return bytes;
-    }
-  };
-
-  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
-
-  //---------------------------------------------------------------------
-  // qrcode.createStringToBytes
-  //---------------------------------------------------------------------
-
-  /**
-   * @param unicodeData base64 string of byte array.
-   * [16bit Unicode],[16bit Bytes], ...
-   * @param numChars
-   */
-  qrcode.createStringToBytes = function(unicodeData, numChars) {
-
-    // create conversion map.
-
-    var unicodeMap = function() {
-
-      var bin = base64DecodeInputStream(unicodeData);
-      var read = function() {
-        var b = bin.read();
-        if (b == -1) throw 'eof';
-        return b;
-      };
-
-      var count = 0;
-      var unicodeMap = {};
-      while (true) {
-        var b0 = bin.read();
-        if (b0 == -1) break;
-        var b1 = read();
-        var b2 = read();
-        var b3 = read();
-        var k = String.fromCharCode( (b0 << 8) | b1);
-        var v = (b2 << 8) | b3;
-        unicodeMap[k] = v;
-        count += 1;
-      }
-      if (count != numChars) {
-        throw count + ' != ' + numChars;
-      }
-
-      return unicodeMap;
-    }();
-
-    var unknownChar = '?'.charCodeAt(0);
-
-    return function(s) {
-      var bytes = [];
-      for (var i = 0; i < s.length; i += 1) {
-        var c = s.charCodeAt(i);
-        if (c < 128) {
-          bytes.push(c);
-        } else {
-          var b = unicodeMap[s.charAt(i)];
-          if (typeof b == 'number') {
-            if ( (b & 0xff) == b) {
-              // 1byte
-              bytes.push(b);
-            } else {
-              // 2bytes
-              bytes.push(b >>> 8);
-              bytes.push(b & 0xff);
-            }
-          } else {
-            bytes.push(unknownChar);
-          }
-        }
-      }
-      return bytes;
-    };
-  };
-
-  //---------------------------------------------------------------------
-  // QRMode
-  //---------------------------------------------------------------------
-
-  var QRMode = {
-    MODE_NUMBER :    1 << 0,
-    MODE_ALPHA_NUM : 1 << 1,
-    MODE_8BIT_BYTE : 1 << 2,
-    MODE_KANJI :     1 << 3
-  };
-
-  //---------------------------------------------------------------------
-  // QRErrorCorrectionLevel
-  //---------------------------------------------------------------------
-
-  var QRErrorCorrectionLevel = {
-    L : 1,
-    M : 0,
-    Q : 3,
-    H : 2
-  };
-
-  //---------------------------------------------------------------------
-  // QRMaskPattern
-  //---------------------------------------------------------------------
-
-  var QRMaskPattern = {
-    PATTERN000 : 0,
-    PATTERN001 : 1,
-    PATTERN010 : 2,
-    PATTERN011 : 3,
-    PATTERN100 : 4,
-    PATTERN101 : 5,
-    PATTERN110 : 6,
-    PATTERN111 : 7
-  };
-
-  //---------------------------------------------------------------------
-  // QRUtil
-  //---------------------------------------------------------------------
-
-  var QRUtil = function() {
-
-    var PATTERN_POSITION_TABLE = [
-      [],
-      [6, 18],
-      [6, 22],
-      [6, 26],
-      [6, 30],
-      [6, 34],
-      [6, 22, 38],
-      [6, 24, 42],
-      [6, 26, 46],
-      [6, 28, 50],
-      [6, 30, 54],
-      [6, 32, 58],
-      [6, 34, 62],
-      [6, 26, 46, 66],
-      [6, 26, 48, 70],
-      [6, 26, 50, 74],
-      [6, 30, 54, 78],
-      [6, 30, 56, 82],
-      [6, 30, 58, 86],
-      [6, 34, 62, 90],
-      [6, 28, 50, 72, 94],
-      [6, 26, 50, 74, 98],
-      [6, 30, 54, 78, 102],
-      [6, 28, 54, 80, 106],
-      [6, 32, 58, 84, 110],
-      [6, 30, 58, 86, 114],
-      [6, 34, 62, 90, 118],
-      [6, 26, 50, 74, 98, 122],
-      [6, 30, 54, 78, 102, 126],
-      [6, 26, 52, 78, 104, 130],
-      [6, 30, 56, 82, 108, 134],
-      [6, 34, 60, 86, 112, 138],
-      [6, 30, 58, 86, 114, 142],
-      [6, 34, 62, 90, 118, 146],
-      [6, 30, 54, 78, 102, 126, 150],
-      [6, 24, 50, 76, 102, 128, 154],
-      [6, 28, 54, 80, 106, 132, 158],
-      [6, 32, 58, 84, 110, 136, 162],
-      [6, 26, 54, 82, 110, 138, 166],
-      [6, 30, 58, 86, 114, 142, 170]
-    ];
-    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
-    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
-    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
-
-    var _this = {};
-
-    var getBCHDigit = function(data) {
-      var digit = 0;
-      while (data != 0) {
-        digit += 1;
-        data >>>= 1;
-      }
-      return digit;
-    };
-
-    _this.getBCHTypeInfo = function(data) {
-      var d = data << 10;
-      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
-        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
-      }
-      return ( (data << 10) | d) ^ G15_MASK;
-    };
-
-    _this.getBCHTypeNumber = function(data) {
-      var d = data << 12;
-      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
-        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
-      }
-      return (data << 12) | d;
-    };
-
-    _this.getPatternPosition = function(typeNumber) {
-      return PATTERN_POSITION_TABLE[typeNumber - 1];
-    };
-
-    _this.getMaskFunction = function(maskPattern) {
-
-      switch (maskPattern) {
-
-      case QRMaskPattern.PATTERN000 :
-        return function(i, j) { return (i + j) % 2 == 0; };
-      case QRMaskPattern.PATTERN001 :
-        return function(i, j) { return i % 2 == 0; };
-      case QRMaskPattern.PATTERN010 :
-        return function(i, j) { return j % 3 == 0; };
-      case QRMaskPattern.PATTERN011 :
-        return function(i, j) { return (i + j) % 3 == 0; };
-      case QRMaskPattern.PATTERN100 :
-        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
-      case QRMaskPattern.PATTERN101 :
-        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
-      case QRMaskPattern.PATTERN110 :
-        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
-      case QRMaskPattern.PATTERN111 :
-        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
-
-      default :
-        throw 'bad maskPattern:' + maskPattern;
-      }
-    };
-
-    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
-      var a = qrPolynomial([1], 0);
-      for (var i = 0; i < errorCorrectLength; i += 1) {
-        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
-      }
-      return a;
-    };
-
-    _this.getLengthInBits = function(mode, type) {
-
-      if (1 <= type && type < 10) {
-
-        // 1 - 9
-
-        switch(mode) {
-        case QRMode.MODE_NUMBER    : return 10;
-        case QRMode.MODE_ALPHA_NUM : return 9;
-        case QRMode.MODE_8BIT_BYTE : return 8;
-        case QRMode.MODE_KANJI     : return 8;
-        default :
-          throw 'mode:' + mode;
-        }
-
-      } else if (type < 27) {
-
-        // 10 - 26
-
-        switch(mode) {
-        case QRMode.MODE_NUMBER    : return 12;
-        case QRMode.MODE_ALPHA_NUM : return 11;
-        case QRMode.MODE_8BIT_BYTE : return 16;
-        case QRMode.MODE_KANJI     : return 10;
-        default :
-          throw 'mode:' + mode;
-        }
-
-      } else if (type < 41) {
-
-        // 27 - 40
-
-        switch(mode) {
-        case QRMode.MODE_NUMBER    : return 14;
-        case QRMode.MODE_ALPHA_NUM : return 13;
-        case QRMode.MODE_8BIT_BYTE : return 16;
-        case QRMode.MODE_KANJI     : return 12;
-        default :
-          throw 'mode:' + mode;
-        }
-
-      } else {
-        throw 'type:' + type;
-      }
-    };
-
-    _this.getLostPoint = function(qrcode) {
-
-      var moduleCount = qrcode.getModuleCount();
-
-      var lostPoint = 0;
-
-      // LEVEL1
-
-      for (var row = 0; row < moduleCount; row += 1) {
-        for (var col = 0; col < moduleCount; col += 1) {
-
-          var sameCount = 0;
-          var dark = qrcode.isDark(row, col);
-
-          for (var r = -1; r <= 1; r += 1) {
-
-            if (row + r < 0 || moduleCount <= row + r) {
-              continue;
-            }
-
-            for (var c = -1; c <= 1; c += 1) {
-
-              if (col + c < 0 || moduleCount <= col + c) {
-                continue;
-              }
-
-              if (r == 0 && c == 0) {
-                continue;
-              }
-
-              if (dark == qrcode.isDark(row + r, col + c) ) {
-                sameCount += 1;
-              }
-            }
-          }
-
-          if (sameCount > 5) {
-            lostPoint += (3 + sameCount - 5);
-          }
-        }
-      };
-
-      // LEVEL2
-
-      for (var row = 0; row < moduleCount - 1; row += 1) {
-        for (var col = 0; col < moduleCount - 1; col += 1) {
-          var count = 0;
-          if (qrcode.isDark(row, col) ) count += 1;
-          if (qrcode.isDark(row + 1, col) ) count += 1;
-          if (qrcode.isDark(row, col + 1) ) count += 1;
-          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
-          if (count == 0 || count == 4) {
-            lostPoint += 3;
-          }
-        }
-      }
-
-      // LEVEL3
-
-      for (var row = 0; row < moduleCount; row += 1) {
-        for (var col = 0; col < moduleCount - 6; col += 1) {
-          if (qrcode.isDark(row, col)
-              && !qrcode.isDark(row, col + 1)
-              &&  qrcode.isDark(row, col + 2)
-              &&  qrcode.isDark(row, col + 3)
-              &&  qrcode.isDark(row, col + 4)
-              && !qrcode.isDark(row, col + 5)
-              &&  qrcode.isDark(row, col + 6) ) {
-            lostPoint += 40;
-          }
-        }
-      }
-
-      for (var col = 0; col < moduleCount; col += 1) {
-        for (var row = 0; row < moduleCount - 6; row += 1) {
-          if (qrcode.isDark(row, col)
-              && !qrcode.isDark(row + 1, col)
-              &&  qrcode.isDark(row + 2, col)
-              &&  qrcode.isDark(row + 3, col)
-              &&  qrcode.isDark(row + 4, col)
-              && !qrcode.isDark(row + 5, col)
-              &&  qrcode.isDark(row + 6, col) ) {
-            lostPoint += 40;
-          }
-        }
-      }
-
-      // LEVEL4
-
-      var darkCount = 0;
-
-      for (var col = 0; col < moduleCount; col += 1) {
-        for (var row = 0; row < moduleCount; row += 1) {
-          if (qrcode.isDark(row, col) ) {
-            darkCount += 1;
-          }
-        }
-      }
-
-      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
-      lostPoint += ratio * 10;
-
-      return lostPoint;
-    };
-
-    return _this;
-  }();
-
-  //---------------------------------------------------------------------
-  // QRMath
-  //---------------------------------------------------------------------
-
-  var QRMath = function() {
-
-    var EXP_TABLE = new Array(256);
-    var LOG_TABLE = new Array(256);
-
-    // initialize tables
-    for (var i = 0; i < 8; i += 1) {
-      EXP_TABLE[i] = 1 << i;
-    }
-    for (var i = 8; i < 256; i += 1) {
-      EXP_TABLE[i] = EXP_TABLE[i - 4]
-        ^ EXP_TABLE[i - 5]
-        ^ EXP_TABLE[i - 6]
-        ^ EXP_TABLE[i - 8];
-    }
-    for (var i = 0; i < 255; i += 1) {
-      LOG_TABLE[EXP_TABLE[i] ] = i;
-    }
-
-    var _this = {};
-
-    _this.glog = function(n) {
-
-      if (n < 1) {
-        throw 'glog(' + n + ')';
-      }
-
-      return LOG_TABLE[n];
-    };
-
-    _this.gexp = function(n) {
-
-      while (n < 0) {
-        n += 255;
-      }
-
-      while (n >= 256) {
-        n -= 255;
-      }
-
-      return EXP_TABLE[n];
-    };
-
-    return _this;
-  }();
-
-  //---------------------------------------------------------------------
-  // qrPolynomial
-  //---------------------------------------------------------------------
-
-  function qrPolynomial(num, shift) {
-
-    if (typeof num.length == 'undefined') {
-      throw num.length + '/' + shift;
-    }
-
-    var _num = function() {
-      var offset = 0;
-      while (offset < num.length && num[offset] == 0) {
-        offset += 1;
-      }
-      var _num = new Array(num.length - offset + shift);
-      for (var i = 0; i < num.length - offset; i += 1) {
-        _num[i] = num[i + offset];
-      }
-      return _num;
-    }();
-
-    var _this = {};
-
-    _this.getAt = function(index) {
-      return _num[index];
-    };
-
-    _this.getLength = function() {
-      return _num.length;
-    };
-
-    _this.multiply = function(e) {
-
-      var num = new Array(_this.getLength() + e.getLength() - 1);
-
-      for (var i = 0; i < _this.getLength(); i += 1) {
-        for (var j = 0; j < e.getLength(); j += 1) {
-          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
-        }
-      }
-
-      return qrPolynomial(num, 0);
-    };
-
-    _this.mod = function(e) {
-
-      if (_this.getLength() - e.getLength() < 0) {
-        return _this;
-      }
-
-      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
-
-      var num = new Array(_this.getLength() );
-      for (var i = 0; i < _this.getLength(); i += 1) {
-        num[i] = _this.getAt(i);
-      }
-
-      for (var i = 0; i < e.getLength(); i += 1) {
-        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
-      }
-
-      // recursive call
-      return qrPolynomial(num, 0).mod(e);
-    };
-
-    return _this;
-  };
-
-  //---------------------------------------------------------------------
-  // QRRSBlock
-  //---------------------------------------------------------------------
-
-  var QRRSBlock = function() {
-
-    var RS_BLOCK_TABLE = [
-
-      // L
-      // M
-      // Q
-      // H
-
-      // 1
-      [1, 26, 19],
-      [1, 26, 16],
-      [1, 26, 13],
-      [1, 26, 9],
-
-      // 2
-      [1, 44, 34],
-      [1, 44, 28],
-      [1, 44, 22],
-      [1, 44, 16],
-
-      // 3
-      [1, 70, 55],
-      [1, 70, 44],
-      [2, 35, 17],
-      [2, 35, 13],
-
-      // 4
-      [1, 100, 80],
-      [2, 50, 32],
-      [2, 50, 24],
-      [4, 25, 9],
-
-      // 5
-      [1, 134, 108],
-      [2, 67, 43],
-      [2, 33, 15, 2, 34, 16],
-      [2, 33, 11, 2, 34, 12],
-
-      // 6
-      [2, 86, 68],
-      [4, 43, 27],
-      [4, 43, 19],
-      [4, 43, 15],
-
-      // 7
-      [2, 98, 78],
-      [4, 49, 31],
-      [2, 32, 14, 4, 33, 15],
-      [4, 39, 13, 1, 40, 14],
-
-      // 8
-      [2, 121, 97],
-      [2, 60, 38, 2, 61, 39],
-      [4, 40, 18, 2, 41, 19],
-      [4, 40, 14, 2, 41, 15],
-
-      // 9
-      [2, 146, 116],
-      [3, 58, 36, 2, 59, 37],
-      [4, 36, 16, 4, 37, 17],
-      [4, 36, 12, 4, 37, 13],
-
-      // 10
-      [2, 86, 68, 2, 87, 69],
-      [4, 69, 43, 1, 70, 44],
-      [6, 43, 19, 2, 44, 20],
-      [6, 43, 15, 2, 44, 16],
-
-      // 11
-      [4, 101, 81],
-      [1, 80, 50, 4, 81, 51],
-      [4, 50, 22, 4, 51, 23],
-      [3, 36, 12, 8, 37, 13],
-
-      // 12
-      [2, 116, 92, 2, 117, 93],
-      [6, 58, 36, 2, 59, 37],
-      [4, 46, 20, 6, 47, 21],
-      [7, 42, 14, 4, 43, 15],
-
-      // 13
-      [4, 133, 107],
-      [8, 59, 37, 1, 60, 38],
-      [8, 44, 20, 4, 45, 21],
-      [12, 33, 11, 4, 34, 12],
-
-      // 14
-      [3, 145, 115, 1, 146, 116],
-      [4, 64, 40, 5, 65, 41],
-      [11, 36, 16, 5, 37, 17],
-      [11, 36, 12, 5, 37, 13],
-
-      // 15
-      [5, 109, 87, 1, 110, 88],
-      [5, 65, 41, 5, 66, 42],
-      [5, 54, 24, 7, 55, 25],
-      [11, 36, 12, 7, 37, 13],
-
-      // 16
-      [5, 122, 98, 1, 123, 99],
-      [7, 73, 45, 3, 74, 46],
-      [15, 43, 19, 2, 44, 20],
-      [3, 45, 15, 13, 46, 16],
-
-      // 17
-      [1, 135, 107, 5, 136, 108],
-      [10, 74, 46, 1, 75, 47],
-      [1, 50, 22, 15, 51, 23],
-      [2, 42, 14, 17, 43, 15],
-
-      // 18
-      [5, 150, 120, 1, 151, 121],
-      [9, 69, 43, 4, 70, 44],
-      [17, 50, 22, 1, 51, 23],
-      [2, 42, 14, 19, 43, 15],
-
-      // 19
-      [3, 141, 113, 4, 142, 114],
-      [3, 70, 44, 11, 71, 45],
-      [17, 47, 21, 4, 48, 22],
-      [9, 39, 13, 16, 40, 14],
-
-      // 20
-      [3, 135, 107, 5, 136, 108],
-      [3, 67, 41, 13, 68, 42],
-      [15, 54, 24, 5, 55, 25],
-      [15, 43, 15, 10, 44, 16],
-
-      // 21
-      [4, 144, 116, 4, 145, 117],
-      [17, 68, 42],
-      [17, 50, 22, 6, 51, 23],
-      [19, 46, 16, 6, 47, 17],
-
-      // 22
-      [2, 139, 111, 7, 140, 112],
-      [17, 74, 46],
-      [7, 54, 24, 16, 55, 25],
-      [34, 37, 13],
-
-      // 23
-      [4, 151, 121, 5, 152, 122],
-      [4, 75, 47, 14, 76, 48],
-      [11, 54, 24, 14, 55, 25],
-      [16, 45, 15, 14, 46, 16],
-
-      // 24
-      [6, 147, 117, 4, 148, 118],
-      [6, 73, 45, 14, 74, 46],
-      [11, 54, 24, 16, 55, 25],
-      [30, 46, 16, 2, 47, 17],
-
-      // 25
-      [8, 132, 106, 4, 133, 107],
-      [8, 75, 47, 13, 76, 48],
-      [7, 54, 24, 22, 55, 25],
-      [22, 45, 15, 13, 46, 16],
-
-      // 26
-      [10, 142, 114, 2, 143, 115],
-      [19, 74, 46, 4, 75, 47],
-      [28, 50, 22, 6, 51, 23],
-      [33, 46, 16, 4, 47, 17],
-
-      // 27
-      [8, 152, 122, 4, 153, 123],
-      [22, 73, 45, 3, 74, 46],
-      [8, 53, 23, 26, 54, 24],
-      [12, 45, 15, 28, 46, 16],
-
-      // 28
-      [3, 147, 117, 10, 148, 118],
-      [3, 73, 45, 23, 74, 46],
-      [4, 54, 24, 31, 55, 25],
-      [11, 45, 15, 31, 46, 16],
-
-      // 29
-      [7, 146, 116, 7, 147, 117],
-      [21, 73, 45, 7, 74, 46],
-      [1, 53, 23, 37, 54, 24],
-      [19, 45, 15, 26, 46, 16],
-
-      // 30
-      [5, 145, 115, 10, 146, 116],
-      [19, 75, 47, 10, 76, 48],
-      [15, 54, 24, 25, 55, 25],
-      [23, 45, 15, 25, 46, 16],
-
-      // 31
-      [13, 145, 115, 3, 146, 116],
-      [2, 74, 46, 29, 75, 47],
-      [42, 54, 24, 1, 55, 25],
-      [23, 45, 15, 28, 46, 16],
-
-      // 32
-      [17, 145, 115],
-      [10, 74, 46, 23, 75, 47],
-      [10, 54, 24, 35, 55, 25],
-      [19, 45, 15, 35, 46, 16],
-
-      // 33
-      [17, 145, 115, 1, 146, 116],
-      [14, 74, 46, 21, 75, 47],
-      [29, 54, 24, 19, 55, 25],
-      [11, 45, 15, 46, 46, 16],
-
-      // 34
-      [13, 145, 115, 6, 146, 116],
-      [14, 74, 46, 23, 75, 47],
-      [44, 54, 24, 7, 55, 25],
-      [59, 46, 16, 1, 47, 17],
-
-      // 35
-      [12, 151, 121, 7, 152, 122],
-      [12, 75, 47, 26, 76, 48],
-      [39, 54, 24, 14, 55, 25],
-      [22, 45, 15, 41, 46, 16],
-
-      // 36
-      [6, 151, 121, 14, 152, 122],
-      [6, 75, 47, 34, 76, 48],
-      [46, 54, 24, 10, 55, 25],
-      [2, 45, 15, 64, 46, 16],
-
-      // 37
-      [17, 152, 122, 4, 153, 123],
-      [29, 74, 46, 14, 75, 47],
-      [49, 54, 24, 10, 55, 25],
-      [24, 45, 15, 46, 46, 16],
-
-      // 38
-      [4, 152, 122, 18, 153, 123],
-      [13, 74, 46, 32, 75, 47],
-      [48, 54, 24, 14, 55, 25],
-      [42, 45, 15, 32, 46, 16],
-
-      // 39
-      [20, 147, 117, 4, 148, 118],
-      [40, 75, 47, 7, 76, 48],
-      [43, 54, 24, 22, 55, 25],
-      [10, 45, 15, 67, 46, 16],
-
-      // 40
-      [19, 148, 118, 6, 149, 119],
-      [18, 75, 47, 31, 76, 48],
-      [34, 54, 24, 34, 55, 25],
-      [20, 45, 15, 61, 46, 16]
-    ];
-
-    var qrRSBlock = function(totalCount, dataCount) {
-      var _this = {};
-      _this.totalCount = totalCount;
-      _this.dataCount = dataCount;
-      return _this;
-    };
-
-    var _this = {};
-
-    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
-
-      switch(errorCorrectionLevel) {
-      case QRErrorCorrectionLevel.L :
-        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
-      case QRErrorCorrectionLevel.M :
-        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
-      case QRErrorCorrectionLevel.Q :
-        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
-      case QRErrorCorrectionLevel.H :
-        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
-      default :
-        return undefined;
-      }
-    };
-
-    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
-
-      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
-
-      if (typeof rsBlock == 'undefined') {
-        throw 'bad rs block @ typeNumber:' + typeNumber +
-            '/errorCorrectionLevel:' + errorCorrectionLevel;
-      }
-
-      var length = rsBlock.length / 3;
-
-      var list = [];
-
-      for (var i = 0; i < length; i += 1) {
-
-        var count = rsBlock[i * 3 + 0];
-        var totalCount = rsBlock[i * 3 + 1];
-        var dataCount = rsBlock[i * 3 + 2];
-
-        for (var j = 0; j < count; j += 1) {
-          list.push(qrRSBlock(totalCount, dataCount) );
-        }
-      }
-
-      return list;
-    };
-
-    return _this;
-  }();
-
-  //---------------------------------------------------------------------
-  // qrBitBuffer
-  //---------------------------------------------------------------------
-
-  var qrBitBuffer = function() {
-
-    var _buffer = [];
-    var _length = 0;
-
-    var _this = {};
-
-    _this.getBuffer = function() {
-      return _buffer;
-    };
-
-    _this.getAt = function(index) {
-      var bufIndex = Math.floor(index / 8);
-      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
-    };
-
-    _this.put = function(num, length) {
-      for (var i = 0; i < length; i += 1) {
-        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
-      }
-    };
-
-    _this.getLengthInBits = function() {
-      return _length;
-    };
-
-    _this.putBit = function(bit) {
-
-      var bufIndex = Math.floor(_length / 8);
-      if (_buffer.length <= bufIndex) {
-        _buffer.push(0);
-      }
-
-      if (bit) {
-        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
-      }
-
-      _length += 1;
-    };
-
-    return _this;
-  };
-
-  //---------------------------------------------------------------------
-  // qrNumber
-  //---------------------------------------------------------------------
-
-  var qrNumber = function(data) {
-
-    var _mode = QRMode.MODE_NUMBER;
-    var _data = data;
-
-    var _this = {};
-
-    _this.getMode = function() {
-      return _mode;
-    };
-
-    _this.getLength = function(buffer) {
-      return _data.length;
-    };
-
-    _this.write = function(buffer) {
-
-      var data = _data;
-
-      var i = 0;
-
-      while (i + 2 < data.length) {
-        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
-        i += 3;
-      }
-
-      if (i < data.length) {
-        if (data.length - i == 1) {
-          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
-        } else if (data.length - i == 2) {
-          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
-        }
-      }
-    };
-
-    var strToNum = function(s) {
-      var num = 0;
-      for (var i = 0; i < s.length; i += 1) {
-        num = num * 10 + chatToNum(s.charAt(i) );
-      }
-      return num;
-    };
-
-    var chatToNum = function(c) {
-      if ('0' <= c && c <= '9') {
-        return c.charCodeAt(0) - '0'.charCodeAt(0);
-      }
-      throw 'illegal char :' + c;
-    };
-
-    return _this;
-  };
-
-  //---------------------------------------------------------------------
-  // qrAlphaNum
-  //---------------------------------------------------------------------
-
-  var qrAlphaNum = function(data) {
-
-    var _mode = QRMode.MODE_ALPHA_NUM;
-    var _data = data;
-
-    var _this = {};
-
-    _this.getMode = function() {
-      return _mode;
-    };
-
-    _this.getLength = function(buffer) {
-      return _data.length;
-    };
-
-    _this.write = function(buffer) {
-
-      var s = _data;
-
-      var i = 0;
-
-      while (i + 1 < s.length) {
-        buffer.put(
-          getCode(s.charAt(i) ) * 45 +
-          getCode(s.charAt(i + 1) ), 11);
-        i += 2;
-      }
-
-      if (i < s.length) {
-        buffer.put(getCode(s.charAt(i) ), 6);
-      }
-    };
-
-    var getCode = function(c) {
-
-      if ('0' <= c && c <= '9') {
-        return c.charCodeAt(0) - '0'.charCodeAt(0);
-      } else if ('A' <= c && c <= 'Z') {
-        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
-      } else {
-        switch (c) {
-        case ' ' : return 36;
-        case '$' : return 37;
-        case '%' : return 38;
-        case '*' : return 39;
-        case '+' : return 40;
-        case '-' : return 41;
-        case '.' : return 42;
-        case '/' : return 43;
-        case ':' : return 44;
-        default :
-          throw 'illegal char :' + c;
-        }
-      }
-    };
-
-    return _this;
-  };
-
-  //---------------------------------------------------------------------
-  // qr8BitByte
-  //---------------------------------------------------------------------
-
-  var qr8BitByte = function(data) {
-
-    var _mode = QRMode.MODE_8BIT_BYTE;
-    var _data = data;
-    var _bytes = qrcode.stringToBytes(data);
-
-    var _this = {};
-
-    _this.getMode = function() {
-      return _mode;
-    };
-
-    _this.getLength = function(buffer) {
-      return _bytes.length;
-    };
-
-    _this.write = function(buffer) {
-      for (var i = 0; i < _bytes.length; i += 1) {
-        buffer.put(_bytes[i], 8);
-      }
-    };
-
-    return _this;
-  };
-
-  //---------------------------------------------------------------------
-  // qrKanji
-  //---------------------------------------------------------------------
-
-  var qrKanji = function(data) {
-
-    var _mode = QRMode.MODE_KANJI;
-    var _data = data;
-
-    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
-    if (!stringToBytes) {
-      throw 'sjis not supported.';
-    }
-    !function(c, code) {
-      // self test for sjis support.
-      var test = stringToBytes(c);
-      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
-        throw 'sjis not supported.';
-      }
-    }('\u53cb', 0x9746);
-
-    var _bytes = stringToBytes(data);
-
-    var _this = {};
-
-    _this.getMode = function() {
-      return _mode;
-    };
-
-    _this.getLength = function(buffer) {
-      return ~~(_bytes.length / 2);
-    };
-
-    _this.write = function(buffer) {
-
-      var data = _bytes;
-
-      var i = 0;
-
-      while (i + 1 < data.length) {
-
-        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
-
-        if (0x8140 <= c && c <= 0x9FFC) {
-          c -= 0x8140;
-        } else if (0xE040 <= c && c <= 0xEBBF) {
-          c -= 0xC140;
-        } else {
-          throw 'illegal char at ' + (i + 1) + '/' + c;
-        }
-
-        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
-
-        buffer.put(c, 13);
-
-        i += 2;
-      }
-
-      if (i < data.length) {
-        throw 'illegal char at ' + (i + 1);
-      }
-    };
-
-    return _this;
-  };
-
-  //=====================================================================
-  // GIF Support etc.
-  //
-
-  //---------------------------------------------------------------------
-  // byteArrayOutputStream
-  //---------------------------------------------------------------------
-
-  var byteArrayOutputStream = function() {
-
-    var _bytes = [];
-
-    var _this = {};
-
-    _this.writeByte = function(b) {
-      _bytes.push(b & 0xff);
-    };
-
-    _this.writeShort = function(i) {
-      _this.writeByte(i);
-      _this.writeByte(i >>> 8);
-    };
-
-    _this.writeBytes = function(b, off, len) {
-      off = off || 0;
-      len = len || b.length;
-      for (var i = 0; i < len; i += 1) {
-        _this.writeByte(b[i + off]);
-      }
-    };
-
-    _this.writeString = function(s) {
-      for (var i = 0; i < s.length; i += 1) {
-        _this.writeByte(s.charCodeAt(i) );
-      }
-    };
-
-    _this.toByteArray = function() {
-      return _bytes;
-    };
-
-    _this.toString = function() {
-      var s = '';
-      s += '[';
-      for (var i = 0; i < _bytes.length; i += 1) {
-        if (i > 0) {
-          s += ',';
-        }
-        s += _bytes[i];
-      }
-      s += ']';
-      return s;
-    };
-
-    return _this;
-  };
-
-  //---------------------------------------------------------------------
-  // base64EncodeOutputStream
-  //---------------------------------------------------------------------
-
-  var base64EncodeOutputStream = function() {
-
-    var _buffer = 0;
-    var _buflen = 0;
-    var _length = 0;
-    var _base64 = '';
-
-    var _this = {};
-
-    var writeEncoded = function(b) {
-      _base64 += String.fromCharCode(encode(b & 0x3f) );
-    };
-
-    var encode = function(n) {
-      if (n < 0) {
-        // error.
-      } else if (n < 26) {
-        return 0x41 + n;
-      } else if (n < 52) {
-        return 0x61 + (n - 26);
-      } else if (n < 62) {
-        return 0x30 + (n - 52);
-      } else if (n == 62) {
-        return 0x2b;
-      } else if (n == 63) {
-        return 0x2f;
-      }
-      throw 'n:' + n;
-    };
-
-    _this.writeByte = function(n) {
-
-      _buffer = (_buffer << 8) | (n & 0xff);
-      _buflen += 8;
-      _length += 1;
-
-      while (_buflen >= 6) {
-        writeEncoded(_buffer >>> (_buflen - 6) );
-        _buflen -= 6;
-      }
-    };
-
-    _this.flush = function() {
-
-      if (_buflen > 0) {
-        writeEncoded(_buffer << (6 - _buflen) );
-        _buffer = 0;
-        _buflen = 0;
-      }
-
-      if (_length % 3 != 0) {
-        // padding
-        var padlen = 3 - _length % 3;
-        for (var i = 0; i < padlen; i += 1) {
-          _base64 += '=';
-        }
-      }
-    };
-
-    _this.toString = function() {
-      return _base64;
-    };
-
-    return _this;
-  };
-
-  //---------------------------------------------------------------------
-  // base64DecodeInputStream
-  //---------------------------------------------------------------------
-
-  var base64DecodeInputStream = function(str) {
-
-    var _str = str;
-    var _pos = 0;
-    var _buffer = 0;
-    var _buflen = 0;
-
-    var _this = {};
-
-    _this.read = function() {
-
-      while (_buflen < 8) {
-
-        if (_pos >= _str.length) {
-          if (_buflen == 0) {
-            return -1;
-          }
-          throw 'unexpected end of file./' + _buflen;
-        }
-
-        var c = _str.charAt(_pos);
-        _pos += 1;
-
-        if (c == '=') {
-          _buflen = 0;
-          return -1;
-        } else if (c.match(/^\s$/) ) {
-          // ignore if whitespace.
-          continue;
-        }
-
-        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
-        _buflen += 6;
-      }
-
-      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
-      _buflen -= 8;
-      return n;
-    };
-
-    var decode = function(c) {
-      if (0x41 <= c && c <= 0x5a) {
-        return c - 0x41;
-      } else if (0x61 <= c && c <= 0x7a) {
-        return c - 0x61 + 26;
-      } else if (0x30 <= c && c <= 0x39) {
-        return c - 0x30 + 52;
-      } else if (c == 0x2b) {
-        return 62;
-      } else if (c == 0x2f) {
-        return 63;
-      } else {
-        throw 'c:' + c;
-      }
-    };
-
-    return _this;
-  };
-
-  //---------------------------------------------------------------------
-  // gifImage (B/W)
-  //---------------------------------------------------------------------
-
-  var gifImage = function(width, height) {
-
-    var _width = width;
-    var _height = height;
-    var _data = new Array(width * height);
-
-    var _this = {};
-
-    _this.setPixel = function(x, y, pixel) {
-      _data[y * _width + x] = pixel;
-    };
-
-    _this.write = function(out) {
-
-      //---------------------------------
-      // GIF Signature
-
-      out.writeString('GIF87a');
-
-      //---------------------------------
-      // Screen Descriptor
-
-      out.writeShort(_width);
-      out.writeShort(_height);
-
-      out.writeByte(0x80); // 2bit
-      out.writeByte(0);
-      out.writeByte(0);
-
-      //---------------------------------
-      // Global Color Map
-
-      // black
-      out.writeByte(0x00);
-      out.writeByte(0x00);
-      out.writeByte(0x00);
-
-      // white
-      out.writeByte(0xff);
-      out.writeByte(0xff);
-      out.writeByte(0xff);
-
-      //---------------------------------
-      // Image Descriptor
-
-      out.writeString(',');
-      out.writeShort(0);
-      out.writeShort(0);
-      out.writeShort(_width);
-      out.writeShort(_height);
-      out.writeByte(0);
-
-      //---------------------------------
-      // Local Color Map
-
-      //---------------------------------
-      // Raster Data
-
-      var lzwMinCodeSize = 2;
-      var raster = getLZWRaster(lzwMinCodeSize);
-
-      out.writeByte(lzwMinCodeSize);
-
-      var offset = 0;
-
-      while (raster.length - offset > 255) {
-        out.writeByte(255);
-        out.writeBytes(raster, offset, 255);
-        offset += 255;
-      }
-
-      out.writeByte(raster.length - offset);
-      out.writeBytes(raster, offset, raster.length - offset);
-      out.writeByte(0x00);
-
-      //---------------------------------
-      // GIF Terminator
-      out.writeString(';');
-    };
-
-    var bitOutputStream = function(out) {
-
-      var _out = out;
-      var _bitLength = 0;
-      var _bitBuffer = 0;
-
-      var _this = {};
-
-      _this.write = function(data, length) {
-
-        if ( (data >>> length) != 0) {
-          throw 'length over';
-        }
-
-        while (_bitLength + length >= 8) {
-          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
-          length -= (8 - _bitLength);
-          data >>>= (8 - _bitLength);
-          _bitBuffer = 0;
-          _bitLength = 0;
-        }
-
-        _bitBuffer = (data << _bitLength) | _bitBuffer;
-        _bitLength = _bitLength + length;
-      };
-
-      _this.flush = function() {
-        if (_bitLength > 0) {
-          _out.writeByte(_bitBuffer);
-        }
-      };
-
-      return _this;
-    };
-
-    var getLZWRaster = function(lzwMinCodeSize) {
-
-      var clearCode = 1 << lzwMinCodeSize;
-      var endCode = (1 << lzwMinCodeSize) + 1;
-      var bitLength = lzwMinCodeSize + 1;
-
-      // Setup LZWTable
-      var table = lzwTable();
-
-      for (var i = 0; i < clearCode; i += 1) {
-        table.add(String.fromCharCode(i) );
-      }
-      table.add(String.fromCharCode(clearCode) );
-      table.add(String.fromCharCode(endCode) );
-
-      var byteOut = byteArrayOutputStream();
-      var bitOut = bitOutputStream(byteOut);
-
-      // clear code
-      bitOut.write(clearCode, bitLength);
-
-      var dataIndex = 0;
-
-      var s = String.fromCharCode(_data[dataIndex]);
-      dataIndex += 1;
-
-      while (dataIndex < _data.length) {
-
-        var c = String.fromCharCode(_data[dataIndex]);
-        dataIndex += 1;
-
-        if (table.contains(s + c) ) {
-
-          s = s + c;
-
-        } else {
-
-          bitOut.write(table.indexOf(s), bitLength);
-
-          if (table.size() < 0xfff) {
-
-            if (table.size() == (1 << bitLength) ) {
-              bitLength += 1;
-            }
-
-            table.add(s + c);
-          }
-
-          s = c;
-        }
-      }
-
-      bitOut.write(table.indexOf(s), bitLength);
-
-      // end code
-      bitOut.write(endCode, bitLength);
-
-      bitOut.flush();
-
-      return byteOut.toByteArray();
-    };
-
-    var lzwTable = function() {
-
-      var _map = {};
-      var _size = 0;
-
-      var _this = {};
-
-      _this.add = function(key) {
-        if (_this.contains(key) ) {
-          throw 'dup key:' + key;
-        }
-        _map[key] = _size;
-        _size += 1;
-      };
-
-      _this.size = function() {
-        return _size;
-      };
-
-      _this.indexOf = function(key) {
-        return _map[key];
-      };
-
-      _this.contains = function(key) {
-        return typeof _map[key] != 'undefined';
-      };
-
-      return _this;
-    };
-
-    return _this;
-  };
-
-  var createDataURL = function(width, height, getPixel) {
-    var gif = gifImage(width, height);
-    for (var y = 0; y < height; y += 1) {
-      for (var x = 0; x < width; x += 1) {
-        gif.setPixel(x, y, getPixel(x, y) );
-      }
-    }
-
-    var b = byteArrayOutputStream();
-    gif.write(b);
-
-    var base64 = base64EncodeOutputStream();
-    var bytes = b.toByteArray();
-    for (var i = 0; i < bytes.length; i += 1) {
-      base64.writeByte(bytes[i]);
-    }
-    base64.flush();
-
-    return 'data:image/gif;base64,' + base64;
-  };
-
-  //---------------------------------------------------------------------
-  // returns qrcode function.
-
-  return qrcode;
-}();
-
-// multibyte support
-!function() {
-
-  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
-    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
-    function toUTF8Array(str) {
-      var utf8 = [];
-      for (var i=0; i < str.length; i++) {
-        var charcode = str.charCodeAt(i);
-        if (charcode < 0x80) utf8.push(charcode);
-        else if (charcode < 0x800) {
-          utf8.push(0xc0 | (charcode >> 6),
-              0x80 | (charcode & 0x3f));
-        }
-        else if (charcode < 0xd800 || charcode >= 0xe000) {
-          utf8.push(0xe0 | (charcode >> 12),
-              0x80 | ((charcode>>6) & 0x3f),
-              0x80 | (charcode & 0x3f));
-        }
-        // surrogate pair
-        else {
-          i++;
-          // UTF-16 encodes 0x10000-0x10FFFF by
-          // subtracting 0x10000 and splitting the
-          // 20 bits of 0x0-0xFFFFF into two halves
-          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
-            | (str.charCodeAt(i) & 0x3ff));
-          utf8.push(0xf0 | (charcode >>18),
-              0x80 | ((charcode>>12) & 0x3f),
-              0x80 | ((charcode>>6) & 0x3f),
-              0x80 | (charcode & 0x3f));
-        }
-      }
-      return utf8;
-    }
-    return toUTF8Array(s);
-  };
-
-}();
-
-(function (factory) {
-  if (typeof define === 'function' && define.amd) {
-      define([], factory);
-  } else if (typeof exports === 'object') {
-      module.exports = factory();
-  }
-}(function () {
-    return qrcode;
-}));
-</script>
 <script src="config.js"></script>
 <script type="module">
-const SLOW='つながるのに時間がかかっています', APP='関根商店', VER='版 12/25-1';
-const CFG=window.TALK_CONFIG||{};
-const NOSET=!CFG.apiKey;
-const PAGE=30, FB='https://www.gstatic.com/firebasejs/13.5.1/';
-const $=s=>document.querySelector(s), app=$('#app'), dlg=$('#dlg');
+const CFG=window.TALK_CONFIG||{},FB='https://www.gstatic.com/firebasejs/13.5.1/',VER='12/26-1',SLOW='つながるのに時間がかかっています';
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ls={get(k,d){try{return JSON.parse(localStorage.getItem('talk_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('talk_'+k,JSON.stringify(v))}catch{}}};
-const rid=n=>{const a='abcdefghjkmnpqrstuvwxyz23456789';return [...crypto.getRandomValues(new Uint8Array(n))].map(x=>a[x%a.length]).join('')};
-const ico={back:'<path d="M15 5l-7 7 7 7"/>',talk:'<path d="M4 5h16v11H11l-4 4v-4H4z"/>',man:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',set:'<path d="M4 7h16M4 12h16M4 17h16"/>',cam:'<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>',send:'<path d="M4 12h15M13 6l6 6-6 6"/>',ok:'<path d="M5 12l5 5 9-10"/>'};
+const rid=n=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let o='';while(o.length<n)for(const x of crypto.getRandomValues(new Uint8Array(n)))if(x<248&&o.length<n)o+=a[x%31];return o};
+const ico={back:'<path d="M15 5l-7 7 7 7"/>',talk:'<path d="M4 5h16v11H11l-4 4v-4H4z"/>',man:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',set:'<path d="M4 7h16M4 12h16M4 17h16"/>',cam:'<path d="M4 7h4l2-2h4l2 2h4v12H4z"/><circle cx="12" cy="13" r="3.5"/>',send:'<path d="M20 4L4 11l6 3 3 6z"/>',ok:'<path d="M6 12.5l4 4 8-9"/>',plus:'<path d="M12 5v14M5 12h14"/>',se:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',add:'<circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0 1 12-5M18 13v7M14.5 16.5h7"/>',grp:'<circle cx="9" cy="9" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 6a3.5 3.5 0 0 1 0 6.5M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/>',sc:'<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/>',dot:'<circle cx="5" cy="12" r=".9"/><circle cx="12" cy="12" r=".9"/><circle cx="19" cy="12" r=".9"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg>`;
-
-/* ---- いまの状態 ---- */
-const S={ready:false,uid:null,me:null,admin:false,members:{},rooms:[],tab:'talk',room:null,msgs:[],old:[],more:false,read:{},err:'',pick:null};
-let seen=ls.get('seen',{}), drafts={};
-const invite=()=>(location.hash.match(/i=([a-z0-9]{16,40})/)||[])[1]||'';
-const kindOf=c=>c[0]==='s'?'staff':'out',staff=()=>S.me?.kind==='staff',KIND={staff:'社員',out:'外注'};
-const OS=/iPhone|iPad|iPod/.test(navigator.userAgent)?'iPhone':/Android/.test(navigator.userAgent)?'Android':'PC';
-const nameOf=u=>S.members[u]?.name||S.rooms.find(r=>r.names?.[u])?.names[u]||'退会した人';
-const roomOf=id=>S.rooms.find(r=>r.id===id);
-const title=r=>r.type==='g'?r.name:nameOf(r.members.find(u=>u!==S.uid));
-const unread=r=>Math.max(0,(r.cnt||0)-(seen[r.id]||0));
-const waits=()=>Object.values(S.members).filter(m=>m.status==='wait');
-const hm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
-const day=t=>{const d=new Date(t);return `${d.getMonth()+1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`};
-const when=t=>!t?'':day(t)===day(Date.now())?hm(t):day(t).split('（')[0];
+const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA),OS=isIOS?'iPhone':/Android/.test(UA)?'Android':'パソコン';
+const LOGO='<div class="lgo"><svg class="lg" viewBox="8 8 5176 838" aria-hidden="true"><path fill-rule="evenodd" d="M999 845C997 845 993 843 990 842C988 841 980 838 972 836C965 834 955 831 949 828C940 824 935 822 922 820C913 818 901 815 896 813C881 808 876 806 853 804C840 802 828 800 816 797C795 791 786 790 764 788C742 785 731 784 710 780C687 775 674 773 640 771C611 770 585 768 565 765C519 760 440 761 364 768C351 769 331 771 319 771C290 773 279 775 250 781C238 784 222 787 215 787C195 790 186 792 172 797C165 799 153 802 146 803C128 807 123 808 111 813C106 815 97 818 89 820C81 822 73 825 66 828C49 836 26 843 16 844L8 844L8 839C8 835 8 834 10 833C11 832 14 830 16 827C19 825 24 821 28 818C32 815 37 811 39 809C42 808 48 805 54 803C59 801 66 798 69 796C76 792 82 790 94 787C99 786 107 783 113 780C119 777 127 774 131 773C149 769 153 768 164 764C172 761 181 758 191 756C201 754 211 751 218 748C231 743 233 743 252 740C267 737 275 735 285 732C293 729 304 726 321 724C330 722 343 719 350 718C371 712 377 711 403 708C424 706 429 705 446 701C468 696 484 694 533 691C551 690 570 689 576 688C582 688 598 687 612 686C626 685 646 684 657 684C693 682 731 682 768 683C788 684 816 685 831 685C846 685 863 686 869 687C881 688 925 690 974 692C1016 694 1039 695 1079 700C1111 705 1152 708 1169 708C1183 708 1186 707 1197 699C1201 696 1206 693 1210 691C1214 689 1218 686 1220 684C1221 682 1226 679 1231 676C1235 673 1241 669 1243 668C1246 666 1251 662 1256 660C1260 657 1265 654 1266 652C1268 650 1273 647 1278 644C1282 641 1288 637 1290 636C1293 634 1298 630 1302 628C1307 625 1312 621 1314 620C1316 618 1321 614 1325 612C1329 610 1334 606 1336 605C1338 603 1343 599 1348 596C1353 593 1359 589 1362 587C1364 585 1369 582 1372 580C1375 578 1380 575 1383 573C1386 570 1391 566 1396 564C1405 558 1423 541 1426 535C1441 506 1442 482 1431 460C1427 452 1414 440 1406 436C1403 435 1397 431 1392 428C1388 425 1380 422 1375 420C1369 418 1361 414 1355 411C1348 407 1343 405 1334 404C1328 402 1318 399 1313 397C1299 391 1299 391 1279 388C1269 386 1257 383 1248 381C1229 374 1220 373 1190 372C1102 369 1086 368 1073 367C1065 366 1052 366 1043 365C1034 364 1016 363 1003 362C990 362 976 361 973 361C966 360 929 358 891 357C847 356 849 355 828 376C808 396 805 401 811 408C815 414 834 415 1060 420C1152 422 1205 425 1249 432C1289 438 1286 437 1305 447C1325 457 1324 456 1333 468C1346 482 1349 492 1346 508C1343 520 1316 553 1300 564C1296 567 1291 571 1288 573C1286 574 1280 578 1274 581C1268 584 1261 588 1257 589C1254 591 1247 594 1241 596C1235 598 1227 601 1223 603C1209 609 1204 607 1196 589C1194 583 1190 575 1188 571C1184 562 1173 550 1161 543C1150 536 1146 535 1128 533C1121 532 1101 529 1084 526C1036 518 1038 518 954 515C938 514 911 513 894 512C817 507 703 506 691 509C682 512 667 519 660 524C657 527 651 530 647 532C644 534 638 538 635 540C632 542 627 546 623 548C619 549 613 553 610 556C606 559 599 563 595 565C591 567 585 570 583 572C581 575 575 578 572 580C568 582 562 585 558 588C554 591 549 594 545 596C541 598 535 602 532 605C528 607 522 611 519 612C516 614 510 617 506 620C503 623 496 627 493 629C489 631 483 634 481 636C475 640 468 643 451 646C445 648 434 650 428 652C405 658 381 660 314 661C241 661 227 660 209 651C205 649 198 646 194 644C184 640 167 624 165 618C163 611 163 591 166 586C169 580 182 567 190 562C194 560 200 557 203 555C206 553 213 550 217 549C222 548 233 545 242 542C273 532 311 530 330 537C354 545 364 551 374 561C386 573 387 574 393 599C395 607 406 616 415 618C423 619 441 612 451 604C454 602 459 598 464 596C468 594 474 590 477 588C480 585 485 582 489 580C492 578 498 575 502 572C505 569 511 565 515 564C519 562 524 558 528 556C531 553 536 550 539 548C542 547 548 543 552 540C557 537 563 533 566 532C574 527 578 522 578 516C578 508 576 508 520 507C494 507 463 506 451 505C439 505 419 504 406 503C355 501 319 499 313 498C290 496 276 494 259 491C249 489 232 486 219 484C195 482 190 481 175 475C169 473 159 470 152 468C143 466 137 464 131 460C126 457 118 454 114 452C109 450 104 447 100 444C98 442 93 438 91 436C86 432 75 413 72 405C70 395 71 379 74 370C84 342 87 334 89 330C91 328 94 323 97 318C105 306 115 299 123 299C128 299 140 311 146 323C152 333 155 336 164 341C167 343 173 346 176 348C183 353 186 354 200 358C205 359 213 362 218 364C228 368 235 370 255 373C265 375 280 378 289 380C311 385 314 386 346 388C370 390 391 392 436 396C484 401 698 405 718 401C727 399 732 396 743 385C761 368 763 364 758 359C754 354 749 353 704 352C681 351 644 350 620 350C536 347 520 346 489 345C413 342 400 342 383 340C360 339 352 337 338 332C332 330 320 327 312 325C295 322 292 321 282 315C278 313 271 310 267 309C263 307 257 304 254 302C252 301 246 297 242 294C238 291 230 284 224 279L214 268L209 255C199 228 199 221 210 189C214 178 216 174 219 169C222 166 225 161 227 159C232 152 249 136 256 132C259 130 264 127 267 124C270 122 276 118 280 116C285 114 291 110 294 108C296 106 303 102 309 100C315 97 322 94 323 93C328 89 334 86 344 83C348 81 355 78 359 76C362 74 370 70 377 68C383 66 393 62 398 60C404 57 411 54 419 52C425 51 435 48 441 45C454 40 459 39 477 36C485 34 498 31 505 29C522 24 536 22 557 19C586 17 600 14 603 10C606 7 939 7 941 10C944 13 957 15 996 19C1027 23 1034 24 1055 29C1065 32 1080 35 1089 36C1107 38 1117 40 1127 44C1136 48 1143 50 1160 52C1169 54 1180 56 1187 58C1209 64 1229 64 1246 59C1250 57 1260 55 1267 53C1277 50 1283 48 1290 44C1303 37 1313 37 1316 44C1318 48 1314 59 1308 64C1296 73 1286 81 1279 84C1274 86 1268 90 1266 92C1263 94 1256 97 1251 100C1246 102 1238 106 1235 108C1231 111 1225 114 1220 116C1216 118 1210 121 1206 124C1203 126 1196 130 1191 132C1186 134 1179 138 1176 140C1173 142 1167 146 1162 147C1158 149 1150 153 1146 156C1141 159 1134 163 1130 165C1127 166 1121 169 1117 172C1113 174 1107 178 1102 180C1097 182 1091 186 1087 188C1083 191 1077 194 1072 196C1068 198 1061 201 1058 204C1054 207 1047 210 1042 212C1037 214 1031 218 1028 220C1025 222 1018 226 1014 228C1004 232 1001 236 1003 240C1006 246 1000 245 1125 246C1205 246 1244 246 1256 247C1265 247 1282 249 1294 250C1305 250 1320 252 1327 253C1341 255 1361 257 1390 260C1417 262 1429 263 1452 268C1464 271 1480 274 1490 275C1510 278 1512 279 1523 284C1528 286 1536 289 1541 291C1553 294 1556 296 1563 300C1567 303 1572 306 1576 308C1583 313 1599 327 1604 335C1607 337 1610 342 1613 345C1620 355 1629 381 1630 396L1630 408L1625 422C1623 429 1620 438 1618 441C1613 452 1593 472 1575 484C1571 487 1565 491 1562 493C1559 495 1554 498 1551 500C1548 502 1543 505 1540 507C1537 509 1531 513 1527 516C1522 518 1516 522 1513 524C1510 527 1505 530 1501 532C1498 533 1493 537 1490 539C1488 541 1482 545 1477 548C1473 550 1467 554 1464 556C1461 559 1456 562 1453 563C1450 565 1445 568 1442 571C1439 573 1432 577 1428 580C1423 583 1416 587 1413 589C1410 592 1405 595 1403 596C1401 597 1395 601 1392 603C1388 606 1381 610 1378 613C1374 615 1368 618 1365 621C1362 623 1357 626 1355 628C1352 629 1346 633 1342 635C1339 638 1332 642 1329 645C1325 647 1319 650 1316 653C1313 655 1309 658 1306 660C1303 661 1297 665 1294 667C1290 670 1284 674 1280 676C1276 678 1271 682 1268 685C1265 687 1261 690 1259 691C1257 692 1252 695 1248 699C1244 702 1237 706 1233 708C1229 710 1224 713 1222 715C1220 717 1214 720 1209 723C1204 726 1197 730 1194 732C1191 735 1185 739 1181 741C1177 743 1172 747 1169 749C1167 751 1162 754 1158 756C1155 758 1149 761 1146 764C1142 767 1137 770 1133 772C1130 774 1125 777 1123 779C1120 781 1114 785 1109 788C1105 791 1099 795 1096 796C1094 798 1089 802 1086 804C1082 806 1077 809 1074 812C1071 814 1065 818 1060 820C1056 822 1050 825 1048 827C1035 837 1007 847 999 845ZM2145 756C2136 754 2133 753 2120 746C2118 744 2111 742 2104 740C2098 738 2088 735 2082 732C2073 728 2066 726 2053 723C2044 722 2030 718 2024 716C2008 711 1999 709 1980 708C1971 707 1955 705 1945 703C1902 696 1885 695 1836 694C1790 693 1788 693 1785 687C1783 683 1785 680 1794 676C1799 674 1805 670 1808 668C1811 666 1816 663 1820 661C1830 656 1833 653 1836 646L1840 640L1840 512C1841 386 1841 365 1839 356C1837 349 1827 329 1821 323C1816 317 1815 313 1816 308C1818 299 1822 297 1848 296C1857 295 1872 295 1881 294C1890 293 1910 292 1926 291C1961 290 1968 289 1991 285C2017 280 2026 278 2042 277C2063 274 2071 272 2087 267C2095 264 2107 261 2114 260C2124 258 2127 257 2138 252C2144 249 2153 245 2158 244C2162 242 2170 240 2174 238C2194 229 2202 234 2237 272C2253 289 2309 349 2317 357C2340 381 2344 389 2340 398C2336 404 2312 416 2293 420C2284 422 2276 425 2269 428C2262 431 2252 434 2243 436C2236 438 2225 442 2220 444C2215 446 2204 450 2196 452C2187 454 2178 457 2175 458C2166 463 2160 465 2146 468C2137 470 2130 472 2122 476C2115 479 2105 482 2098 484C2090 486 2080 489 2075 492C2065 496 2060 497 2044 501C2030 504 2024 508 2020 518L2018 522L2017 578C2017 631 2017 634 2019 637C2023 644 2030 647 2043 645C2050 644 2054 643 2078 634C2101 626 2143 627 2173 637C2179 639 2189 642 2195 644C2203 645 2209 647 2214 650C2233 660 2250 668 2252 668C2258 670 2282 660 2290 652C2297 646 2301 645 2307 647C2312 649 2313 653 2310 657C2306 664 2299 671 2291 676C2286 679 2280 683 2278 686C2276 688 2271 691 2269 692C2267 694 2262 697 2260 700C2258 702 2253 705 2250 707C2247 709 2242 713 2239 715C2237 717 2231 721 2228 724C2224 726 2219 730 2216 732C2214 734 2209 738 2206 740C2203 742 2198 745 2196 748C2184 759 2167 762 2145 756ZM2980 749C2974 747 2957 741 2952 738C2946 735 2937 727 2931 719C2928 715 2924 710 2923 708C2921 707 2918 702 2916 699C2914 695 2910 690 2908 687C2906 685 2902 679 2899 674C2896 669 2893 664 2891 662C2889 661 2886 656 2884 652C2882 649 2878 644 2876 641C2874 639 2870 634 2869 631C2867 627 2863 621 2860 617C2856 613 2853 608 2852 606C2851 604 2848 599 2845 596C2842 593 2839 588 2837 585C2835 582 2831 577 2829 573C2826 570 2822 564 2820 560C2818 556 2814 551 2812 548C2809 546 2806 541 2805 538C2803 536 2800 531 2798 529C2796 526 2792 520 2789 516C2782 506 2780 504 2772 503C2765 503 2761 504 2752 509C2749 511 2741 514 2736 516C2731 518 2724 521 2720 523C2717 525 2710 529 2706 530C2692 536 2692 536 2692 580C2692 617 2692 620 2697 625C2700 629 2729 639 2747 644C2756 646 2761 648 2764 650C2767 652 2772 655 2775 657C2789 665 2789 672 2775 684C2772 687 2766 690 2763 692C2759 694 2754 697 2750 700C2746 703 2740 706 2736 708C2733 710 2727 714 2725 716C2722 718 2717 721 2714 723C2710 725 2705 728 2701 731C2681 745 2649 746 2627 732C2623 730 2614 726 2606 723C2598 720 2589 717 2586 716C2579 712 2570 710 2552 707C2545 706 2533 704 2527 702C2511 698 2496 695 2482 694C2459 692 2453 689 2457 680C2460 675 2478 664 2489 660C2502 656 2507 653 2515 645C2526 634 2525 662 2525 387L2524 146L2522 141C2518 134 2510 124 2500 117C2491 110 2488 106 2488 99C2488 89 2491 88 2522 85C2552 82 2561 81 2576 75C2584 73 2594 70 2600 69C2615 65 2616 65 2628 59C2634 56 2639 54 2640 54C2644 54 2660 48 2667 44C2672 41 2679 38 2682 37C2686 35 2693 32 2697 29C2701 27 2706 24 2708 23C2718 20 2723 27 2718 36C2713 44 2709 54 2707 62C2706 67 2703 76 2701 82C2692 104 2692 116 2692 239C2692 327 2693 329 2695 332C2699 340 2707 339 2722 331C2726 329 2733 325 2738 324C2743 322 2751 319 2757 316C2762 313 2769 310 2772 309C2785 306 2791 304 2798 299C2802 297 2810 294 2816 292C2821 290 2830 287 2834 284C2840 281 2848 278 2854 276C2861 274 2870 271 2876 267C2881 265 2889 261 2893 260C2897 259 2905 255 2910 253C2927 244 2955 235 2961 237C2974 240 2988 251 3041 301C3045 305 3053 312 3058 317C3063 322 3070 328 3074 332C3078 336 3082 340 3084 341C3091 347 3096 360 3093 366C3089 372 3070 383 3054 388C3049 390 3041 393 3036 396C3032 398 3023 402 3017 404C3010 406 3002 410 2997 412C2993 415 2985 418 2980 420C2975 422 2967 425 2962 428C2957 431 2949 434 2943 436C2930 440 2927 443 2928 450C2929 457 2932 464 2938 470C2941 473 2946 479 2949 482C2952 486 2959 494 2964 500C2969 506 2976 514 2979 517C2982 521 2987 527 2990 531C2994 535 3000 542 3005 547C3010 553 3016 560 3020 564C3024 568 3030 576 3035 582C3040 587 3046 594 3049 597C3052 601 3057 606 3059 610C3062 613 3066 619 3070 622C3073 626 3078 631 3080 634C3085 640 3099 650 3107 654C3113 658 3120 659 3135 660C3157 661 3164 666 3154 674C3148 679 3134 689 3131 690C3125 692 3117 697 3112 701C3109 703 3103 706 3099 708C3095 710 3088 714 3085 716C3081 719 3075 722 3071 724C3067 726 3061 730 3058 732C3043 743 2999 753 2980 749ZM4334 743C4304 740 4300 738 4284 728C4269 718 4264 713 4256 696C4245 676 4246 695 4245 506C4245 372 4244 340 4243 337C4241 331 4237 327 4227 324C4223 322 4216 319 4211 316C4206 313 4199 310 4195 308C4190 307 4183 304 4179 302C4164 296 4156 296 4139 303C4134 305 4126 308 4123 309C4119 310 4113 313 4108 316C4103 319 4097 322 4093 323C4086 326 4079 329 4071 334C4068 335 4061 338 4056 340C4052 342 4044 345 4040 348C4035 351 4027 354 4023 356C4008 361 4003 367 4001 382C3999 395 4000 617 4002 621C4005 625 4009 629 4017 631C4020 632 4027 635 4031 637C4036 638 4043 641 4049 643C4062 646 4067 648 4074 652C4077 654 4083 657 4088 659C4097 664 4099 666 4099 672C4099 682 4095 686 4082 693C4077 695 4071 699 4067 701C4064 703 4058 706 4053 708C4049 710 4042 713 4038 716C4035 718 4028 722 4025 724C4021 725 4014 729 4009 732C3993 743 3977 743 3959 732C3955 730 3947 726 3941 724C3936 722 3927 718 3923 716C3918 713 3912 710 3904 708C3898 706 3889 703 3885 701C3871 694 3865 693 3832 690C3808 689 3798 689 3771 691C3756 692 3752 691 3749 686C3746 679 3756 666 3769 660C3772 658 3779 654 3783 652C3787 649 3793 646 3797 645C3810 641 3815 636 3820 623C3822 618 3822 617 3822 486C3821 339 3822 352 3814 340C3805 327 3803 326 3774 325C3755 324 3752 324 3748 322C3742 320 3741 317 3743 312C3745 308 3760 296 3767 293C3770 291 3776 287 3780 284C3783 281 3789 278 3792 276C3795 274 3800 271 3804 269C3807 266 3813 262 3816 260C3820 258 3826 255 3830 252C3833 249 3839 246 3843 245C3847 243 3855 240 3860 237C3874 229 3877 229 3902 229C3927 228 3930 229 3944 237C3949 240 3956 244 3959 246C3967 250 3983 268 3986 275C3989 281 3996 303 3997 308C4000 328 4014 331 4042 316C4048 313 4058 309 4062 308C4067 306 4075 303 4079 300C4084 298 4093 294 4099 292C4106 290 4115 286 4118 284C4122 282 4131 278 4137 276C4144 274 4153 270 4157 268C4161 265 4169 262 4175 260C4181 258 4189 255 4193 252C4197 250 4206 246 4213 244C4220 242 4228 238 4232 236C4236 234 4245 230 4251 228C4258 226 4266 222 4270 220C4278 216 4282 214 4288 214C4298 213 4301 214 4306 217C4308 219 4314 223 4318 226C4321 228 4327 233 4331 235C4335 238 4341 243 4344 245C4348 248 4354 252 4356 254C4359 256 4364 259 4367 260C4371 261 4378 264 4382 266C4400 274 4410 275 4452 276C4472 276 4486 277 4487 278C4491 279 4494 283 4492 287C4490 291 4479 304 4474 307C4472 309 4467 312 4465 315C4462 317 4456 321 4451 324C4439 329 4425 343 4423 350C4422 355 4422 585 4423 596C4425 608 4432 622 4441 632C4450 642 4455 644 4483 645C4501 645 4505 646 4507 647C4513 651 4511 656 4503 660C4500 662 4495 665 4491 668C4487 671 4482 674 4478 676C4475 678 4470 681 4468 683C4465 685 4461 688 4458 690C4454 693 4449 696 4446 699C4443 701 4438 706 4434 708C4430 711 4425 715 4422 718C4420 721 4415 724 4412 726C4409 728 4404 732 4402 733C4389 743 4364 746 4334 743ZM3444 739C3435 738 3426 736 3417 732C3405 727 3402 727 3390 724C3384 723 3378 721 3374 718C3370 716 3362 712 3357 709C3343 702 3325 686 3319 675C3315 665 3315 669 3314 510L3314 360L3311 355C3301 334 3276 323 3252 330C3244 332 3243 331 3248 323C3254 313 3255 312 3261 309C3264 307 3270 303 3274 300C3279 297 3285 293 3288 292C3292 290 3297 287 3300 285C3302 283 3309 279 3315 276C3321 273 3327 269 3330 267C3333 265 3340 262 3345 260C3351 257 3358 254 3362 251C3365 249 3371 246 3374 245C3378 244 3385 241 3390 238C3410 229 3421 232 3442 253C3445 255 3450 258 3454 260C3458 262 3464 266 3467 268C3486 280 3541 283 3571 273C3583 269 3586 269 3589 273C3594 279 3589 297 3579 308C3576 311 3572 315 3570 318C3568 320 3564 323 3561 324C3559 326 3554 329 3552 331C3544 337 3541 338 3522 342C3502 346 3498 348 3495 354C3491 362 3491 369 3491 484C3491 599 3491 611 3495 618C3498 625 3513 639 3520 643C3524 644 3531 648 3536 650C3549 656 3555 658 3574 659C3592 661 3598 663 3599 667C3600 670 3599 672 3593 675C3591 677 3586 680 3583 683C3580 685 3574 689 3570 692C3565 695 3560 699 3557 701C3555 703 3550 706 3547 708C3543 710 3537 713 3532 716C3528 719 3521 723 3517 724C3514 725 3506 728 3501 731C3487 738 3482 739 3464 740C3455 740 3446 740 3444 739ZM5012 736C5009 735 5003 733 4998 731C4993 729 4985 726 4980 725C4959 721 4955 720 4946 716C4934 711 4926 710 4909 708C4896 706 4884 704 4862 699C4836 693 4770 689 4694 689C4636 689 4634 689 4645 674C4650 666 4653 664 4663 660C4667 658 4673 654 4676 652C4679 650 4685 646 4690 644C4700 639 4702 635 4704 626C4706 614 4705 348 4703 344C4700 338 4692 325 4687 319C4680 311 4678 307 4678 302C4678 293 4685 291 4718 288C4731 288 4754 286 4770 284C4812 281 4857 278 4894 277C4944 275 4948 275 4964 267C4969 265 4977 262 4981 261C4992 258 4997 256 5005 251C5009 249 5016 246 5020 244C5025 243 5033 240 5039 237C5049 232 5050 232 5056 232C5068 232 5070 234 5131 298C5180 351 5179 350 5182 350C5184 350 5184 351 5184 362L5184 375L5181 375C5179 376 5175 377 5173 379C5166 383 5161 386 5152 388C5148 389 5140 393 5134 396C5127 399 5119 402 5115 404C5111 405 5102 408 5096 411C5090 414 5082 418 5078 419C5066 422 5062 424 5055 428C5049 432 5044 433 5030 438C5026 439 5020 442 5016 444C5012 446 5005 449 5001 451C4986 455 4984 456 4977 460C4973 462 4966 465 4960 467C4955 469 4945 473 4938 476C4932 479 4923 483 4920 484C4916 485 4908 489 4902 492C4877 505 4878 501 4879 554C4879 601 4879 603 4885 608C4890 612 4892 613 4930 614C4969 616 4975 617 5000 621C5010 623 5028 625 5040 626C5068 630 5075 631 5087 636C5106 645 5132 646 5144 638C5157 629 5166 627 5169 633C5171 636 5169 640 5162 644C5159 646 5155 649 5153 652C5150 654 5146 658 5143 660C5139 662 5134 666 5132 669C5129 671 5124 674 5121 677C5117 679 5112 682 5110 685C5108 687 5103 690 5101 691C5099 693 5094 696 5091 699C5088 701 5083 706 5079 708C5075 711 5070 715 5068 717C5065 719 5060 723 5056 725C5051 728 5045 731 5042 733C5036 737 5022 738 5012 736ZM2717 492C2722 489 2730 486 2737 484C2744 482 2752 479 2758 476C2762 473 2771 470 2777 468C2783 466 2792 462 2796 460C2800 457 2808 454 2814 452C2820 450 2829 447 2834 444C2839 441 2847 438 2854 436C2860 434 2868 431 2874 427C2880 425 2887 421 2890 420C2912 414 2921 402 2914 388C2911 381 2855 328 2846 324C2835 317 2812 321 2789 332C2782 335 2774 338 2766 340C2758 342 2750 345 2743 348C2737 351 2727 354 2720 356C2703 361 2700 363 2695 372L2692 376L2692 429C2692 487 2692 491 2697 495C2701 498 2706 498 2717 492ZM2054 468C2071 465 2075 464 2087 459C2093 457 2102 454 2112 452C2120 450 2130 447 2135 445C2140 443 2147 440 2152 439C2168 433 2171 429 2168 418C2166 409 2162 402 2155 393C2152 389 2148 383 2145 380C2143 377 2140 374 2139 374C2139 373 2136 370 2133 366C2130 362 2126 357 2124 356C2122 355 2119 351 2117 348C2112 342 2110 340 2091 320C2081 310 2080 308 2070 304C2055 296 2049 296 2034 306C2020 316 2020 314 2020 395C2020 480 2018 475 2054 468ZM4912 460C4917 457 4926 454 4932 452C4938 450 4947 447 4952 444C4958 441 4967 438 4973 436C4980 434 4989 431 4994 428C4999 425 5007 422 5010 421C5024 417 5027 413 5026 403C5026 396 5025 395 4995 364C4979 348 4965 334 4963 332C4962 330 4958 326 4956 324C4953 322 4950 318 4948 316C4945 313 4941 309 4934 306L4924 300L4912 300C4894 300 4888 303 4883 312L4880 316L4880 386C4880 452 4881 456 4882 459C4887 468 4896 468 4912 460ZM825 252C898 248 908 246 922 236C926 233 932 230 936 228C939 226 945 222 948 219C952 217 957 213 960 212C964 210 969 207 973 204C977 201 982 198 986 196C993 192 1008 180 1011 176C1016 166 1010 156 995 146C990 143 984 139 981 137C978 136 972 133 968 131C964 130 958 127 954 125C945 120 944 119 930 116C923 114 914 111 910 109C901 104 896 102 880 99C872 98 860 95 854 93C839 88 832 87 807 83C795 82 777 79 766 77C732 70 703 68 647 68C588 68 558 70 534 76C518 80 508 82 495 84C480 86 472 89 462 93C458 95 451 98 446 100C439 102 433 104 429 107C425 110 419 114 415 115C409 118 406 121 392 134C387 138 377 149 375 153C369 163 369 184 374 199C377 207 395 225 404 228C407 229 413 232 418 235C446 251 489 253 721 254C785 254 807 254 825 252ZM3422 182C3392 180 3383 178 3369 172C3364 169 3356 166 3352 165C3347 164 3338 161 3331 159C3322 156 3315 155 3306 154C3298 153 3291 152 3290 151C3281 148 3284 138 3295 134C3297 133 3302 131 3305 130C3308 129 3314 126 3317 124C3321 122 3329 118 3335 116C3342 114 3350 110 3354 108C3357 106 3364 102 3370 101C3376 99 3384 95 3389 92C3401 86 3411 83 3424 84C3434 85 3438 86 3446 93C3449 95 3454 99 3458 100C3461 102 3467 105 3472 108C3487 118 3523 123 3548 119C3564 117 3573 118 3574 124C3574 130 3564 142 3554 148C3552 149 3546 153 3542 156C3537 158 3530 162 3524 164C3520 166 3511 169 3506 171C3492 178 3481 180 3456 181C3450 182 3442 182 3439 182C3436 183 3428 182 3422 182Z"/></svg><b>関根商店</b></div>';
+const av=(t,{g,s=52,off,a=''}={})=>{const c=[...(t||'？')].slice(0,4),l=c.length,f={1:.46,2:.34,3:.27,4:.25}[l],x=l<4?esc(c.join('')):esc(c.slice(0,2).join(''))+'<br>'+esc(c.slice(2).join(''));return`<${a?'button '+a:'span aria-hidden="true"'} class="av${g?' g':''}${off?' off':''}" style="width:${s}px;height:${s}px;font-size:${(s*f).toFixed(1)}px">${x}</${a?'button':'span'}>`};
+const hm=t=>{const d=new Date(t);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')},md=t=>{const d=new Date(t);return`${d.getMonth()+1}月${d.getDate()}日`};
+const back=(t,r='')=>`<header class="b"><button class="ib" data-a="back" aria-label="戻る">${svg('back')}</button><h1>${esc(t)}</h1>${r}</header>`;
+const btn=(t,a,c='',v='')=>`<button class="big ${c}" data-a="${a}" data-v="${esc(v)}">${t}</button>`;
 let tt;const toast=s=>{const e=$('#toast');e.textContent=s;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2600)};
-const fail=e=>{console.error(e);toast(e?.code==='permission-denied'?'許可がないため、できませんでした':'できませんでした。電波を確かめてください')};
+const fail=e=>{console.error(e);toast(e?.code==='permission-denied'?'今は、できません':'できませんでした。電波を確かめてください')};
+const sheet=(h,c='')=>{dlg.className=c;dlg.innerHTML=c==='pic'?h:`<div class="st">${h}</div>`;if(!dlg.open)dlg.showModal()};
+const shut=btn('閉じる','shut','p'),ttl=t=>`<b style="font-size:21px;line-height:1.5">${t}</b>`;
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+const js=u=>new Promise((k,n)=>{const s=document.createElement('script');s.src=u;s.onload=k;s.onerror=n;document.head.append(s)});
+const qrOf=async u=>{if(!window.qrcode)await js('qr.js');const q=qrcode(0,'M');q.addData(u);q.make();return`<div class="qr">${q.createSvgTag({scalable:true,margin:2})}</div>`};
+const ms=x=>x?.toMillis?x.toMillis():0;
+const wait=t=>new Promise(r=>setTimeout(r,t));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)Promise.resolve(act(b.dataset.a,b.dataset.v,b)).catch(fail)});
+async function fire(){const[{initializeApp},A,F]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]);
+  const fa=initializeApp(CFG),au=A.getAuth(fa),db=F.initializeFirestore(fa,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
+  await au.authStateReady();if(!au.currentUser)await A.signInAnonymously(au);
+  return{F,db,uid:au.currentUser.uid,doc:(...p)=>F.doc(db,...p),col:(...p)=>F.collection(db,...p)}}
 
-/* ---- 本番の置き場所 ---- */
+const APP='関根商店',PAGE=30,ME='#17212e';
+const COL=[['青','#1463d8'],['濃い青','#173a8c'],['緑','#0b7a4b'],['桃','#c2326e'],['紫','#6b3fc4'],['だいだい','#b8500a'],['茶','#7a4a2b'],['黒','#17212e']],SIZ=[['ふつう',1],['大きい',1.12],['もっと大きい',1.25]];
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem('talk_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('talk_'+k,JSON.stringify(v))}catch{}}};
+const S={ready:false,uid:null,dev:null,me:null,links:[],gi:[],rooms:[],mine:ls.get('mine',{}),tab:'talk',room:null,page:null,msgs:[],old:[],more:false,read:{},err:'',q:'',inv:null};
+let seen=ls.get('seen',{}),drafts={},api,shown='';
+const hash=()=>location.hash.match(/^#([if])=([a-z0-9]{8,40})$/)||[];
+const alone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+const pid=()=>S.dev?.pid,lid=(a,b)=>[a,b].sort().join('_'),other=l=>l.m.find(x=>x!==pid());
+const good=()=>S.me&&S.me.status==='ok'&&S.me.dev===S.uid;
+const nameOf=p=>p===pid()?S.me.name:S.links.find(l=>l.m.includes(p))?.names[p]||S.rooms.find(r=>r.names?.[p])?.names[p]||'退会した人';
+const roomOf=id=>S.rooms.find(r=>r.id===id),linkOf=p=>S.links.find(l=>l.m.includes(p));
+const title=r=>r.type==='g'?r.name:nameOf(r.members.find(u=>u!==pid())),tn=r=>r.type==='g'?`${r.name}（${r.members.length}）`:title(r);
+const ja=(a,b)=>a.localeCompare(b,'ja');
+const friends=()=>S.links.filter(l=>l.st==='ok').map(l=>({id:other(l),name:nameOf(other(l))})).sort((a,b)=>ja(a.name,b.name));
+const asks=h=>S.links.filter(l=>l.st==='wait'&&l.by!==pid()&&!!S.mine.hide?.includes(l.id)===!!h);
+const outs=()=>S.links.filter(l=>l.st==='wait'&&l.by===pid());
+const unread=r=>Math.max(0,(r.cnt||0)-(seen[r.id]||0));
+const day=t=>{const d=new Date(t),n=new Date(),k=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),g=Math.round((k(n)-k(d))/864e5);return g===0?'今日':g===1?'昨日':g>1&&g<7?'日月火水木金土'[d.getDay()]+'曜日':md(t)};
+const when=t=>!t?'':day(t)==='今日'?hm(t):day(t);
+const look=()=>{const r=document.documentElement.style;r.setProperty('--c',S.mine.color||COL[0][1]);r.setProperty('--z',S.mine.size||1)};look();
+
+/* ---- 置き場所とのやりとり ---- */
 async function cloud(){
-  const [{initializeApp},A,F]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]);
-  const fa=initializeApp(CFG), au=A.getAuth(fa);
-  const db=F.initializeFirestore(fa,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
-  const doc=(...p)=>F.doc(db,...p), col=(...p)=>F.collection(db,...p);
-  await au.authStateReady(); if(!au.currentUser) await A.signInAnonymously(au);
-  S.uid=au.currentUser.uid; const me=S.uid;
-  let un=[], ur=[], started=false;
-  const lost=e=>{console.error(e); if(e.code==='permission-denied'){S.err='読み込みの許可がありません';draw()}};
-  const at=d=>d.data({serverTimestamps:'estimate'});
-  const ms=x=>x?.toMillis?x.toMillis():0;
+  const{F,db,uid,doc,col}=await fire();S.uid=uid;const now=F.serverTimestamp;
+  let un=[],ur=[],up=null,wp='',started=false,retry=0,marked='',told=new Set();
+  const lost=e=>{console.error(e);if(e.code==='permission-denied'&&retry++<5)setTimeout(()=>{stop();if(good())begin()},2000*retry);else toast('読み込めないものがあります（'+(e.code||'')+'）')};
+  const at=d=>d.data({serverTimestamps:'estimate'}),all=(q,f)=>F.onSnapshot(q,s=>{f(s.docs.map(d=>({...at(d),id:d.id})));names();draw()},lost);
   const msg=d=>{const x=at(d);return{...x,id:d.id,at:ms(x.at),snap:d,wait:d.metadata.hasPendingWrites}};
-  function begin(){ if(started)return; started=true;
-    if(staff())un.push(F.onSnapshot(col('members'),q=>{S.members={};q.forEach(d=>S.members[d.id]={...d.data(),id:d.id});S.me=S.members[me]||S.me;draw()},lost));
-    un.push(F.onSnapshot(F.query(col('rooms'),F.where('members','array-contains',me)),q=>{S.rooms=q.docs.map(d=>{const x=at(d);return{...x,id:d.id,lt:ms(x.last?.at)||ms(x.at)}});draw();api.mark()},lost));
-  }
+  function begin(){if(started)return;started=true;const p=pid(),W=(c,k,o)=>F.query(col(c),F.where(k,o,p));
+    un=[all(W('links','m','array-contains'),a=>S.links=a),all(W('gi','to','=='),a=>S.gi=a),
+      all(W('rooms','members','array-contains'),a=>{S.rooms=a.map(x=>({...x,lt:ms(x.last?.at)||ms(x.at)}));api.mark()}),
+      F.onSnapshot(doc('mine',p),d=>{if(d.exists()){S.mine=d.data();ls.set('mine',S.mine);look()}draw()},lost)]}
   const stop=()=>{un.forEach(f=>f());un=[];started=false};
-  /* 手元の控えに「登録なし」と残っていると、確かめが終わった知らせが来ない。知らせも受け取る形にする */
-  let sig;const slow=setTimeout(()=>{if(!S.ready){S.err=SLOW;draw()}},12000);
-  F.onSnapshot(doc('members',me),{includeMetadataChanges:true},d=>{
-    if(!S.ready&&d.metadata.fromCache&&!d.exists()&&navigator.onLine)return;
-    const g=JSON.stringify(d.data()||0);if(S.ready&&g===sig)return;sig=g;S.ready=true;clearTimeout(slow);if(S.err===SLOW)S.err='';
-    S.me=d.exists()?{...d.data(),id:me}:null;if(S.me&&!staff())S.members={[me]:S.me};
-    if(S.me?.status==='ok')begin(); else stop();
-    draw()},lost);
+  /* 名前を直したら、友だちと部屋の表示もそろえる */
+  function names(){const p=pid(),n=S.me?.name;if(!good())return;for(const[c,a]of[['links',S.links],['rooms',S.rooms]])for(const x of a)if(x.names?.[p]!==n&&!told.has(x.id+n)){told.add(x.id+n);F.updateDoc(doc(c,x.id),{['names.'+p]:n}).catch(console.error)}}
+  const slow=setTimeout(()=>{if(!S.ready){S.err=SLOW;draw()}},12000),ready=()=>{S.ready=true;clearTimeout(slow);S.err='';draw()};
+  const blank=d=>d.metadata.hasPendingWrites||(d.metadata.fromCache&&!d.exists()&&navigator.onLine);
+  F.onSnapshot(doc('devices',uid),{includeMetadataChanges:true},d=>{if(blank(d))return;S.dev=d.exists()?d.data():null;
+    if(!S.dev){S.me=null;return ready()}
+    if(wp===S.dev.pid)return;wp=S.dev.pid;up?.();stop();
+    up=F.onSnapshot(doc('people',wp),{includeMetadataChanges:true},d=>{if(blank(d))return;S.me=d.exists()?{...d.data(),id:wp}:null;good()?(begin(),names()):stop();ready()},e=>{wp='';lost(e)})},lost);
   addEventListener('online',draw);addEventListener('offline',draw);
-  F.getDoc(doc('admins',me)).then(d=>{S.admin=d.exists();draw()}).catch(()=>{});
-  /* 画面を閉じて3分たったら読み込みを休む */
+  /* 閉じて3分たったら読み込みを休む */
   let tm;document.addEventListener('visibilitychange',()=>{clearTimeout(tm);if(document.hidden)tm=setTimeout(()=>F.disableNetwork(db),180000);else F.enableNetwork(db).then(()=>api.mark())});
-  const api={
-    async first(code,name){await F.setDoc(doc('admins',me),{code,at:F.serverTimestamp()});await F.setDoc(doc('members',me),{name,kind:'staff',os:OS,status:'ok',at:F.serverTimestamp()});S.admin=true},
-    join:(code,name)=>F.setDoc(doc('members',me),{name,code,kind:kindOf(code),os:OS,status:'wait',at:F.serverTimestamp()}),
-    rename:name=>F.updateDoc(doc('members',me),{name}),
-    open(id){ur.forEach(f=>f());S.msgs=[];S.old=[];S.read={};S.more=false;
-      ur=[F.onSnapshot(F.query(col('rooms',id,'messages'),F.orderBy('at','desc'),F.limit(PAGE)),q=>{if(!q.metadata.fromCache)q.docChanges().forEach(c=>{const x=c.doc.data();if(c.type==='added'&&x.by!==me&&x.at){const l=Date.now()-ms(x.at);if(l<60000)S.lag=[l,...(S.lag||[])].slice(0,10)}});S.msgs=q.docs.map(msg).reverse();if(!S.old.length)S.more=q.size===PAGE;draw();api.mark()},lost),
-          F.onSnapshot(doc('rooms',id,'state','read'),d=>{const x=d.exists()?at(d):{};S.read={};for(const k in x)S.read[k]=ms(x[k]);draw()},lost)]},
+  const last=(b,id,m,t)=>{if(S.msgs.at(-1)?.id===m.id)b.update(doc('rooms',id),{last:{t:t.slice(0,60),by:pid(),at:F.Timestamp.fromMillis(m.at)}})};
+  const mine=x=>{S.mine={...S.mine,...x};ls.set('mine',S.mine);look();draw();return F.setDoc(doc('mine',pid()),x,{merge:true})};
+  return api={mine,
+    async peek(c){const d=await F.getDoc(doc('invites',c));if(!d.exists())return null;const x=d.data();return x.used||ms(x.until)<Date.now()?null:{code:c,pid:x.pid,re:x.re,name:x.name}},
+    async join(v,name){const b=F.writeBatch(db);b.update(doc('invites',v.code),{used:uid});b.set(doc('devices',uid),{pid:v.pid,code:v.code,os:OS,at:now()});
+      v.re?b.update(doc('people',v.pid),{dev:uid,os:OS}):b.set(doc('people',v.pid),{name,status:'ok',dev:uid,os:OS,at:now()});await b.commit()},
+    rename:name=>F.updateDoc(doc('people',pid()),{name}),
+    async who(p){const d=await F.getDoc(doc('people',p));return d.exists()&&d.data().status==='ok'?d.data().name:null},
+    async ask(p,name){const m=[pid(),p].sort();await F.setDoc(doc('links',lid(...m)),{m,names:{[pid()]:S.me.name,[p]:name},by:pid(),st:'wait',at:now()})},
+    async allow(l){if(S.mine.hide?.includes(l))mine({hide:S.mine.hide.filter(x=>x!==l)});await F.updateDoc(doc('links',l),{st:'ok',['names.'+pid()]:S.me.name})},
+    cut:l=>F.deleteDoc(doc('links',l)),
+    async group(name,ids){const d=F.doc(col('rooms'));await F.setDoc(d,{type:'g',name,members:[pid()],names:{[pid()]:S.me.name},by:pid(),cnt:0,at:now()});await this.call(d.id,name,1,ids);return d.id},
+    call:(room,name,n,ids)=>Promise.all(ids.map(to=>F.setDoc(doc('gi',room+'_'+to),{room,to,from:pid(),name,fname:S.me.name,n,at:now()}))),
+    async enter(g){const b=F.writeBatch(db);b.update(doc('rooms',g.room),{members:F.arrayUnion(pid()),['names.'+pid()]:S.me.name});b.delete(doc('gi',g.id));await b.commit()},
+    pass:g=>F.deleteDoc(doc('gi',g)),
+    leave:(r,p)=>F.updateDoc(doc('rooms',r),{members:F.arrayRemove(p)}),
+    gname:(r,name)=>F.updateDoc(doc('rooms',r),{name}),
+    async direct(p){const id=lid(pid(),p);if(!roomOf(id))try{const m=[pid(),p].sort();await F.setDoc(doc('rooms',id),{type:'p',members:m,names:{[pid()]:S.me.name,[p]:nameOf(p)},by:pid(),cnt:0,at:now()})}catch(e){if(e.code!=='permission-denied')throw e}for(let i=0;i<30&&!roomOf(id);i++)await wait(100);return id},
+    open(id){ur.forEach(f=>f());S.msgs=[];S.old=[];S.read={};S.more=false;marked='';const no=e=>{console.warn(e.code)};
+      ur=[F.onSnapshot(F.query(col('rooms',id,'messages'),F.orderBy('at','desc'),F.limit(PAGE)),q=>{if(!q.metadata.fromCache)q.docChanges().forEach(c=>{const x=c.doc.data();if(c.type==='added'&&x.by!==pid()&&x.at){const l=Date.now()-ms(x.at);if(l<60000)S.lag=[l,...(S.lag||[])].slice(0,5)}});S.msgs=q.docs.map(msg).reverse();if(!S.old.length)S.more=q.size===PAGE;draw();api.mark()},no),
+        F.onSnapshot(doc('rooms',id,'state','read'),d=>{const x=d.exists()?at(d):{};S.read={};for(const k in x)S.read[k]=ms(x[k]);draw()},no)]},
     close(){ur.forEach(f=>f());ur=[]},
     async older(){const f=(S.old[0]||S.msgs[0])?.snap;if(!f)return;const q=await F.getDocs(F.query(col('rooms',S.room,'messages'),F.orderBy('at','desc'),F.startAfter(f),F.limit(PAGE)));S.old=[...q.docs.map(msg).reverse(),...S.old];S.more=q.size===PAGE;draw()},
-    send(id,{t,th,full}){const b=F.writeBatch(db),m=F.doc(col('rooms',id,'messages')),now=F.serverTimestamp();
-      b.set(m,th?{by:me,at:now,kind:'p',t:'',th}:{by:me,at:now,kind:'t',t});
-      if(th)b.set(doc('rooms',id,'photos',m.id),{by:me,d:full});
-      b.update(doc('rooms',id),{last:{t:th?'写真':t.slice(0,60),by:me,at:now},cnt:F.increment(1)});
-      return b.commit()},
-    edit:(id,m,t)=>{const b=F.writeBatch(db);b.update(doc('rooms',id,'messages',m.id),{t,ed:true});last(b,id,m,t);return b.commit()},
-    cancel:(id,m)=>{const b=F.writeBatch(db);b.update(doc('rooms',id,'messages',m.id),{t:'',kind:'x',th:F.deleteField()});if(m.kind==='p')b.delete(doc('rooms',id,'photos',m.id));last(b,id,m,'取り消しました');return b.commit()},
+    send(id,{t,th,full}){const b=F.writeBatch(db),m=F.doc(col('rooms',id,'messages')),n=now(),by=pid();b.set(m,th?{by,at:n,kind:'p',t:'',th}:{by,at:n,kind:'t',t});if(th)b.set(doc('rooms',id,'photos',m.id),{by,d:full});
+      b.update(doc('rooms',id),{last:{t:th?'写真を送りました':t.slice(0,60),by,at:n},cnt:F.increment(1)});return b.commit()},
+    edit(id,m,t){const b=F.writeBatch(db);b.update(doc('rooms',id,'messages',m.id),{t,ed:true});last(b,id,m,t);return b.commit()},
+    cancel(id,m){const b=F.writeBatch(db);b.update(doc('rooms',id,'messages',m.id),{t:'',kind:'x',th:F.deleteField()});if(m.kind==='p')b.delete(doc('rooms',id,'photos',m.id));last(b,id,m,'取り消しました');return b.commit()},
     async photo(id,m){return(await F.getDoc(doc('rooms',id,'photos',m.id))).data()?.d},
-    mark(){const r=roomOf(S.room),m=S.msgs.at(-1);if(!r||document.hidden)return;if(seen[r.id]!==r.cnt){seen[r.id]=r.cnt||0;ls.set('seen',seen);draw()}
-      const o=[...S.msgs].reverse().find(x=>x.by!==me);if(m&&o&&!m.wait&&!(S.read[me]>=o.at)&&marked!==o.id){marked=o.id;F.setDoc(doc('rooms',r.id,'state','read'),{[me]:F.serverTimestamp()},{merge:true}).catch(()=>marked='')}},
-    async group(name,ids){const d=F.doc(col('rooms'));await F.setDoc(d,{type:'g',name,members:[me,...ids],names:names([me,...ids]),by:me,cnt:0,at:F.serverTimestamp()});return d.id},
-    async direct(u){const id='p_'+[me,u].sort().join('_');if(!roomOf(id))await F.setDoc(doc('rooms',id),{type:'p',members:[me,u].sort(),names:names([me,u]),by:me,cnt:0,at:F.serverTimestamp()});return id},
-    saveGroup:(id,name,ids)=>F.updateDoc(doc('rooms',id),{name,members:ids,names:names(ids)}),
-    async invite(k){const c=(k==='out'?'g':'s')+rid(20);await F.setDoc(doc('invites',c),{by:me,kind:k,until:F.Timestamp.fromMillis(Date.now()+3*864e5)});return c},
-    status:(u,status)=>F.updateDoc(doc('members',u),{status})
+    mark(){const r=roomOf(S.room),m=S.msgs.at(-1),p=pid();if(!r||document.hidden)return;if(seen[r.id]!==r.cnt){seen[r.id]=r.cnt||0;ls.set('seen',seen);draw()}
+      const o=[...S.msgs].reverse().find(x=>x.by!==p);if(m&&o&&!m.wait&&!(S.read[p]>=o.at)&&marked!==o.id){marked=o.id;F.setDoc(doc('rooms',r.id,'state','read'),{[p]:now()},{merge:true}).catch(()=>marked='')}}
   };
-  let marked='';
-  const names=a=>Object.fromEntries(a.map(u=>[u,nameOf(u)]));
-  function last(b,id,m,t){const all=S.msgs;if(all.at(-1)?.id===m.id)b.update(doc('rooms',id),{last:{t:t.slice(0,60),by:me,at:F.Timestamp.fromMillis(m.at)}})}
-  return api;
 }
 
 /* ---- 画面 ---- */
-let api, shown='';
-const av=(t,g)=>`<span class="av${g?' g':''}" aria-hidden="true">${esc([...(t||'？')][0])}</span>`;
-const LOGO='<svg class="lg" viewBox="8 8 5176 838" aria-hidden="true"><path fill-rule="evenodd" d="M999 845C997 845 993 843 990 842C988 841 980 838 972 836C965 834 955 831 949 828C940 824 935 822 922 820C913 818 901 815 896 813C881 808 876 806 853 804C840 802 828 800 816 797C795 791 786 790 764 788C742 785 731 784 710 780C687 775 674 773 640 771C611 770 585 768 565 765C519 760 440 761 364 768C351 769 331 771 319 771C290 773 279 775 250 781C238 784 222 787 215 787C195 790 186 792 172 797C165 799 153 802 146 803C128 807 123 808 111 813C106 815 97 818 89 820C81 822 73 825 66 828C49 836 26 843 16 844L8 844L8 839C8 835 8 834 10 833C11 832 14 830 16 827C19 825 24 821 28 818C32 815 37 811 39 809C42 808 48 805 54 803C59 801 66 798 69 796C76 792 82 790 94 787C99 786 107 783 113 780C119 777 127 774 131 773C149 769 153 768 164 764C172 761 181 758 191 756C201 754 211 751 218 748C231 743 233 743 252 740C267 737 275 735 285 732C293 729 304 726 321 724C330 722 343 719 350 718C371 712 377 711 403 708C424 706 429 705 446 701C468 696 484 694 533 691C551 690 570 689 576 688C582 688 598 687 612 686C626 685 646 684 657 684C693 682 731 682 768 683C788 684 816 685 831 685C846 685 863 686 869 687C881 688 925 690 974 692C1016 694 1039 695 1079 700C1111 705 1152 708 1169 708C1183 708 1186 707 1197 699C1201 696 1206 693 1210 691C1214 689 1218 686 1220 684C1221 682 1226 679 1231 676C1235 673 1241 669 1243 668C1246 666 1251 662 1256 660C1260 657 1265 654 1266 652C1268 650 1273 647 1278 644C1282 641 1288 637 1290 636C1293 634 1298 630 1302 628C1307 625 1312 621 1314 620C1316 618 1321 614 1325 612C1329 610 1334 606 1336 605C1338 603 1343 599 1348 596C1353 593 1359 589 1362 587C1364 585 1369 582 1372 580C1375 578 1380 575 1383 573C1386 570 1391 566 1396 564C1405 558 1423 541 1426 535C1441 506 1442 482 1431 460C1427 452 1414 440 1406 436C1403 435 1397 431 1392 428C1388 425 1380 422 1375 420C1369 418 1361 414 1355 411C1348 407 1343 405 1334 404C1328 402 1318 399 1313 397C1299 391 1299 391 1279 388C1269 386 1257 383 1248 381C1229 374 1220 373 1190 372C1102 369 1086 368 1073 367C1065 366 1052 366 1043 365C1034 364 1016 363 1003 362C990 362 976 361 973 361C966 360 929 358 891 357C847 356 849 355 828 376C808 396 805 401 811 408C815 414 834 415 1060 420C1152 422 1205 425 1249 432C1289 438 1286 437 1305 447C1325 457 1324 456 1333 468C1346 482 1349 492 1346 508C1343 520 1316 553 1300 564C1296 567 1291 571 1288 573C1286 574 1280 578 1274 581C1268 584 1261 588 1257 589C1254 591 1247 594 1241 596C1235 598 1227 601 1223 603C1209 609 1204 607 1196 589C1194 583 1190 575 1188 571C1184 562 1173 550 1161 543C1150 536 1146 535 1128 533C1121 532 1101 529 1084 526C1036 518 1038 518 954 515C938 514 911 513 894 512C817 507 703 506 691 509C682 512 667 519 660 524C657 527 651 530 647 532C644 534 638 538 635 540C632 542 627 546 623 548C619 549 613 553 610 556C606 559 599 563 595 565C591 567 585 570 583 572C581 575 575 578 572 580C568 582 562 585 558 588C554 591 549 594 545 596C541 598 535 602 532 605C528 607 522 611 519 612C516 614 510 617 506 620C503 623 496 627 493 629C489 631 483 634 481 636C475 640 468 643 451 646C445 648 434 650 428 652C405 658 381 660 314 661C241 661 227 660 209 651C205 649 198 646 194 644C184 640 167 624 165 618C163 611 163 591 166 586C169 580 182 567 190 562C194 560 200 557 203 555C206 553 213 550 217 549C222 548 233 545 242 542C273 532 311 530 330 537C354 545 364 551 374 561C386 573 387 574 393 599C395 607 406 616 415 618C423 619 441 612 451 604C454 602 459 598 464 596C468 594 474 590 477 588C480 585 485 582 489 580C492 578 498 575 502 572C505 569 511 565 515 564C519 562 524 558 528 556C531 553 536 550 539 548C542 547 548 543 552 540C557 537 563 533 566 532C574 527 578 522 578 516C578 508 576 508 520 507C494 507 463 506 451 505C439 505 419 504 406 503C355 501 319 499 313 498C290 496 276 494 259 491C249 489 232 486 219 484C195 482 190 481 175 475C169 473 159 470 152 468C143 466 137 464 131 460C126 457 118 454 114 452C109 450 104 447 100 444C98 442 93 438 91 436C86 432 75 413 72 405C70 395 71 379 74 370C84 342 87 334 89 330C91 328 94 323 97 318C105 306 115 299 123 299C128 299 140 311 146 323C152 333 155 336 164 341C167 343 173 346 176 348C183 353 186 354 200 358C205 359 213 362 218 364C228 368 235 370 255 373C265 375 280 378 289 380C311 385 314 386 346 388C370 390 391 392 436 396C484 401 698 405 718 401C727 399 732 396 743 385C761 368 763 364 758 359C754 354 749 353 704 352C681 351 644 350 620 350C536 347 520 346 489 345C413 342 400 342 383 340C360 339 352 337 338 332C332 330 320 327 312 325C295 322 292 321 282 315C278 313 271 310 267 309C263 307 257 304 254 302C252 301 246 297 242 294C238 291 230 284 224 279L214 268L209 255C199 228 199 221 210 189C214 178 216 174 219 169C222 166 225 161 227 159C232 152 249 136 256 132C259 130 264 127 267 124C270 122 276 118 280 116C285 114 291 110 294 108C296 106 303 102 309 100C315 97 322 94 323 93C328 89 334 86 344 83C348 81 355 78 359 76C362 74 370 70 377 68C383 66 393 62 398 60C404 57 411 54 419 52C425 51 435 48 441 45C454 40 459 39 477 36C485 34 498 31 505 29C522 24 536 22 557 19C586 17 600 14 603 10C606 7 939 7 941 10C944 13 957 15 996 19C1027 23 1034 24 1055 29C1065 32 1080 35 1089 36C1107 38 1117 40 1127 44C1136 48 1143 50 1160 52C1169 54 1180 56 1187 58C1209 64 1229 64 1246 59C1250 57 1260 55 1267 53C1277 50 1283 48 1290 44C1303 37 1313 37 1316 44C1318 48 1314 59 1308 64C1296 73 1286 81 1279 84C1274 86 1268 90 1266 92C1263 94 1256 97 1251 100C1246 102 1238 106 1235 108C1231 111 1225 114 1220 116C1216 118 1210 121 1206 124C1203 126 1196 130 1191 132C1186 134 1179 138 1176 140C1173 142 1167 146 1162 147C1158 149 1150 153 1146 156C1141 159 1134 163 1130 165C1127 166 1121 169 1117 172C1113 174 1107 178 1102 180C1097 182 1091 186 1087 188C1083 191 1077 194 1072 196C1068 198 1061 201 1058 204C1054 207 1047 210 1042 212C1037 214 1031 218 1028 220C1025 222 1018 226 1014 228C1004 232 1001 236 1003 240C1006 246 1000 245 1125 246C1205 246 1244 246 1256 247C1265 247 1282 249 1294 250C1305 250 1320 252 1327 253C1341 255 1361 257 1390 260C1417 262 1429 263 1452 268C1464 271 1480 274 1490 275C1510 278 1512 279 1523 284C1528 286 1536 289 1541 291C1553 294 1556 296 1563 300C1567 303 1572 306 1576 308C1583 313 1599 327 1604 335C1607 337 1610 342 1613 345C1620 355 1629 381 1630 396L1630 408L1625 422C1623 429 1620 438 1618 441C1613 452 1593 472 1575 484C1571 487 1565 491 1562 493C1559 495 1554 498 1551 500C1548 502 1543 505 1540 507C1537 509 1531 513 1527 516C1522 518 1516 522 1513 524C1510 527 1505 530 1501 532C1498 533 1493 537 1490 539C1488 541 1482 545 1477 548C1473 550 1467 554 1464 556C1461 559 1456 562 1453 563C1450 565 1445 568 1442 571C1439 573 1432 577 1428 580C1423 583 1416 587 1413 589C1410 592 1405 595 1403 596C1401 597 1395 601 1392 603C1388 606 1381 610 1378 613C1374 615 1368 618 1365 621C1362 623 1357 626 1355 628C1352 629 1346 633 1342 635C1339 638 1332 642 1329 645C1325 647 1319 650 1316 653C1313 655 1309 658 1306 660C1303 661 1297 665 1294 667C1290 670 1284 674 1280 676C1276 678 1271 682 1268 685C1265 687 1261 690 1259 691C1257 692 1252 695 1248 699C1244 702 1237 706 1233 708C1229 710 1224 713 1222 715C1220 717 1214 720 1209 723C1204 726 1197 730 1194 732C1191 735 1185 739 1181 741C1177 743 1172 747 1169 749C1167 751 1162 754 1158 756C1155 758 1149 761 1146 764C1142 767 1137 770 1133 772C1130 774 1125 777 1123 779C1120 781 1114 785 1109 788C1105 791 1099 795 1096 796C1094 798 1089 802 1086 804C1082 806 1077 809 1074 812C1071 814 1065 818 1060 820C1056 822 1050 825 1048 827C1035 837 1007 847 999 845ZM2145 756C2136 754 2133 753 2120 746C2118 744 2111 742 2104 740C2098 738 2088 735 2082 732C2073 728 2066 726 2053 723C2044 722 2030 718 2024 716C2008 711 1999 709 1980 708C1971 707 1955 705 1945 703C1902 696 1885 695 1836 694C1790 693 1788 693 1785 687C1783 683 1785 680 1794 676C1799 674 1805 670 1808 668C1811 666 1816 663 1820 661C1830 656 1833 653 1836 646L1840 640L1840 512C1841 386 1841 365 1839 356C1837 349 1827 329 1821 323C1816 317 1815 313 1816 308C1818 299 1822 297 1848 296C1857 295 1872 295 1881 294C1890 293 1910 292 1926 291C1961 290 1968 289 1991 285C2017 280 2026 278 2042 277C2063 274 2071 272 2087 267C2095 264 2107 261 2114 260C2124 258 2127 257 2138 252C2144 249 2153 245 2158 244C2162 242 2170 240 2174 238C2194 229 2202 234 2237 272C2253 289 2309 349 2317 357C2340 381 2344 389 2340 398C2336 404 2312 416 2293 420C2284 422 2276 425 2269 428C2262 431 2252 434 2243 436C2236 438 2225 442 2220 444C2215 446 2204 450 2196 452C2187 454 2178 457 2175 458C2166 463 2160 465 2146 468C2137 470 2130 472 2122 476C2115 479 2105 482 2098 484C2090 486 2080 489 2075 492C2065 496 2060 497 2044 501C2030 504 2024 508 2020 518L2018 522L2017 578C2017 631 2017 634 2019 637C2023 644 2030 647 2043 645C2050 644 2054 643 2078 634C2101 626 2143 627 2173 637C2179 639 2189 642 2195 644C2203 645 2209 647 2214 650C2233 660 2250 668 2252 668C2258 670 2282 660 2290 652C2297 646 2301 645 2307 647C2312 649 2313 653 2310 657C2306 664 2299 671 2291 676C2286 679 2280 683 2278 686C2276 688 2271 691 2269 692C2267 694 2262 697 2260 700C2258 702 2253 705 2250 707C2247 709 2242 713 2239 715C2237 717 2231 721 2228 724C2224 726 2219 730 2216 732C2214 734 2209 738 2206 740C2203 742 2198 745 2196 748C2184 759 2167 762 2145 756ZM2980 749C2974 747 2957 741 2952 738C2946 735 2937 727 2931 719C2928 715 2924 710 2923 708C2921 707 2918 702 2916 699C2914 695 2910 690 2908 687C2906 685 2902 679 2899 674C2896 669 2893 664 2891 662C2889 661 2886 656 2884 652C2882 649 2878 644 2876 641C2874 639 2870 634 2869 631C2867 627 2863 621 2860 617C2856 613 2853 608 2852 606C2851 604 2848 599 2845 596C2842 593 2839 588 2837 585C2835 582 2831 577 2829 573C2826 570 2822 564 2820 560C2818 556 2814 551 2812 548C2809 546 2806 541 2805 538C2803 536 2800 531 2798 529C2796 526 2792 520 2789 516C2782 506 2780 504 2772 503C2765 503 2761 504 2752 509C2749 511 2741 514 2736 516C2731 518 2724 521 2720 523C2717 525 2710 529 2706 530C2692 536 2692 536 2692 580C2692 617 2692 620 2697 625C2700 629 2729 639 2747 644C2756 646 2761 648 2764 650C2767 652 2772 655 2775 657C2789 665 2789 672 2775 684C2772 687 2766 690 2763 692C2759 694 2754 697 2750 700C2746 703 2740 706 2736 708C2733 710 2727 714 2725 716C2722 718 2717 721 2714 723C2710 725 2705 728 2701 731C2681 745 2649 746 2627 732C2623 730 2614 726 2606 723C2598 720 2589 717 2586 716C2579 712 2570 710 2552 707C2545 706 2533 704 2527 702C2511 698 2496 695 2482 694C2459 692 2453 689 2457 680C2460 675 2478 664 2489 660C2502 656 2507 653 2515 645C2526 634 2525 662 2525 387L2524 146L2522 141C2518 134 2510 124 2500 117C2491 110 2488 106 2488 99C2488 89 2491 88 2522 85C2552 82 2561 81 2576 75C2584 73 2594 70 2600 69C2615 65 2616 65 2628 59C2634 56 2639 54 2640 54C2644 54 2660 48 2667 44C2672 41 2679 38 2682 37C2686 35 2693 32 2697 29C2701 27 2706 24 2708 23C2718 20 2723 27 2718 36C2713 44 2709 54 2707 62C2706 67 2703 76 2701 82C2692 104 2692 116 2692 239C2692 327 2693 329 2695 332C2699 340 2707 339 2722 331C2726 329 2733 325 2738 324C2743 322 2751 319 2757 316C2762 313 2769 310 2772 309C2785 306 2791 304 2798 299C2802 297 2810 294 2816 292C2821 290 2830 287 2834 284C2840 281 2848 278 2854 276C2861 274 2870 271 2876 267C2881 265 2889 261 2893 260C2897 259 2905 255 2910 253C2927 244 2955 235 2961 237C2974 240 2988 251 3041 301C3045 305 3053 312 3058 317C3063 322 3070 328 3074 332C3078 336 3082 340 3084 341C3091 347 3096 360 3093 366C3089 372 3070 383 3054 388C3049 390 3041 393 3036 396C3032 398 3023 402 3017 404C3010 406 3002 410 2997 412C2993 415 2985 418 2980 420C2975 422 2967 425 2962 428C2957 431 2949 434 2943 436C2930 440 2927 443 2928 450C2929 457 2932 464 2938 470C2941 473 2946 479 2949 482C2952 486 2959 494 2964 500C2969 506 2976 514 2979 517C2982 521 2987 527 2990 531C2994 535 3000 542 3005 547C3010 553 3016 560 3020 564C3024 568 3030 576 3035 582C3040 587 3046 594 3049 597C3052 601 3057 606 3059 610C3062 613 3066 619 3070 622C3073 626 3078 631 3080 634C3085 640 3099 650 3107 654C3113 658 3120 659 3135 660C3157 661 3164 666 3154 674C3148 679 3134 689 3131 690C3125 692 3117 697 3112 701C3109 703 3103 706 3099 708C3095 710 3088 714 3085 716C3081 719 3075 722 3071 724C3067 726 3061 730 3058 732C3043 743 2999 753 2980 749ZM4334 743C4304 740 4300 738 4284 728C4269 718 4264 713 4256 696C4245 676 4246 695 4245 506C4245 372 4244 340 4243 337C4241 331 4237 327 4227 324C4223 322 4216 319 4211 316C4206 313 4199 310 4195 308C4190 307 4183 304 4179 302C4164 296 4156 296 4139 303C4134 305 4126 308 4123 309C4119 310 4113 313 4108 316C4103 319 4097 322 4093 323C4086 326 4079 329 4071 334C4068 335 4061 338 4056 340C4052 342 4044 345 4040 348C4035 351 4027 354 4023 356C4008 361 4003 367 4001 382C3999 395 4000 617 4002 621C4005 625 4009 629 4017 631C4020 632 4027 635 4031 637C4036 638 4043 641 4049 643C4062 646 4067 648 4074 652C4077 654 4083 657 4088 659C4097 664 4099 666 4099 672C4099 682 4095 686 4082 693C4077 695 4071 699 4067 701C4064 703 4058 706 4053 708C4049 710 4042 713 4038 716C4035 718 4028 722 4025 724C4021 725 4014 729 4009 732C3993 743 3977 743 3959 732C3955 730 3947 726 3941 724C3936 722 3927 718 3923 716C3918 713 3912 710 3904 708C3898 706 3889 703 3885 701C3871 694 3865 693 3832 690C3808 689 3798 689 3771 691C3756 692 3752 691 3749 686C3746 679 3756 666 3769 660C3772 658 3779 654 3783 652C3787 649 3793 646 3797 645C3810 641 3815 636 3820 623C3822 618 3822 617 3822 486C3821 339 3822 352 3814 340C3805 327 3803 326 3774 325C3755 324 3752 324 3748 322C3742 320 3741 317 3743 312C3745 308 3760 296 3767 293C3770 291 3776 287 3780 284C3783 281 3789 278 3792 276C3795 274 3800 271 3804 269C3807 266 3813 262 3816 260C3820 258 3826 255 3830 252C3833 249 3839 246 3843 245C3847 243 3855 240 3860 237C3874 229 3877 229 3902 229C3927 228 3930 229 3944 237C3949 240 3956 244 3959 246C3967 250 3983 268 3986 275C3989 281 3996 303 3997 308C4000 328 4014 331 4042 316C4048 313 4058 309 4062 308C4067 306 4075 303 4079 300C4084 298 4093 294 4099 292C4106 290 4115 286 4118 284C4122 282 4131 278 4137 276C4144 274 4153 270 4157 268C4161 265 4169 262 4175 260C4181 258 4189 255 4193 252C4197 250 4206 246 4213 244C4220 242 4228 238 4232 236C4236 234 4245 230 4251 228C4258 226 4266 222 4270 220C4278 216 4282 214 4288 214C4298 213 4301 214 4306 217C4308 219 4314 223 4318 226C4321 228 4327 233 4331 235C4335 238 4341 243 4344 245C4348 248 4354 252 4356 254C4359 256 4364 259 4367 260C4371 261 4378 264 4382 266C4400 274 4410 275 4452 276C4472 276 4486 277 4487 278C4491 279 4494 283 4492 287C4490 291 4479 304 4474 307C4472 309 4467 312 4465 315C4462 317 4456 321 4451 324C4439 329 4425 343 4423 350C4422 355 4422 585 4423 596C4425 608 4432 622 4441 632C4450 642 4455 644 4483 645C4501 645 4505 646 4507 647C4513 651 4511 656 4503 660C4500 662 4495 665 4491 668C4487 671 4482 674 4478 676C4475 678 4470 681 4468 683C4465 685 4461 688 4458 690C4454 693 4449 696 4446 699C4443 701 4438 706 4434 708C4430 711 4425 715 4422 718C4420 721 4415 724 4412 726C4409 728 4404 732 4402 733C4389 743 4364 746 4334 743ZM3444 739C3435 738 3426 736 3417 732C3405 727 3402 727 3390 724C3384 723 3378 721 3374 718C3370 716 3362 712 3357 709C3343 702 3325 686 3319 675C3315 665 3315 669 3314 510L3314 360L3311 355C3301 334 3276 323 3252 330C3244 332 3243 331 3248 323C3254 313 3255 312 3261 309C3264 307 3270 303 3274 300C3279 297 3285 293 3288 292C3292 290 3297 287 3300 285C3302 283 3309 279 3315 276C3321 273 3327 269 3330 267C3333 265 3340 262 3345 260C3351 257 3358 254 3362 251C3365 249 3371 246 3374 245C3378 244 3385 241 3390 238C3410 229 3421 232 3442 253C3445 255 3450 258 3454 260C3458 262 3464 266 3467 268C3486 280 3541 283 3571 273C3583 269 3586 269 3589 273C3594 279 3589 297 3579 308C3576 311 3572 315 3570 318C3568 320 3564 323 3561 324C3559 326 3554 329 3552 331C3544 337 3541 338 3522 342C3502 346 3498 348 3495 354C3491 362 3491 369 3491 484C3491 599 3491 611 3495 618C3498 625 3513 639 3520 643C3524 644 3531 648 3536 650C3549 656 3555 658 3574 659C3592 661 3598 663 3599 667C3600 670 3599 672 3593 675C3591 677 3586 680 3583 683C3580 685 3574 689 3570 692C3565 695 3560 699 3557 701C3555 703 3550 706 3547 708C3543 710 3537 713 3532 716C3528 719 3521 723 3517 724C3514 725 3506 728 3501 731C3487 738 3482 739 3464 740C3455 740 3446 740 3444 739ZM5012 736C5009 735 5003 733 4998 731C4993 729 4985 726 4980 725C4959 721 4955 720 4946 716C4934 711 4926 710 4909 708C4896 706 4884 704 4862 699C4836 693 4770 689 4694 689C4636 689 4634 689 4645 674C4650 666 4653 664 4663 660C4667 658 4673 654 4676 652C4679 650 4685 646 4690 644C4700 639 4702 635 4704 626C4706 614 4705 348 4703 344C4700 338 4692 325 4687 319C4680 311 4678 307 4678 302C4678 293 4685 291 4718 288C4731 288 4754 286 4770 284C4812 281 4857 278 4894 277C4944 275 4948 275 4964 267C4969 265 4977 262 4981 261C4992 258 4997 256 5005 251C5009 249 5016 246 5020 244C5025 243 5033 240 5039 237C5049 232 5050 232 5056 232C5068 232 5070 234 5131 298C5180 351 5179 350 5182 350C5184 350 5184 351 5184 362L5184 375L5181 375C5179 376 5175 377 5173 379C5166 383 5161 386 5152 388C5148 389 5140 393 5134 396C5127 399 5119 402 5115 404C5111 405 5102 408 5096 411C5090 414 5082 418 5078 419C5066 422 5062 424 5055 428C5049 432 5044 433 5030 438C5026 439 5020 442 5016 444C5012 446 5005 449 5001 451C4986 455 4984 456 4977 460C4973 462 4966 465 4960 467C4955 469 4945 473 4938 476C4932 479 4923 483 4920 484C4916 485 4908 489 4902 492C4877 505 4878 501 4879 554C4879 601 4879 603 4885 608C4890 612 4892 613 4930 614C4969 616 4975 617 5000 621C5010 623 5028 625 5040 626C5068 630 5075 631 5087 636C5106 645 5132 646 5144 638C5157 629 5166 627 5169 633C5171 636 5169 640 5162 644C5159 646 5155 649 5153 652C5150 654 5146 658 5143 660C5139 662 5134 666 5132 669C5129 671 5124 674 5121 677C5117 679 5112 682 5110 685C5108 687 5103 690 5101 691C5099 693 5094 696 5091 699C5088 701 5083 706 5079 708C5075 711 5070 715 5068 717C5065 719 5060 723 5056 725C5051 728 5045 731 5042 733C5036 737 5022 738 5012 736ZM2717 492C2722 489 2730 486 2737 484C2744 482 2752 479 2758 476C2762 473 2771 470 2777 468C2783 466 2792 462 2796 460C2800 457 2808 454 2814 452C2820 450 2829 447 2834 444C2839 441 2847 438 2854 436C2860 434 2868 431 2874 427C2880 425 2887 421 2890 420C2912 414 2921 402 2914 388C2911 381 2855 328 2846 324C2835 317 2812 321 2789 332C2782 335 2774 338 2766 340C2758 342 2750 345 2743 348C2737 351 2727 354 2720 356C2703 361 2700 363 2695 372L2692 376L2692 429C2692 487 2692 491 2697 495C2701 498 2706 498 2717 492ZM2054 468C2071 465 2075 464 2087 459C2093 457 2102 454 2112 452C2120 450 2130 447 2135 445C2140 443 2147 440 2152 439C2168 433 2171 429 2168 418C2166 409 2162 402 2155 393C2152 389 2148 383 2145 380C2143 377 2140 374 2139 374C2139 373 2136 370 2133 366C2130 362 2126 357 2124 356C2122 355 2119 351 2117 348C2112 342 2110 340 2091 320C2081 310 2080 308 2070 304C2055 296 2049 296 2034 306C2020 316 2020 314 2020 395C2020 480 2018 475 2054 468ZM4912 460C4917 457 4926 454 4932 452C4938 450 4947 447 4952 444C4958 441 4967 438 4973 436C4980 434 4989 431 4994 428C4999 425 5007 422 5010 421C5024 417 5027 413 5026 403C5026 396 5025 395 4995 364C4979 348 4965 334 4963 332C4962 330 4958 326 4956 324C4953 322 4950 318 4948 316C4945 313 4941 309 4934 306L4924 300L4912 300C4894 300 4888 303 4883 312L4880 316L4880 386C4880 452 4881 456 4882 459C4887 468 4896 468 4912 460ZM825 252C898 248 908 246 922 236C926 233 932 230 936 228C939 226 945 222 948 219C952 217 957 213 960 212C964 210 969 207 973 204C977 201 982 198 986 196C993 192 1008 180 1011 176C1016 166 1010 156 995 146C990 143 984 139 981 137C978 136 972 133 968 131C964 130 958 127 954 125C945 120 944 119 930 116C923 114 914 111 910 109C901 104 896 102 880 99C872 98 860 95 854 93C839 88 832 87 807 83C795 82 777 79 766 77C732 70 703 68 647 68C588 68 558 70 534 76C518 80 508 82 495 84C480 86 472 89 462 93C458 95 451 98 446 100C439 102 433 104 429 107C425 110 419 114 415 115C409 118 406 121 392 134C387 138 377 149 375 153C369 163 369 184 374 199C377 207 395 225 404 228C407 229 413 232 418 235C446 251 489 253 721 254C785 254 807 254 825 252ZM3422 182C3392 180 3383 178 3369 172C3364 169 3356 166 3352 165C3347 164 3338 161 3331 159C3322 156 3315 155 3306 154C3298 153 3291 152 3290 151C3281 148 3284 138 3295 134C3297 133 3302 131 3305 130C3308 129 3314 126 3317 124C3321 122 3329 118 3335 116C3342 114 3350 110 3354 108C3357 106 3364 102 3370 101C3376 99 3384 95 3389 92C3401 86 3411 83 3424 84C3434 85 3438 86 3446 93C3449 95 3454 99 3458 100C3461 102 3467 105 3472 108C3487 118 3523 123 3548 119C3564 117 3573 118 3574 124C3574 130 3564 142 3554 148C3552 149 3546 153 3542 156C3537 158 3530 162 3524 164C3520 166 3511 169 3506 171C3492 178 3481 180 3456 181C3450 182 3442 182 3439 182C3436 183 3428 182 3422 182Z"/></svg><b>関根商店</b>';
-const head=(t,{sub='',back='',right=''}={})=>`<header${t===APP?' class="top"':''}>${back?`<button class="bk" data-a="${back}" aria-label="戻る">${svg('back')}</button>`:''}<div class="c"><h1${t===APP?` aria-label="${APP}"`:""}>${t===APP?LOGO:esc(t)}</h1>${sub?`<small>${esc(sub)}</small>`:''}</div>${right}</header>`;
-
-const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent), alone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
-function key(){if(!S.ready)return'load';if(!S.me)return S.setup?'setup':'join';if(S.me.status!=='ok')return'wait';if(S.room&&roomOf(S.room))return'room:'+S.room;if(S.pick)return'pick';return'tab:'+S.tab}
+const key=()=>!S.ready?'load':!S.dev||!S.me?(S.page?.k==='add'?'page:add':'join'+(S.inv?S.inv.code:'')):!good()?'off':S.page?'page:'+S.page.k:S.room&&roomOf(S.room)?'room:'+S.room:'tab:'+S.tab;
 function draw(){
-  const k=key(), fresh=k!==shown; shown=k; const n=S.rooms.reduce((a,r)=>a+(r.id===S.room?0:unread(r)),0);
-  document.title=(n?`(${n}) `:'')+APP; try{n?navigator.setAppBadge?.(n):navigator.clearAppBadge?.()}catch{}
-  if(['join','setup','pick'].includes(k)&&!fresh)return;
+  const k=key(),fresh=k!==shown;shown=k;if(fresh)camStop();
+  const n=S.rooms.reduce((a,r)=>a+(r.id===S.room?0:unread(r)),0);document.title=(n?`(${n}) `:'')+APP;try{n?navigator.setAppBadge?.(n):navigator.clearAppBadge?.()}catch{}
   if(k.startsWith('room:'))return room(fresh);
-  const y=fresh?0:$('main')?.scrollTop||0;
-  if(k==='load')app.innerHTML=head(APP)+`<main class="emp">${S.err?esc(S.err)+'<br><br><button class="big" onclick="location.reload()">開き直す</button>':'読み込み中です'}</main>`;
-  else if(k==='join')app.innerHTML=join();
-  else if(k==='setup')app.innerHTML=head('管理者の最初の登録',{back:'nosetup'})+`<main class="pad"><label class="f">名前<input id="nm" maxlength="20" autocomplete="name"></label><label class="f">管理者の合言葉<input id="cd" autocomplete="off" autocapitalize="off"></label><button class="big" data-a="first">登録する</button></main>`;
-  else if(k==='wait')app.innerHTML=head(APP)+(S.me.status==='wait'?`<main class="pad"><b style="font-size:24px">許可を待っています</b><div class="box">管理者が許可すると、自動で使えるようになります。この画面は閉じてもかまいません。</div></main>`:`<main class="pad"><b style="font-size:24px">今は使えません</b><div class="box">もう一度使うときは、管理者に伝えてください。</div></main>`);
-  else if(k==='pick')app.innerHTML=pick();
-  else app.innerHTML=({talk,man,set}[S.tab])()+tabs();
-  if($('main'))$('main').scrollTop=y;
+  if(k.startsWith('page:'))return fresh||PAGES[S.page.k].live?page(fresh):0;
+  if(k.startsWith('tab:'))return tab(fresh);
+  if(k.startsWith('join'))return fresh&&join();
+  app.innerHTML=k==='load'?(S.err?LOGO+`<main class="pad mid"><div class="sub">${esc(S.err)}</div><button class="big" onclick="location.reload()">開き直す</button></main>`:'<main class="pad mid"><div class="sub">読み込み中です</div></main>')
+    :LOGO+`<main class="pad mid"><div class="h">${S.me.status!=='ok'?'今は使えません':'このスマホでは<br>使えなくなりました'}</div><div class="sub">${S.me.status!=='ok'?'もう一度使うときは、<br>管理の人に伝えてください。':'ほかのスマホに入れ直してあります。<br>心当たりがないときは、管理の人に伝えてください。'}</div></main>`;
 }
-function join(){
-  if(isIOS&&!alone&&invite())return head(APP)+`<main class="pad"><b style="font-size:24px;line-height:1.4">先に、ホーム画面に<br>追加してください</b><div class="box"><ol><li>画面の下の共有ボタン（四角に上向き矢印）を押す</li><li>「ホーム画面に追加」を押す</li><li>ホーム画面にできた「関根商店」を開く</li></ol></div><p style="margin:0">iPhoneは、この順番でないと登録が引きつがれません。</p></main>`;
-  return head(APP)+`<main class="pad"><b style="font-size:26px;line-height:1.4">名前だけで<br>つながります</b>${invite()?'':'<div class="box">招待のコードを、スマホのカメラで読み取ってください。コードの文字を入れても登録できます。</div>'}<label class="f">名前<input id="nm" maxlength="20" autocomplete="name"></label>${invite()?'':'<label class="f">招待のコード<input id="cd" autocomplete="off" autocapitalize="off"></label>'}<div class="box"><b>電話番号は、いりません<br>個人のラインも、いりません</b></div><button class="big" data-a="join">参加を申し込む</button>${invite()?'':'<button class="lk" data-a="setup">管理者の最初の登録はこちら</button>'}</main>`;
+function join(){const[,t,v]=hash(),code=t==='i'?v:'';
+  if(isIOS&&!alone)return app.innerHTML=LOGO+`<main class="pad"><div class="h">先に、ホーム画面に<br>追加してください</div><div class="box"><ol><li>共有ボタン（四角に上向き矢印）を押す<br><small>見えないときは「…」の中にあります</small></li><li>「ホーム画面に追加」を押す</li><li>ホーム画面にできた「関根商店」を開く</li></ol></div>${code?`<div class="sub">番号を聞かれたら<br><b style="font-size:26px;color:${ME};letter-spacing:.08em">${esc(fmt(code))}</b></div>`:''}</main>`;
+  if(S.inv)return app.innerHTML=LOGO+(S.inv.re?`<main class="pad mid"><div class="h">${esc(S.inv.name)}さん、<br>おかえりなさい</div><div class="sub">友だちと会話は、そのまま残っています。<br>前のスマホでは、使えなくなります。</div></main>`
+    :`<main class="pad" style="justify-content:center;min-height:0"><label class="h" for="nm">名字を入れてください</label><input class="in" id="nm" maxlength="12" autocomplete="family-name"><div class="box">見えるのは、名字だけ。<br>電話番号もラインも、いりません。<br>友だちは、自分で決められます。</div></main>`)+`<div class="ft">${btn('始める','join')}</div>`;
+  if(code&&code!==S.bad){S.bad=code;setTimeout(()=>enterCode(code),0);return app.innerHTML='<main class="pad mid"><div class="sub">確かめています</div></main>'}
+  app.innerHTML=LOGO+`<main class="pad" style="justify-content:center">${t==='f'?'<div class="box">友だち追加は、ホーム画面の「関根商店」を開いて、「友だち追加」から写してください。</div>':''}<div class="h">入口のQRコードを<br>写してください</div><div class="sub">管理の人が見せてくれます。</div>${btn('QRコードを写す','add')}<label class="f">番号で入るときは、ここに入れてください<input class="in" id="cd" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false"></label>${btn('番号で入る','code','w')}</main>`;
 }
-const tabs=()=>{const w=S.admin?waits().length:0;return`<nav aria-label="切りかえ">${[['talk','talk','トーク'],...(staff()?[['man','man','仲間']]:[]),['set','set','設定']].map(([t,i,l])=>`<button data-a="tab" data-v="${t}"${S.tab===t?' aria-current="page"':''}>${svg(i)}${l}${t==='man'&&w?`<span class="n">${w}</span>`:''}</button>`).join('')}</nav>`};
-function talk(){
-  const rs=[...S.rooms].sort((a,b)=>b.lt-a.lt), sec=(t,l)=>l.length?`<h2>${t}</h2>`+l.map(r=>{const n=unread(r),w=r.last?(r.last.by===S.uid?'自分':nameOf(r.last.by))+'：'+r.last.t:'まだ会話はありません';return`<button class="row" data-a="open" data-v="${esc(r.id)}">${av(title(r),r.type==='g')}<span class="rm"><b>${esc(title(r))}</b><span>${esc(r.type==='p'&&r.last?r.last.t:w)}</span></span><span class="rt">${when(r.lt)}${n?`<span class="n" aria-label="未読${n}件">${n>99?'99+':n}</span>`:''}</span></button>`}).join(''):'';
-  return head(APP,{right:staff()?'<button class="hb" data-a="new">＋ グループ</button>':''})+`<main>${sec('グループ',rs.filter(r=>r.type==='g'))}${sec('個人',rs.filter(r=>r.type==='p'))}${rs.length?'':'<div class="emp">まだ会話がありません。'+(staff()?'<br>「仲間」から相手を選ぶか、<br>「＋ グループ」を押してください。':'<br>グループに入るまで、お待ちください。')+'</div>'}</main>`;
+const fmt=c=>c.replace(/(.{4})(?=.)/g,'$1-');
+async function enterCode(c){try{const v=await api.peek(c);if(!v){toast('このQRコードは、もう使えません。新しいものをもらってください');S.page=null;shown='';return draw()}S.inv=v;S.page=null;draw()}catch(e){fail(e);S.page=null;shown='';draw()}}
+
+const row=(p,name,sub,a,v,r='')=>`<button class="row" data-a="${a}" data-v="${esc(v)}" data-n="${esc(name)}">${p}<span class="rm"><b>${esc(name)}</b>${sub?`<span>${esc(sub)}</span>`:''}</span>${r}</button>`;
+const meRow=()=>`<button class="row mine" data-a="page" data-v="qr" aria-label="${esc(S.me.name)}　マイQRコード">${av(S.me.name,{s:64})}<span class="rm"><b>${esc(S.me.name)}</b></span>${svg('qr')}</button>`;
+const TAB={man:['友だち','add','友だち追加'],talk:['トーク','plus','追加'],set:['設定']};
+function tab(fresh){const t=S.tab,h=TAB[t];
+  if(fresh){S.q='';app.innerHTML=`<header><h1>${h[0]}</h1>${h[1]?`<button class="ib" data-a="${t==='man'?'page':'menu'}" data-v="add" aria-label="${h[2]}">${svg(h[1])}</button>`:''}</header>${t==='set'?'':`<label class="sr">${svg('se')}<input id="q" type="search" placeholder="検索" aria-label="検索" autocomplete="off"></label>`}<main></main><nav aria-label="切りかえ"></nav>`}
+  const m=$('main'),html={man,talk,set}[t]();if(m.dataset.h!==html){const y=m.scrollTop;m.innerHTML=html;m.dataset.h=html;m.scrollTop=y}filter();
+  const u=S.rooms.reduce((a,r)=>a+unread(r),0),w=asks().length+S.gi.length;
+  $('nav').innerHTML=[['man','man','友だち',w],['talk','talk','トーク',u],['set','set','設定',0]].map(([k,i,l,n])=>`<button data-a="tab" data-v="${k}"${t===k?' aria-current="page"':''}>${svg(i)}${l}${n?`<span class="n" aria-label="${n}件">${n>99?'99+':n}</span>`:''}</button>`).join('');
 }
-function man(){
-  const ok=Object.values(S.members).filter(m=>m.status==='ok'&&m.id!==S.uid).sort((a,b)=>a.name.localeCompare(b.name,'ja')),out=Object.values(S.members).filter(m=>m.status==='out');
-  const r=(m,x,a)=>`<button class="row" data-a="${a}" data-v="${m.id}">${av(m.name)}<span class="rm"><b>${esc(m.name)}</b><span>${KIND[m.kind]||''}</span></span><span style="font-size:15px;color:var(--n)">${x}</span></button>`;
-  return head('仲間',{right:S.admin?'<button class="hb" data-a="invite">招待する</button>':''})+`<main>${S.admin&&waits().length?'<h2>参加の申し込み</h2>'+waits().map(m=>r(m,'確かめる','judge')).join(''):''}<h2>押すと、2人だけで話せます</h2>${ok.map(m=>r(m,'話す','direct')).join('')||'<div class="emp">まだ仲間がいません</div>'}${S.admin&&ok.length?'<div style="padding:16px"><button class="big w" data-a="stop">使える人を止める</button></div>':''}${S.admin&&out.length?'<h2>止めた人</h2>'+out.map(m=>r(m,'戻す','judge')).join(''):''}</main>`;
-}
-const set=()=>head('設定')+`<main class="pad"><label class="f">自分の名前<input id="nm" maxlength="20" value="${esc(S.me.name)}"></label><button class="big" data-a="rename">名前を直す</button><div class="box"><b>使い方</b><ul style="margin-top:8px"><li>文字：下の欄に書いて、矢印を押す</li><li>写真：カメラの絵を押す</li><li>直す・取り消す：自分が送ったものを押す</li><li>誰が読んだか：「既読」を押す</li><li>グループの名前や人を直す：会話の右上「直す」</li></ul></div><div class="box"><b>守ること</b><ul style="margin-top:8px"><li>運転中は使わない</li><li>急ぎの用事は、電話か無線で伝える</li><li>本人確認の書類など、個人情報の写真は送らない</li></ul></div><div class="box"><b>つながりの確かめ</b><br>${navigator.onLine?"電波：つながっています":"電波：切れています"}<br>相手の文字が届くまで（会話を開いているとき）：${S.lag?.length?S.lag.map(l=>(Math.max(0,l)/1000).toFixed(1)+"秒").join("、"):"まだ記録がありません"}<br><small>スマホの時計のずれも入るので、目安です</small></div><div class="box"><b>このテスト版でできないこと</b><br>閉じている間のお知らせと、通話は、まだありません。</div><small style="color:var(--s)">関根商店　${VER}${S.admin?'　管理者':''}</small></main>`;
-function pick(){const p=S.pick,ps=Object.values(S.members).filter(m=>m.status==='ok'&&m.id!==S.uid);
-  return head(p.id?'グループを直す':'グループを作る',{back:'nopick'})+`<main class="pad" style="padding-inline:0"><label class="f" style="padding:0 16px">グループの名前<input id="gn" maxlength="30" value="${esc(p.name)}" placeholder="例　現場連絡"></label><div><h2>入れる人を選ぶ</h2>${ps.map(m=>`<button class="row" role="checkbox" aria-checked="${p.ids.has(m.id)}" data-a="chk" data-v="${m.id}">${av(m.name)}<span class="rm"><b>${esc(m.name)}</b></span><span class="ck">${svg('ok')}</span></button>`).join('')||'<div class="emp">先に「仲間」から招待してください</div>'}</div><div style="padding:0 16px"><button class="big" data-a="savepick">${p.id?'直す':'作る'}</button></div></main>`}
-function room(fresh){
-  const r=roomOf(S.room),others=r.members.filter(u=>u!==S.uid);
-  if(fresh){app.innerHTML=`<div id="rh"></div><main id="log" aria-live="polite"></main><div class="cp"><button class="ib" data-a="cam" aria-label="写真を送る">${svg('cam')}</button><textarea id="tx" rows="1" maxlength="1000" aria-label="文字を入力" placeholder="文字を入力"></textarea><button class="ib s" data-a="send" aria-label="送る">${svg('send')}</button></div>`;$('#tx').value=drafts[S.room]||'';}
-  const canEdit=r.type==='g'&&(r.by===S.uid||S.admin);
-  $('#rh').innerHTML=head(title(r),{sub:r.type==='g'?`グループ・${r.members.length}人`:'2人だけの会話',back:'close',right:canEdit?'<button class="hb" data-a="editgroup">直す</button>':''});
+const filter=()=>{const q=S.q.trim();document.querySelectorAll('main .row[data-n]').forEach(e=>e.hidden=q&&!e.dataset.n.includes(q))};
+const req=(p,name,sub,no,yes,v,y)=>`<div class="req"><div>${p}<span class="rm"><b>${esc(name)}</b><span>${esc(sub)}</span></span></div><div class="bt"><button class="sm q" data-a="${no}" data-v="${esc(v)}">今はしない</button><button class="sm" data-a="${yes}" data-v="${esc(v)}">${y}</button></div></div>`;
+function man(){const f=friends(),g=S.rooms.filter(r=>r.type==='g').sort((a,b)=>ja(a.name,b.name)),a=asks(),o=outs();
+  return meRow()+(a.length?'<h2>友だち追加が届いています</h2>'+a.map(l=>req(av(nameOf(other(l))),nameOf(other(l)),nameOf(other(l))+'さんが友だち追加しました','hide','allow',l.id,'許可する')).join(''):'')
+    +(S.gi.length?'<h2>グループの招待が届いています</h2>'+S.gi.map(x=>req(av(x.name,{g:1}),x.name,x.fname+'さんがグループに招待しました','pass','enter',x.id,'参加する')).join(''):'')
+    +(g.length?`<h2>グループ ${g.length}</h2>`+g.map(r=>row(av(r.name,{g:1}),tn(r),'','open',r.id)).join(''):'')
+    +(f.length?`<h2>友だち ${f.length}</h2>`+f.map(x=>row(av(x.name),x.name,'','direct',x.id)).join(''):'')
+    +(o.length?`<h2>許可を待っています</h2>`+o.map(l=>row(av(nameOf(other(l)),{off:1}),nameOf(other(l)),'','outask',l.id)).join(''):'')
+    +(f.length||g.length||a.length||S.gi.length||o.length?'':`<div class="emp"><div class="h" style="font-size:21px">つながる人は、<br>自分で決められます</div><div class="sub">相手のQRコードを写して、<br>許可してもらうと、友だちになります。</div><button class="sm" data-a="page" data-v="add">QRコードを写す</button></div>`)}
+function talk(){const l=S.rooms.filter(r=>r.type==='g'||r.last).sort((a,b)=>b.lt-a.lt);
+  return l.map(r=>{const n=unread(r),g=r.type==='g',x=r.last?(g&&r.last.by!==pid()?nameOf(r.last.by)+'：':'')+r.last.t:'';return row(av(title(r),{g,s:58}),title(r),x,'open',r.id,`<span class="rt">${when(r.lt)}${n?`<span class="n" aria-label="未読${n}件">${n>99?'99+':n}</span>`:''}</span>`)}).join('')
+    ||`<div class="emp"><div class="h" style="font-size:21px">まだトークはありません</div><div class="sub">友だちを押すと、<br>2人だけで話せます。</div><button class="sm" data-a="tab" data-v="man">友だちを見る</button></div>`}
+const li=(t,v,r='')=>`<button class="li" data-a="page" data-v="${v}">${t}<span>${esc(r)} ›</span></button>`;
+const set=()=>meRow()+li('名前','name',S.me.name)+li('マイQRコード','qr')+li('画面の色','color',(COL.find(c=>c[1]===S.mine.color)||COL[0])[0])+li('文字の大きさ','size',(SIZ.find(c=>c[1]===S.mine.size)||SIZ[0])[0])+li('だれに何が見えるか','see')+li('使い方','help')+(asks(1).length?li('今はしない、にした友だち追加','held',asks(1).length+'件'):'')+li('版','ver',VER);
+
+const radio=(l,cur,a)=>l.map(([n,v])=>`<button class="li" role="radio" aria-checked="${v===cur}" data-a="${a}" data-v="${v}">${n}<i class="ck">${svg('ok')}</i></button>`).join('');
+const PAGES={
+  qr:{t:'マイQRコード',f:()=>btn('QRコードを写す','page','','add'),b:()=>`<div class="pad mid">${av(S.me.name,{s:84})}<b style="font-size:26px">${esc(S.me.name)}</b><div id="qr" style="min-height:240px"></div><div class="sub">相手に写してもらうと、<br>友だち追加が届きます</div></div>`,async on(){const h=await qrOf(location.href.split('#')[0].replace(/index\.html$/,'')+'#f='+pid());if($('#qr'))$('#qr').innerHTML=h}},
+  add:{t:()=>S.me?'友だち追加':'QRコードを写す',raw:1,f:()=>S.me?btn('マイQRコードを見せる','page','','qr'):'',b:()=>`<div class="cam"><video playsinline muted hidden></video>${svg('sc')}<p id="cm"></p></div><div style="text-align:center;padding:16px 20px 4px"><b style="font-size:19px">${S.me?'相手のQRコードを':'入口のQRコードを'}<br>写してください</b><br><button class="tx" data-a="qrfile" style="font-size:15px">写真から読み取る</button></div>`,on:()=>camStart()},
+  pick:{t:'グループ作成',r:()=>'<button class="tx" data-a="mk">作成</button>',b:()=>`<div style="padding:6px 20px 10px;display:flex;align-items:center;gap:14px"><span id="ga">${av('グ',{g:1,s:64})}</span><input id="gn" maxlength="20" placeholder="グループの名前" aria-label="グループの名前" style="flex:1;min-width:0;height:52px;border:0;border-bottom:1px solid #8b95a1;border-radius:0;font-size:20px;font-weight:700;background:none"></div><h2 id="gc">招待する友だち</h2>`+checks(friends())},
+  call:{t:'友だちを招待',r:()=>'<button class="tx" data-a="callgo">招待</button>',b:()=>checks(friends().filter(f=>!roomOf(S.room).members.includes(f.id)))},
+  info:{live:1,t:()=>title(roomOf(S.room)||{type:'g',name:''}),b(){const r=roomOf(S.room);if(!r)return'';const mk=r.by===pid();return`<div style="padding:8px 0">${row(`<span class="av off">${svg('plus')}</span>`,'友だちを招待','','page','call')}</div><h2>入っている人 ${r.members.length}</h2>`+[...r.members].sort((a,b)=>ja(nameOf(a),nameOf(b))).map(p=>row(av(nameOf(p)),nameOf(p),p===pid()?'自分':'','person',p)).join('')+`<div class="pad">${btn('グループの名前を直す','gname','w')}${btn('グループから抜ける','leave','r')}</div>`}},
+  name:{t:'名前',b:()=>`<div class="pad"><label class="f">友だちに見える名前<input class="in" id="nm" maxlength="12" value="${esc(S.me.name)}"></label><div class="sub">名字だけで大丈夫です。同じ名字の人がいるときは、下の名前も入れてください。</div>${btn('直す','rename')}</div>`},
+  color:{live:1,t:'画面の色',b:()=>`<div class="pad"><div class="sub">自分の画面だけが変わります。</div><div class="cl" role="radiogroup" aria-label="画面の色">${COL.map(([n,v])=>`<button role="radio" aria-checked="${v===(S.mine.color||COL[0][1])}" data-a="color" data-v="${v}"><i style="background:${v}">${svg('ok')}</i>${n}</button>`).join('')}</div></div>`},
+  size:{live:1,t:'文字の大きさ',b:()=>radio(SIZ,S.mine.size||1,'size')},
+  see:{t:'だれに何が見えるか',b:()=>`<div class="pad"><div class="box"><b>友だち</b><br>見えるのは、名字だけ。<br>電話番号もラインも、だれにも見えません。</div><div class="box"><b>1対1の会話</b><br>2人だけが見られます。<br>ただし、大きな問題が起きたときは、会社が確かめることがあります。</div><div class="box"><b>グループの会話</b><br>入っている人だけが見られます。<br>後から入った人にも、前の会話が見えます。</div><div class="box"><b>管理の人</b><br>使っている人の名前だけが見えます。<br>だれとだれが友だちかは、見えません。</div></div>`},
+  help:{t:'使い方',b:()=>`<div class="pad"><div class="box"><b>直す・取り消す</b><br>自分が送ったものを押す</div><div class="box"><b>読んだ人を見る</b><br>グループの「既読」を押す</div><div class="box"><b>グループに入っている人を見る</b><br>会話の右上「…」を押す</div><div class="box"><b>守ること</b><ul><li>運転中は使わない</li><li>急ぎの用事は、電話か無線で伝える</li><li>本人確認の書類の写真は送らない</li></ul></div></div>`},
+  held:{live:1,t:'今はしない、にした人',b:()=>asks(1).map(l=>`<div class="req"><div>${av(nameOf(other(l)))}<span class="rm"><b>${esc(nameOf(other(l)))}</b></span><button class="sm" data-a="allow" data-v="${l.id}">許可する</button></div></div>`).join('')||'<div class="emp sub">ありません</div>'},
+  ver:{t:'版',b:()=>`<div class="pad"><div class="box"><b>版 ${VER}</b><br>電波：${navigator.onLine?'つながっています':'切れています'}<br>届くまでの時間：${S.lag?.length?S.lag.map(l=>(Math.max(0,l)/1000).toFixed(1)+'秒').join('、'):'まだ記録がありません'}</div><div class="sub">この版では、アプリを閉じている間のお知らせは、まだ届きません。</div></div>`}
+};
+const checks=l=>l.map(f=>`<button class="row" role="checkbox" aria-checked="false" data-a="chk" data-v="${f.id}">${av(f.name,{s:48})}<span class="rm"><b>${esc(f.name)}</b></span><i class="ck">${svg('ok')}</i></button>`).join('')||'<div class="emp sub">招待できる友だちが、まだいません。</div>';
+function page(fresh){const p=PAGES[S.page.k],t=typeof p.t==='function'?p.t():p.t;if(S.page.k==='info'&&!roomOf(S.room))return;
+  const y=fresh?0:$('main')?.scrollTop||0,h=back(t,p.r?.()||'')+`<main${p.raw?' style="display:flex;flex-direction:column"':''}>${p.b()}</main>${p.f?.()?`<div class="ft">${p.f()}</div>`:''}`;
+  if(fresh||app.dataset.p!==h){app.innerHTML=h;app.dataset.p=h;$('main').scrollTop=y}if(fresh)p.on?.()}
+function room(fresh){const r=roomOf(S.room),me0=pid(),oth=r.members.filter(u=>u!==me0),g=r.type==='g',can=g||linkOf(oth[0])?.st==='ok';
+  if(fresh){app.innerHTML=`<div id="rh"></div><main id="log" aria-live="polite"></main><div class="cp" id="cp"><button class="ib" data-a="cam" aria-label="写真を送る">${svg('cam')}</button><textarea id="tx" rows="1" maxlength="1000" aria-label="メッセージ" placeholder="メッセージ"></textarea><button class="ib s" data-a="send" aria-label="送る">${svg('send')}</button></div><div class="ft sub" id="no" hidden style="text-align:center">友だちではないため、今は送れません</div>`;$('#tx').value=drafts[S.room]||''}
+  $('#cp').hidden=!can;$('#no').hidden=can;
+  const hh=back(tn(r),`<button class="ib" data-a="rmenu" aria-label="${g?'グループの情報':'友だちの情報'}">${svg('dot')}</button>`);if($('#rh').dataset.h!==hh){$('#rh').innerHTML=hh;$('#rh').dataset.h=hh}
   const L=$('#log'),end=fresh||L.scrollHeight-L.scrollTop-L.clientHeight<120,h0=L.scrollHeight,y0=L.scrollTop,ids=new Set(S.old.map(m=>m.id)),all=[...S.old,...S.msgs.filter(m=>!ids.has(m.id))];let dd='';
-  const html=(S.more?'<button class="big w" data-a="older">前の会話を見る</button>':'')+(all.length?'':'<div class="day">最初のひとことを送ってください</div>')+all.map(m=>{
-    const me=m.by===S.uid,d=day(m.at),D=d!==dd?`<div class="day">${dd=d}</div>`:'',c=others.filter(u=>S.read[u]>=m.at).length;
-    const body=m.kind==='x'?'<div class="b x">取り消しました</div>':m.kind==='p'?`<button class="ph" data-a="photo" data-v="${m.id}" aria-label="写真を大きく見る"><img src="${esc(/^data:image\//.test(m.th)?m.th:'')}" alt="送られた写真"></button>`:me?`<button class="b" data-a="mine" data-v="${m.id}">${esc(m.t)}</button>`:`<div class="b">${esc(m.t)}</div>`;
-    const tail=`${m.ed&&m.kind==='t'?'直しました　':''}${hm(m.at)}`;
-    return D+`<div class="m${me?' me':''}">${me||r.type==='p'?'':`<small>${esc(nameOf(m.by))}</small>`}${body}${me&&m.kind!=='x'?(m.wait?'<small>送っています</small>':`<button class="lk" data-a="who" data-v="${m.id}">${c?(r.type==='g'?`既読 ${c}人`:'既読'):'まだ読んでいません'}　${tail}</button>`):`<small>${tail}</small>`}</div>`}).join('');
+  const html=(S.more?btn('前の会話を見る','older','w'):'')+(all.length?'':'<div class="day">最初のひとことを送ってください</div>')+all.map(m=>{
+    const me=m.by===me0,d=day(m.at),D=d!==dd?`<div class="day">${dd=d}</div>`:'',c=oth.filter(u=>S.read[u]>=m.at).length,x=m.kind==='x';
+    const body=x?'<div class="b x">取り消しました</div>':m.kind==='p'?`<button class="ph" data-a="photo" data-v="${m.id}" aria-label="写真を大きく見る"><img src="${esc(/^data:image\//.test(m.th)?m.th:'')}" alt="送られた写真"></button>`:me?`<button class="b" data-a="mine" data-v="${m.id}">${esc(m.t)}</button>`:`<div class="b">${esc(m.t)}</div>`;
+    const tm=(m.ed&&m.kind==='t'?'直しました<br>':'')+(me&&m.wait?'送信中':hm(m.at));
+    return D+`<div class="m${me?' me':''}">${me?'':av(nameOf(m.by),{s:44,a:`data-a="person" data-v="${m.by}" aria-label="${esc(nameOf(m.by))}"`})}<div class="wr"${me?' style="align-items:flex-end"':''}>${me||!g?'':`<small>${esc(nameOf(m.by))}</small>`}${body}</div>${me&&!x&&c?`<button class="tm" data-a="who" data-v="${m.id}">既読${g?' '+c:''}<br>${tm}</button>`:`<span class="tm">${tm}</span>`}</div>`}).join('');
   if(L.dataset.h!==html){L.innerHTML=html;L.dataset.h=html;L.scrollTop=end?L.scrollHeight:S.keep?y0+L.scrollHeight-h0:y0;S.keep=false}
 }
-const sheet=(h,c='')=>{dlg.className=c;dlg.innerHTML=c?h:`<div class="st">${h}</div>`;if(!dlg.open)dlg.showModal()};
-const shut='<button class="big w" data-a="shut">閉じる</button>';
 const find=id=>[...S.old,...S.msgs].find(m=>m.id===id);
 
+/* ---- QRコードを読む ---- */
+let cam=null;
+function camStop(){if(cam){cam.off=true;cam.s?.getTracks().forEach(t=>t.stop());cam=null}}
+const reader=()=>window.jsQR?0:js('yomitori.js');
+const scan=(im,w,h)=>{const k=Math.min(1,640/Math.max(w,h)),c=document.createElement('canvas');c.width=w*k|0;c.height=h*k|0;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);return jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height)?.data};
+async function camStart(){camStop();const me=cam={},v=$('.cam video'),say=t=>{if($('#cm'))$('#cm').textContent=t};say('カメラを準備しています');
+  try{await reader();const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});if(me.off)return s.getTracks().forEach(t=>t.stop());me.s=s;v.srcObject=s;v.hidden=false;await v.play();say('');
+    while(!me.off){if(v.videoWidth){const t=scan(v,v.videoWidth,v.videoHeight);if(t&&t!==me.bad){if(await got(t))return;me.bad=t}}await wait(250)}
+  }catch(e){if(!me.off)say(e.name==='NotAllowedError'?'カメラの許可が必要です。スマホの設定で、カメラを許可してください':'カメラが使えません。下の「写真から読み取る」を押してください')}}
+async function got(t){const m=t.match(/#([if])=([a-z0-9]{8,40})$/);if(!m){toast('関根商店のQRコードではないようです');return false}
+  if(m[1]==='i'){if(S.me){toast('このスマホは、もう登録してあります');return false}camStop();await enterCode(m[2]);return true}
+  if(!S.me){toast('先に、入口のQRコードを写してください');return false}
+  return addFriend(m[2])}
+async function addFriend(p){if(p===pid()){toast('自分のQRコードです');return false}
+  const l=linkOf(p);if(l?.st==='ok'){toast(nameOf(p)+'さんは、もう友だちです');return false}
+  if(l&&l.by===pid()){toast(nameOf(p)+'さんの許可を待っています');return false}
+  let n;try{n=await api.who(p)}catch(e){fail(e);return false}if(!n){toast('このQRコードは使えません');return false}
+  camStop();S.add={p,n};if(S.page){S.page=null;history.back()}sheet(`<div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0">${av(n,{s:84})}<b style="font-size:24px">${esc(n)}</b></div>${btn('友だち追加','askgo')}${shut}`);return true}
+
 /* 写真を小さくする（位置情報なども消える） */
-async function shrink(f){
-  const u=URL.createObjectURL(f),im=new Image();await new Promise((k,n)=>{im.onload=k;im.onerror=n;im.src=u});URL.revokeObjectURL(u);
+const load=async f=>{const u=URL.createObjectURL(f),im=new Image();await new Promise((k,n)=>{im.onload=k;im.onerror=n;im.src=u});URL.revokeObjectURL(u);return im};
+async function shrink(f){const im=await load(f);
   const mk=(max,lim)=>{let q=.75,o;for(let i=0;i<9;i++){const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);o=c.toDataURL('image/jpeg',q);if(o.length<=lim)return o;q>.5?q-=.12:max*=.8}return o};
-  return{th:mk(320,24000),full:mk(1280,190000)};
-}
-const go=id=>{if(S.room)api.close();S.pick=null;S.room=id;shown='';marks(id);draw()};
-const marks=id=>api.open(id);
-async function act(a,v,el){
-  const nm=()=>$('#nm').value.trim();
+  return{th:mk(320,24000),full:mk(1280,190000)}}
+
+const push=()=>history.pushState({r:1},'');
+const go=id=>{S.page=null;S.room=id;shown='';api.open(id);draw()};
+const picked=()=>[...document.querySelectorAll('[role=checkbox][aria-checked=true]')].map(e=>e.dataset.v);
+const popped=()=>{if(dlg.open)dlg.close();if(S.page)S.page=null;else if(S.room){api.close();S.room=null}draw()};
+async function act(a,v,el){const nm=()=>$('#nm').value.trim();
   switch(a){
     case'tab':S.tab=v;return draw();
+    case'back':return history.back();
+    case'shut':return dlg.close();
+    case'page':dlg.open&&dlg.close();if(!S.page)push();S.page={k:v};return draw();
+    case'add':push();S.page={k:'add'};return draw();
+    case'menu':return sheet(`<div class="mn">${[['add','add','友だち追加'],['pick','grp','グループ作成'],['qr','qr','マイQRコード']].map(([p,i,t])=>`<button data-a="page" data-v="${p}"><i>${svg(i)}</i>${t}</button>`).join('')}</div>`,'bs');
+    case'code':{const c=$('#cd').value.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<8)return toast('番号を確かめてください');el.disabled=true;await enterCode(c);el.disabled=false;return}
+    case'join':{const n=S.inv.re?'':nm();if(!S.inv.re&&!n)return toast('名字を入れてください');el.disabled=true;S.tab='man';try{await api.join(S.inv,n)}catch(e){el.disabled=false;e.code==='permission-denied'?(S.inv=null,toast('このQRコードは、もう使えません。新しいものをもらってください'),draw()):fail(e)}return}
+    case'rename':if(!nm())return toast('名前を入れてください');await api.rename(nm());toast('名前を直しました');return history.back();
+    case'color':return api.mine({color:v});
+    case'size':return api.mine({size:+v});
     case'open':push();return go(v);
-    case'close':case'nopick':return history.back();
-    case'setup':S.setup=true;return draw();
-    case'nosetup':S.setup=false;return draw();
-    case'join':{const c=invite()||$('#cd').value.trim().toLowerCase();if(!nm())return toast('名前を入れてください');if(c.length<16)return toast('招待のコードを確かめてください');el.disabled=true;try{await api.join(c,nm())}catch(e){el.disabled=false;e.code==='permission-denied'?toast('コードの期限が切れたか、まちがっています'):fail(e)}return}
-    case'first':{if(!nm())return toast('名前を入れてください');el.disabled=true;try{await api.first($('#cd').value.trim(),nm())}catch(e){el.disabled=false;e.code==='permission-denied'?toast('合言葉がちがいます'):fail(e)}return}
-    case'rename':if(!nm())return toast('名前を入れてください');await api.rename(nm());return toast('名前を直しました');
-    case'new':push();S.pick={name:'',ids:new Set()};return draw();
-    case'editgroup':{const r=roomOf(S.room);S.pick={id:r.id,name:r.name,ids:new Set(r.members.filter(u=>u!==S.uid))};api.close();S.room=null;return draw()}
-    case'chk':S.pick.ids.has(v)?S.pick.ids.delete(v):S.pick.ids.add(v);return el.setAttribute('aria-checked',S.pick.ids.has(v));
-    case'savepick':{const n=$('#gn').value.trim(),p=S.pick;if(!n)return toast('グループの名前を入れてください');if(!p.ids.size)return toast('入れる人を選んでください');el.disabled=true;try{if(p.id){await api.saveGroup(p.id,n,[S.uid,...p.ids]);go(p.id)}else go(await api.group(n,[...p.ids]))}catch(e){el.disabled=false;fail(e)}return}
-    case'direct':{const id=await api.direct(v);push();return go(id)}
-    case'invite':return sheet(`<b style="font-size:20px">誰を招待しますか？</b><button class="big" data-a="inv2" data-v="staff">社員</button>${shut}`);
-    case'inv2':{const c=await api.invite(v),u=location.href.split('#')[0]+'#i='+c,q=qrcode(0,'M');q.addData(u);q.make();S.link=u;return sheet(`<b style="font-size:20px">${KIND[v]}用の招待</b><div class="qr">${q.createSvgTag({scalable:true,margin:2})}</div><div style="text-align:center">スマホのカメラで読み取ってもらう<br><b>3日間だけ使えます</b></div><button class="big" data-a="share">招待を送る</button>${shut}`)}
-    case'share':try{navigator.share?await navigator.share({title:APP,text:APP+'の会話アプリへの招待です',url:S.link}):(await navigator.clipboard.writeText(S.link),toast('招待の住所を写しました。貼り付けて送れます'))}catch{}return;
-    case'judge':{const m=S.members[v],o=m.status==='out';return sheet(`<b style="font-size:22px">${esc(m.name)}</b><small>${KIND[m.kind]}・${esc(m.os)}</small><div>${o?'もう一度使えるようにしますか？':'知っている仲間にまちがいありませんか？ 知らない名前なら断ってください。'}</div><button class="big" data-a="yes" data-v="${v}">${o?'使えるようにする':'許可する'}</button>${o?'':`<button class="big w" data-a="no" data-v="${v}">断る</button>`}${shut}`)}
-    case'yes':dlg.close();await api.status(v,'ok');return toast('使えるようになりました');
-    case'no':dlg.close();await api.status(v,'out');return toast('止めました');
-    case'stop':return sheet(`<b style="font-size:20px">止める人を選ぶ</b><div>退職したときや、スマホをなくしたときに使います。止めると、すぐに会話を見られなくなります。</div>${Object.values(S.members).filter(m=>m.status==='ok'&&m.id!==S.uid).map(m=>`<button class="big w" data-a="stop1" data-v="${m.id}">${esc(m.name)}</button>`).join('')}${shut}`);
-    case'stop1':return sheet(`<b style="font-size:20px">${esc(nameOf(v))}さんを止めますか？</b><button class="big" data-a="no" data-v="${v}">止める</button>${shut}`);
-    case'send':{const x=$('#tx'),t=x.value.trim();if(!t)return;x.value='';drafts[S.room]='';x.style.height='';x.focus();api.send(S.room,{t}).catch(e=>{fail(e);if(!x.value)x.value=t});const L=$('#log');L.scrollTop=L.scrollHeight;return}
-    case'cam':return $('#file').click();
+    case'direct':{const id=await api.direct(v);if(!roomOf(id))return toast('開けませんでした。もう一度押してください');if(!S.page&&!S.room)push();return go(id)}
+    case'askgo':{dlg.close();const{p,n}=S.add,l=linkOf(p);if(l){await api.allow(l.id);return toast(n+'さんと友だちになりました')}await api.ask(p,n);S.tab='man';draw();return toast(n+'さんの許可を待っています')}
+    case'allow':{const n=nameOf(other(S.links.find(l=>l.id===v)));el.disabled=true;await api.allow(v);return toast(n+'さんと友だちになりました')}
+    case'hide':api.mine({hide:[...(S.mine.hide||[]),v]});return toast('相手には伝わりません。設定から、後で許可できます');
+    case'outask':return sheet(ttl(`${esc(nameOf(other(S.links.find(l=>l.id===v))))}さんの許可を待っています`)+btn('友だち追加をやめる','cutgo','r',v)+shut);
+    case'enter':{const g=S.gi.find(x=>x.id===v);el.disabled=true;await api.enter(g);return toast(g.name+'に入りました')}
+    case'pass':await api.pass(v);return toast('相手には伝わりません');
+    case'chk':{const on=el.getAttribute('aria-checked')!=='true';el.setAttribute('aria-checked',on);const n=picked().length;if($('#gc'))$('#gc').textContent='招待する友だち'+(n?' '+n:'');return}
+    case'mk':{const n=$('#gn').value.trim(),ids=picked();if(!n)return toast('グループの名前を入れてください');if(!ids.length)return toast('招待する友だちを選んでください');el.disabled=true;try{const id=await api.group(n,ids);for(let i=0;i<30&&!roomOf(id);i++)await wait(100);toast('友だちを招待しました');go(id)}catch(e){el.disabled=false;fail(e)}return}
+    case'callgo':{const ids=picked(),r=roomOf(S.room);if(!ids.length)return toast('招待する友だちを選んでください');el.disabled=true;await api.call(r.id,r.name,r.members.length,ids);toast('招待しました');S.page={k:'info'};return draw()}
+    case'rmenu':{const r=roomOf(S.room);if(r.type==='g'){push();S.page={k:'info'};return draw()}return act('person',r.members.find(u=>u!==pid()))}
+    case'person':{if(v===pid())return;const n=nameOf(v),l=linkOf(v),r=roomOf(S.room),kick=S.page?.k==='info'&&r.by===pid();
+      return sheet(`<div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0">${av(n,{s:84})}<b style="font-size:24px">${esc(n)}</b></div>${l?.st==='ok'?(r.type==='g'?btn('トーク','direct1','',v):'')+btn('友だちから外す','cut','r',l.id):l&&l.by===pid()?'<div class="sub" style="text-align:center">許可を待っています</div>':btn('友だち追加','askp','',v)}${kick?btn('グループから外す','kick','r',v):''}${shut}`)}
+    case'askp':dlg.close();{const l=linkOf(v),n=nameOf(v);if(l){await api.allow(l.id);return toast(n+'さんと友だちになりました')}await api.ask(v,n);return toast(n+'さんの許可を待っています')}
+    case'direct1':dlg.close();{const id=await api.direct(v);if(roomOf(id)){if(S.page){S.page=null;history.back();await wait(60)}go(id)}return}
+    case'cut':return sheet(ttl('友だちから外しますか？')+'<div class="sub">相手に知らせは届きません。1対1の会話は、送れなくなります。</div>'+btn('外す','cutgo','r',v)+shut);
+    case'cutgo':dlg.close();return api.cut(v);
+    case'kick':return sheet(ttl(`${esc(nameOf(v))}さんを、グループから外しますか？`)+btn('外す','kickgo','r',v)+shut);
+    case'kickgo':dlg.close();return api.leave(S.room,v);
+    case'leave':return sheet(ttl('グループから抜けますか？')+'<div class="sub">前の会話も見られなくなります。</div>'+btn('抜ける','leavego','r')+shut);
+    case'leavego':{dlg.close();const id=S.room;await api.leave(id,pid());history.go(-2);return}
+    case'gname':return sheet(`<label class="f">グループの名前<input class="in" id="g2" maxlength="20" value="${esc(roomOf(S.room).name)}"></label>${btn('直す','gname2')}${shut}`);
+    case'gname2':{const n=$('#g2').value.trim();if(!n)return toast('名前を入れてください');dlg.close();return api.gname(S.room,n)}
+    case'send':{const x=$('#tx'),t=x.value.trim(),r=S.room;if(!t)return;x.value='';drafts[r]='';x.style.height='';x.focus();api.send(r,{t}).catch(e=>{fail(e);if(S.room===r&&!$('#tx').value)$('#tx').value=t});const L=$('#log');L.scrollTop=L.scrollHeight;return}
+    case'cam':$('#file').dataset.k='';return $('#file').click();
+    case'qrfile':$('#file').dataset.k='qr';return $('#file').click();
     case'older':S.keep=true;return api.older();
-    case'photo':{const m=find(v),r=S.room;sheet(`<img src="${esc(m.th)}" alt="送られた写真">${m.by===S.uid?`<button class="big w" data-a="undo" data-v="${v}">取り消す</button>`:''}<button class="big" data-a="shut">閉じる</button>`,'pic');const d=await api.photo(r,m);if(/^data:image\//.test(d||'')&&dlg.open&&dlg.querySelector('img'))dlg.querySelector('img').src=d;return}
-    case'mine':{const m=find(v);return sheet(`<label class="f">文字を直す<input id="ed" maxlength="1000" value="${esc(m.t)}"></label><button class="big" data-a="fix" data-v="${v}">直す</button><button class="big w" data-a="undo" data-v="${v}">取り消す</button>${shut}`)}
+    case'photo':{const m=find(v),r=S.room;sheet(`<img src="${esc(m.th)}" alt="送られた写真">${m.by===pid()?btn('取り消す','undo','w',v):''}${btn('閉じる','shut')}`,'pic');const d=await api.photo(r,m);if(/^data:image\//.test(d||'')&&dlg.open&&dlg.querySelector('img'))dlg.querySelector('img').src=d;return}
+    case'mine':{const m=find(v);return sheet(`<label class="f">文字を直す<textarea class="in" id="ed" maxlength="1000" rows="3" style="height:auto;padding:12px 16px;font-size:18px;font-weight:400">${esc(m.t)}</textarea></label>${btn('直す','fix','',v)}${btn('取り消す','undo','r',v)}${shut}`)}
     case'fix':{const t=$('#ed').value.trim();if(!t)return toast('文字を入れてください');dlg.close();return api.edit(S.room,find(v),t)}
     case'undo':dlg.close();return api.cancel(S.room,find(v));
-    case'who':{const m=find(v),o=roomOf(S.room).members.filter(u=>u!==S.uid),y=o.filter(u=>S.read[u]>=m.at),n=o.filter(u=>!y.includes(u)),l=a=>a.map(u=>esc(nameOf(u))).join('、')||'いません';return sheet(`<div class="box"><small>まだ読んでいない人　${n.length}人</small><br><b style="font-size:20px">${l(n)}</b></div><div class="box"><small>読んだ人　${y.length}人</small><br>${l(y)}</div>${shut}`)}
-    case'shut':return dlg.close();
-  }
-}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)Promise.resolve(act(b.dataset.a,b.dataset.v,b)).catch(fail)});
-document.addEventListener('input',e=>{if(e.target.id==='tx'){drafts[S.room]=e.target.value;e.target.style.height='';e.target.style.height=Math.min(130,e.target.scrollHeight+2)+'px'}});
+    case'who':{const m=find(v),r=roomOf(S.room);if(r.type!=='g')return;const o=r.members.filter(u=>u!==pid()),y=o.filter(u=>S.read[u]>=m.at),n=o.filter(u=>!y.includes(u)),l=a=>a.map(u=>esc(nameOf(u))).join('、');return sheet(`<div class="box"><small>読んだ人 ${y.length}</small><br><b style="font-size:19px">${l(y)}</b></div>${n.length?`<div class="box"><small>まだの人 ${n.length}</small><br>${l(n)}</div>`:''}${shut}`)}
+  }}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='tx'){drafts[S.room]=t.value;t.style.height='';t.style.height=Math.min(130,t.scrollHeight)+'px'}if(t.id==='q'){S.q=t.value;filter()}if(t.id==='gn')$('#ga').innerHTML=av(t.value.trim()||'グ',{g:1,s:64})});
 document.addEventListener('keydown',e=>{if(e.target.id==='tx'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();act('send')}});
-$('#file').addEventListener('change',async e=>{const f=e.target.files[0],r=S.room;e.target.value='';if(!f||!r)return;toast('写真を送っています');try{await api.send(r,await shrink(f))}catch(x){fail(x)}});
-const push=()=>history.pushState({r:1},'');
-function popped(){if(dlg.open)dlg.close();if(S.room)api.close();S.room=null;S.pick=null;draw()}
+$('#file').addEventListener('change',async e=>{const f=e.target.files[0],r=S.room,k=e.target.dataset.k;e.target.value='';if(!f)return;
+  try{if(k==='qr'){await reader();const im=await load(f),t=scan(im,im.width,im.height);return t?got(t):toast('QRコードが見つかりませんでした')}
+    if(r){toast('写真を送っています');await api.send(r,await shrink(f))}}catch(x){fail(x)}});
 addEventListener('popstate',popped);
 if(!isIOS){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.append(l)}
 draw();
-try{if(NOSET){S.err='設定の文が、まだ入っていません';draw()}else{api=await cloud();draw()}}catch(e){console.error(e);S.err='つながりませんでした。電波を確かめて、開き直してください';draw()}
+try{if(!CFG.apiKey){S.err='設定の文が、まだ入っていません';draw()}else{await cloud();draw();
+  const[,t,v]=hash();if(t==='f'){for(let i=0;i<80&&!S.ready;i++)await wait(100);if(good()){history.replaceState(null,'',location.pathname);await wait(600);addFriend(v)}}}
+}catch(e){console.error(e);S.err='つながりませんでした。電波を確かめて、開き直してください';draw()}
 </script>
 </body>
 </html>
