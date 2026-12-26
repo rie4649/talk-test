@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="関根商店">
-<link rel="apple-touch-icon" href="icon3.png">
-<link rel="icon" href="icon3.png">
+<link rel="apple-touch-icon" href="icon7.png">
+<link rel="icon" href="icon7.png">
 <title>関根商店</title>
 <style>
 :root{color-scheme:light;--c:#1463d8;--t:#17212e;--s:#55606e;--l:#e3e7eb;--g:#f1f5fb;--z:1}
@@ -123,7 +123,7 @@ dialog.pic .big{border-radius:0}
 <button id="ban" data-a="ban" hidden></button>
 <script src="config.js"></script>
 <script type="module">
-const CFG=window.TALK_CONFIG||{},FB='https://www.gstatic.com/firebasejs/13.5.1/',VER='12/26-6',SLOW='つながるのに時間がかかっています';
+const CFG=window.TALK_CONFIG||{},FB='https://www.gstatic.com/firebasejs/13.5.1/',VER='12/26-10',SLOW='つながるのに時間がかかっています';
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rid=n=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let o='';while(o.length<n)for(const x of crypto.getRandomValues(new Uint8Array(n)))if(x<248&&o.length<n)o+=a[x%31];return o};
@@ -293,7 +293,7 @@ const PAGES={
   font:{live:1,t:'フォント',b:()=>radio(FON,S.mine.font||'','font')+'<div class="pad"><div class="box">明日は7時に集合です。<br>ヘルメットを忘れずに。</div></div>'},
   talkto:{t:'トークルーム作成',b:()=>'<h2>話す友だちを選ぶ</h2>'+(friends().map(x=>row(av(x.name),x.name,'','direct',x.id)).join('')||'<div class="emp sub">友だちが、まだいません。</div>')},
   qr:{t:'マイQRコード',f:()=>btn('QRコードを写す','page','','add'),b:()=>`<div class="pad mid">${av(S.me.name,{s:84})}<b style="font-size:26px">${esc(S.me.name)}</b><div id="qr" style="min-height:240px"></div><div class="sub">相手に写してもらうと、<br>友だち追加が届きます</div></div>`,async on(){const h=await qrOf(location.href.split('#')[0].replace(/index\.html$/,'')+'#f='+pid());if($('#qr'))$('#qr').innerHTML=h}},
-  add:{t:()=>S.me?'友だち追加':'QRコードを写す',raw:1,f:()=>S.me?btn('マイQRコードを見せる','page','','qr'):'',b:()=>`<div class="cam"><video playsinline muted hidden></video>${svg('sc')}<p id="cm"></p></div><div style="text-align:center;padding:16px 20px 4px"><b style="font-size:19px">${S.me?'相手のQRコードを':'入口のQRコードを'}<br>写してください</b><br><button class="tx" data-a="qrfile" style="font-size:15px">写真から読み取る</button></div>`,on:()=>camStart()},
+  add:{t:()=>S.me?'友だち追加':'QRコードを写す',raw:1,f:()=>S.me?btn('マイQRコードを見せる','page','','qr'):'',b:()=>`<div class="cam"><video playsinline muted hidden></video>${svg('sc')}<p id="cm"></p></div><div style="text-align:center;padding:16px 20px 4px"><div id="nn" class="box" role="status" style="margin-bottom:18px" hidden>それは「友だちのQRコード」です。<br>このスマホは、まだ会社のアプリに入っていません。<br>管理の人に「入口のQRコード」を見せてもらい、写してください。</div><b style="font-size:19px">${S.me?'相手のQRコードを':'入口のQRコードを'}<br>写してください</b><br><button class="tx" data-a="qrfile" style="font-size:15px">写真から読み取る</button></div>`,on:()=>camStart()},
   pick:{t:'グループ作成',r:()=>'<button class="tx" data-a="mk">作成</button>',b:()=>`<div style="padding:6px 20px 10px;display:flex;align-items:center;gap:14px"><span id="ga">${av('グ',{g:1,s:64})}</span><input id="gn" maxlength="20" placeholder="グループの名前" aria-label="グループの名前" style="flex:1;min-width:0;height:52px;border:0;border-bottom:1px solid #8b95a1;border-radius:0;font-size:20px;font-weight:700;background:none"></div><h2 id="gc">招待する友だち</h2>`+checks(friends())},
   call:{t:'友だちを招待',r:()=>'<button class="tx" data-a="callgo">招待</button>',b:()=>checks(friends().filter(f=>!roomOf(S.room).members.includes(f.id)))},
   info:{live:1,t:()=>title(roomOf(S.room)||{type:'g',name:''}),b(){const r=roomOf(S.room);if(!r)return'';const mk=r.by===pid();return`<div style="padding:8px 0">${row(`<span class="av off">${svg('plus')}</span>`,'友だちを招待','','page','call')}</div><button class="li" role="switch" aria-checked="${!muted(r.id)}" data-a="mute" data-v="${r.id}">このグループの通知<i class="sw"></i></button><h2>入っている人 ${r.members.length}</h2>`+[...r.members].sort((a,b)=>ja(nameOf(a),nameOf(b))).map(p=>row(av(nameOf(p)),nameOf(p),p===pid()?'自分':'','person',p)).join('')+`<div class="pad">${btn('グループの名前を直す','gname','w')}${btn('グループから抜ける','leave','r')}</div>`}},
@@ -327,14 +327,14 @@ const find=id=>[...S.old,...S.msgs].find(m=>m.id===id);
 let cam=null;
 function camStop(){if(cam){cam.off=true;cam.s?.getTracks().forEach(t=>t.stop());cam=null}}
 const reader=()=>window.jsQR?0:js('yomitori.js');
-const scan=(im,w,h)=>{const k=Math.min(1,640/Math.max(w,h)),c=document.createElement('canvas');c.width=w*k|0;c.height=h*k|0;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);return jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height)?.data};
+const scan=(im,w,h,z=640)=>{const k=Math.min(1,z/Math.max(w,h)),c=document.createElement('canvas');c.width=w*k|0;c.height=h*k|0;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);return jsQR(x.getImageData(0,0,c.width,c.height).data,c.width,c.height)?.data};
 async function camStart(){camStop();const me=cam={},v=$('.cam video'),say=t=>{if($('#cm'))$('#cm').textContent=t};say('カメラを準備しています');
   try{await reader();const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});if(me.off)return s.getTracks().forEach(t=>t.stop());me.s=s;v.srcObject=s;v.hidden=false;await v.play();say('');
     while(!me.off){if(v.videoWidth){const t=scan(v,v.videoWidth,v.videoHeight);if(t&&t!==me.bad){if(await got(t))return;me.bad=t}}await wait(250)}
   }catch(e){if(!me.off)say(e.name==='NotAllowedError'?'カメラの許可が必要です。スマホの設定で、カメラを許可してください':'カメラが使えません。下の「写真から読み取る」を押してください')}}
 async function got(t){const m=t.match(/#([if])=([a-z0-9]{8,40})$/);if(!m){toast('関根商店のQRコードではないようです');return false}
   if(m[1]==='i'){if(S.me){toast('このスマホは、もう登録してあります');return false}camStop();await enterCode(m[2]);return true}
-  if(!S.me){toast('先に、入口のQRコードを写してください');return false}
+  if(!S.me){const n=$('#nn');n?n.hidden=false:toast('先に、入口のQRコードを写してください');return false}
   return addFriend(m[2])}
 async function addFriend(p){if(p===pid()){toast('自分のQRコードです');return false}
   const l=linkOf(p);if(l?.st==='ok'){toast(nameOf(p)+'さんは、もう友だちです');return false}
@@ -410,7 +410,7 @@ async function act(a,v,el){const nm=()=>$('#nm').value.trim();
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='tx'){drafts[S.room]=t.value;t.style.height='';t.style.height=Math.min(130,t.scrollHeight)+'px'}if(t.id==='q'){S.q=t.value;filter()}if(t.id==='gn')$('#ga').innerHTML=av(t.value.trim()||'グ',{g:1,s:64})});
 document.addEventListener('keydown',e=>{if(e.target.id==='tx'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();act('send')}});
 $('#file').addEventListener('change',async e=>{const f=e.target.files[0],r=S.room,k=e.target.dataset.k;e.target.value='';if(!f)return;
-  try{if(k==='qr'){await reader();const im=await load(f),t=scan(im,im.width,im.height);return t?got(t):toast('QRコードが見つかりませんでした')}
+  try{if(k==='qr'){await reader();const im=await load(f),t=[640,1100,1700,2600].reduce((a,z)=>a||scan(im,im.width,im.height,z),"");return t?got(t):toast('QRコードが見つかりませんでした')}
     if(r){toast('写真を送っています');await api.send(r,await shrink(f))}}catch(x){fail(x)}});
 addEventListener('popstate',popped);
 if(!isIOS){const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.append(l)}

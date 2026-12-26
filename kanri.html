@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="関根 管理">
-<link rel="apple-touch-icon" href="kanri-icon.png">
-<link rel="icon" href="kanri-icon.png">
+<link rel="apple-touch-icon" href="kanri-icon4.png">
+<link rel="icon" href="kanri-icon4.png">
 <title>関根 管理</title>
 <style>
 :root{color-scheme:light;--c:#1463d8;--t:#17212e;--s:#55606e;--l:#e3e7eb;--g:#f1f5fb;--z:1}
@@ -93,7 +93,7 @@ ol,ul{margin:0;padding-left:1.4em}li+li{margin-top:6px}
 <dialog id="dlg"></dialog>
 <script src="config.js"></script>
 <script type="module">
-const CFG=window.TALK_CONFIG||{},FB='https://www.gstatic.com/firebasejs/13.5.1/',VER='12/26-6',SLOW='つながるのに時間がかかっています';
+const CFG=window.TALK_CONFIG||{},FB='https://www.gstatic.com/firebasejs/13.5.1/',VER='12/26-10',SLOW='つながるのに時間がかかっています';
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rid=n=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let o='';while(o.length<n)for(const x of crypto.getRandomValues(new Uint8Array(n)))if(x<248&&o.length<n)o+=a[x%31];return o};
