@@ -113,6 +113,10 @@ dialog.pic .big{border-radius:0}
 .cl i{width:58px;height:58px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center}
 .cl [aria-checked=false] svg{visibility:hidden}
 .mn button{min-height:112px}.li:disabled{color:var(--s)}
+.rt .n,nav .n{background:#d92d20}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{min-height:44px;border:1px solid var(--c);border-radius:22px;background:#fff;color:var(--c);padding:6px 16px;font-size:15px;font-weight:700}
+.ug .b{border:2px solid #b3261e}.ug .wr>small{color:#b3261e;font-weight:700}
+.wr .sm{margin-top:4px}
 </style>
 </head>
 <body>
@@ -123,7 +127,7 @@ dialog.pic .big{border-radius:0}
 <button id="ban" data-a="ban" hidden></button>
 <script src="config.js"></script>
 <script type="module">
-const CFG=window.TALK_CONFIG||{},FB='https://www.gstatic.com/firebasejs/13.5.1/',VER='12/26-10',SLOW='つながるのに時間がかかっています';
+const CFG=window.TALK_CONFIG||{},FB='https://www.gstatic.com/firebasejs/13.5.1/',VER='12/26-11',SLOW='つながるのに時間がかかっています';
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rid=n=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let o='';while(o.length<n)for(const x of crypto.getRandomValues(new Uint8Array(n)))if(x<248&&o.length<n)o+=a[x%31];return o};
@@ -153,18 +157,19 @@ async function fire(){const[{initializeApp},A,F]=await Promise.all([import(FB+'f
 const APP='関根商店',PAGE=30,ME='#17212e';
 const COL=[['青','#1463d8'],['濃い青','#173a8c'],['緑','#0b7a4b'],['桃','#c2326e'],['紫','#6b3fc4'],['だいだい','#b8500a'],['茶','#7a4a2b'],['黒','#17212e']],SIZ=[['ふつう',1],['大きい',1.12],['もっと大きい',1.25]];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('talk_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('talk_'+k,JSON.stringify(v))}catch{}}};
-const S={ready:false,uid:null,dev:null,me:null,links:[],gi:[],rooms:[],mine:ls.get('mine',{}),tab:'talk',room:null,page:null,msgs:[],old:[],more:false,read:{},err:'',q:'',inv:null};
+const S={ready:false,uid:null,dev:null,me:null,links:[],gi:[],rooms:[],mine:ls.get('mine',{}),tab:'talk',room:null,page:null,msgs:[],old:[],more:false,read:{},err:'',q:'',inv:null,want:null,app:{},ros:null,stk:[]};
 let seen=ls.get('seen',{}),drafts={},api,shown='';
 const hash=()=>location.hash.match(/^#([if])=([a-z0-9]{8,40})$/)||[];
 const alone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
 const pid=()=>S.dev?.pid,lid=(a,b)=>[a,b].sort().join('_'),other=l=>l.m.find(x=>x!==pid());
 const good=()=>S.me&&S.me.status==='ok'&&S.me.dev===S.uid;
-const nameOf=p=>p===pid()?S.me.name:S.links.find(l=>l.m.includes(p))?.names[p]||S.rooms.find(r=>r.names?.[p])?.names[p]||'退会した人';
+const nameOf=p=>p==='kanri'?'管理':p===pid()?S.me.name:S.links.find(l=>l.m.includes(p))?.names[p]||S.rooms.find(r=>r.names?.[p])?.names[p]||'退会した人';
 const roomOf=id=>S.rooms.find(r=>r.id===id),linkOf=p=>S.links.find(l=>l.m.includes(p));
 const title=r=>r.type==='g'?r.name:nameOf(r.members.find(u=>u!==pid())),tn=r=>r.type==='g'?`${r.name}（${r.members.length}）`:title(r);
 const ja=(a,b)=>a.localeCompare(b,'ja');
 const friends=()=>S.links.filter(l=>l.st==='ok').map(l=>({id:other(l),name:nameOf(other(l))})).sort((a,b)=>ja(a.name,b.name));
 const asks=h=>S.links.filter(l=>l.st==='wait'&&l.by!==pid()&&!!S.mine.hide?.includes(l.id)===!!h);
+const dir=()=>Object.entries(S.ros||{}).filter(([p])=>p!==pid()).map(([id,name])=>({id,name})).sort((a,b)=>ja(a.name,b.name));
 const outs=()=>S.links.filter(l=>l.st==='wait'&&l.by===pid());
 const unread=r=>Math.max(0,(r.cnt||0)-(seen[r.id]||0));
 const day=t=>{const d=new Date(t),n=new Date(),k=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),g=Math.round((k(n)-k(d))/864e5);return g===0?'今日':g===1?'昨日':g>1&&g<7?'日月火水木金土'[d.getDay()]+'曜日':md(t)};
@@ -176,10 +181,13 @@ const wake=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();i
 const ring=n=>{if(!ac)return;const P={'ポン':[[660,0,.25,'sine']],'チリン':[[1568,0,.5,'sine'],[2093,.08,.6,'sine']],'ピコン':[[880,0,.12,'triangle'],[1319,.12,.3,'triangle']],'木琴':[[523,0,.15,'triangle'],[659,.13,.15,'triangle'],[784,.26,.3,'triangle']],'ひかえめ':[[440,0,.18,'sine']]}[n]||[];
   for(const[f,at,d,w]of P){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at+.02;o.type=w;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(n==='ひかえめ'?.12:.35,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}};
 const canVib=!isIOS&&'vibrate'in navigator,muted=id=>!!S.mine.mute?.includes(id);
-let bt;const arrive=r=>{if(S.mine.note===false||muted(r.id)||(S.room===r.id&&!document.hidden))return;ring(S.mine.snd||SND[0]);if(canVib&&S.mine.vib!==false)navigator.vibrate([120,60,120]);
+let bt;const arrive=r=>{if(muted(r.id)||(S.room===r.id&&!document.hidden))return;ring(S.mine.snd||SND[0]);if(canVib&&S.mine.vib!==false)navigator.vibrate([120,60,120]);
   const b=$('#ban');b.dataset.v=r.id;b.innerHTML=av(title(r),{g:r.type==='g',s:44})+`<span class="rm"><b>${esc(title(r))}</b><span>${esc((r.type==='g'?nameOf(r.last.by)+'：':'')+r.last.t)}</span></span>`;b.hidden=false;clearTimeout(bt);bt=setTimeout(()=>b.hidden=true,4000)};
 const look=()=>{const f=FON.some(x=>x[1]&&x[1]===S.mine.font)?S.mine.font:'';if(f&&!document.getElementById('fo'+f)){const l=document.createElement('link');l.id='fo'+f;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+':wght@400;700&display=swap';document.head.append(l)}document.body.style.fontFamily=f?`"${f}","Hiragino Sans","Noto Sans JP",sans-serif`:'';const r=document.documentElement.style;r.setProperty('--c',S.mine.color||COL[0][1]);r.setProperty('--z',S.mine.size||1)};look();
 
+/* 通知の許可は、登録のときに1回だけ聞く。選ぶボタンは置かない */
+const askNote=()=>{try{if('Notification'in window&&Notification.permission==='default')Promise.resolve(Notification.requestPermission()).catch(()=>0)}catch{}};
+const can=k=>S.app?.[k]!==false;
 /* ---- 置き場所とのやりとり ---- */
 async function cloud(){
   const{F,db,uid,doc,col}=await fire();S.uid=uid;const now=F.serverTimestamp;
@@ -189,28 +197,36 @@ async function cloud(){
   const msg=d=>{const x=at(d);return{...x,id:d.id,at:ms(x.at),snap:d,wait:d.metadata.hasPendingWrites}};
   function begin(){if(started)return;started=true;const p=pid(),W=(c,k,o)=>F.query(col(c),F.where(k,o,p));
     un=[all(W('links','m','array-contains'),a=>S.links=a),all(W('gi','to','=='),a=>S.gi=a),
-      all(W('rooms','members','array-contains'),a=>{const o=S.rooms,first=!S.got;S.got=true;S.rooms=a.map(x=>({...x,lt:ms(x.last?.at)||ms(x.at)}));if(!first)for(const r of S.rooms){const b=o.find(x=>x.id===r.id);if(r.last&&r.last.by!==pid()&&(r.cnt||0)>(b?.cnt||0)&&Date.now()-ms(r.last.at)<120000)arrive(r)}api.mark()}),
-      F.onSnapshot(doc('mine',p),d=>{if(d.exists()){S.mine=d.data();ls.set('mine',S.mine);look()}draw()},lost)]}
+      all(W('rooms','members','array-contains'),a=>{const o=S.rooms,first=!S.got;S.got=true;for(const x of a)if(seen[x.id]===undefined&&x.last&&ms(x.last.at)<ms(S.me?.at)){seen[x.id]=x.cnt||0;ls.set('seen',seen)}S.rooms=a.map(x=>({...x,lt:ms(x.last?.at)||ms(x.at)}));if(!first)for(const r of S.rooms){const b=o.find(x=>x.id===r.id);if(r.last&&r.last.by!==pid()&&(r.cnt||0)>(b?.cnt||0)&&Date.now()-ms(r.last.at)<120000)arrive(r)}api.mark()}),
+      F.onSnapshot(doc('mine',p),d=>{if(d.exists()){S.mine=d.data();ls.set('mine',S.mine);look()}draw()},lost),
+      F.onSnapshot(doc('pub','app'),d=>{S.app=d.exists()?d.data():{};draw()},e=>console.warn(e.code))];enroll()}
+  /* 社員の一覧と全員連絡に、自分を入れる（名前が変わった時と、最初の1回だけ） */
+  async function enroll(){const p=pid(),n=S.me.name,k=p+n;if(ls.get('en','')===k)return;ls.set('en',k);await F.updateDoc(doc('pub','roster'),{['names.'+p]:n}).catch(()=>0);await F.updateDoc(doc('rooms','zenin'),{members:F.arrayUnion(p),['names.'+p]:n}).catch(()=>0)}
   const stop=()=>{un.forEach(f=>f());un=[];started=false;S.got=false};
   /* 名前を直したら、友だちと部屋の表示もそろえる */
   function names(){const p=pid(),n=S.me?.name;if(!good())return;for(const[c,a]of[['links',S.links],['rooms',S.rooms]])for(const x of a)if(x.names?.[p]!==n&&!told.has(x.id+n)){told.add(x.id+n);F.updateDoc(doc(c,x.id),{['names.'+p]:n}).catch(console.error)}}
   const slow=setTimeout(()=>{if(!S.ready){S.err=SLOW;draw()}},12000),ready=()=>{S.ready=true;clearTimeout(slow);S.err='';draw()};
   const blank=d=>d.metadata.hasPendingWrites||(d.metadata.fromCache&&!d.exists()&&navigator.onLine);
   F.onSnapshot(doc('devices',uid),{includeMetadataChanges:true},d=>{if(blank(d))return;S.dev=d.exists()?d.data():null;
-    if(!S.dev){S.me=null;return ready()}
+    if(!S.dev){S.me=null;watchWant();return ready()}
     if(wp===S.dev.pid)return;wp=S.dev.pid;up?.();stop();
     up=F.onSnapshot(doc('people',wp),{includeMetadataChanges:true},d=>{if(blank(d))return;S.me=d.exists()?{...d.data(),id:wp}:null;good()?(begin(),names()):stop();ready()},e=>{wp='';lost(e)})},lost);
+  /* 紙のQRコードから入る人：管理の許可を待ち、許可されたら自動で入る */
+  let uw=null,joining='';function watchWant(){uw??=F.onSnapshot(doc('wants',uid),async d=>{S.want=d.exists()?d.data():null;draw();const c=S.want?.code;if(!c||joining===c||S.dev)return;joining=c;try{const v=await api.peek(c);if(!v)throw Error('期限切れ');await api.join(v,S.want.name,true)}catch(e){joining='';console.error(e)}},e=>console.warn(e.code))}
   addEventListener('online',draw);addEventListener('offline',draw);
   /* 閉じて3分たったら読み込みを休む */
   let tm;document.addEventListener('visibilitychange',()=>{clearTimeout(tm);if(document.hidden)tm=setTimeout(()=>F.disableNetwork(db),180000);else F.enableNetwork(db).then(()=>api.mark())});
   const last=(b,id,m,t)=>{if(S.msgs.at(-1)?.id===m.id)b.update(doc('rooms',id),{last:{t:t.slice(0,60),by:pid(),at:F.Timestamp.fromMillis(m.at)}})};
   const mine=x=>{S.mine={...S.mine,...x};ls.set('mine',S.mine);look();draw();return F.setDoc(doc('mine',pid()),x,{merge:true})};
   return api={mine,
-    async peek(c){const d=await F.getDoc(doc('invites',c));if(!d.exists())return null;const x=d.data();return x.used||ms(x.until)<Date.now()?null:{code:c,pid:x.pid,re:x.re,name:x.name}},
-    async join(v,name){const b=F.writeBatch(db);b.update(doc('invites',v.code),{used:uid});b.set(doc('devices',uid),{pid:v.pid,code:v.code,os:OS,at:now()});
-      v.re?b.update(doc('people',v.pid),{dev:uid,os:OS}):b.set(doc('people',v.pid),{name,status:'ok',dev:uid,os:OS,at:now()});await b.commit()},
+    async peek(c){const d=await F.getDoc(doc('invites',c));if(!d.exists()){const o=await F.getDoc(doc('doors',c));return o.exists()?{code:c,door:true}:null}const x=d.data();return x.used||x.adm||ms(x.until)<Date.now()?null:{code:c,pid:x.pid,re:x.re,name:x.name}},
+    async want(v,name){await F.setDoc(doc('wants',uid),{name,door:v.code,os:OS,at:now()})},
+    unwant:()=>F.deleteDoc(doc('wants',uid)),
+    async roster(){const d=await F.getDoc(doc('pub','roster'));return d.exists()?d.data().names||{}:{}},
+    async join(v,name,w){const b=F.writeBatch(db);b.update(doc('invites',v.code),{used:uid});b.set(doc('devices',uid),{pid:v.pid,code:v.code,os:OS,at:now()});
+      v.re?b.update(doc('people',v.pid),{dev:uid,os:OS}):b.set(doc('people',v.pid),{name,status:'ok',dev:uid,os:OS,at:now()});if(w)b.delete(doc('wants',uid));await b.commit()},
     async pack(){const c=rid(8);await F.setDoc(doc('invites',c),{pid:pid(),re:true,name:S.me.name,used:'',until:F.Timestamp.fromMillis(Date.now()+36e5),at:now()});return c},
-    rename:name=>F.updateDoc(doc('people',pid()),{name}),
+    async rename(name){await F.updateDoc(doc('people',pid()),{name});S.me={...S.me,name};enroll()},
     async who(p){const d=await F.getDoc(doc('people',p));return d.exists()&&d.data().status==='ok'?d.data().name:null},
     async ask(p,name){const m=[pid(),p].sort();await F.setDoc(doc('links',lid(...m)),{m,names:{[pid()]:S.me.name,[p]:name},by:pid(),st:'wait',at:now()})},
     async allow(l){if(S.mine.hide?.includes(l))mine({hide:S.mine.hide.filter(x=>x!==l)});await F.updateDoc(doc('links',l),{st:'ok',['names.'+pid()]:S.me.name})},
@@ -238,7 +254,7 @@ async function cloud(){
 }
 
 /* ---- 画面 ---- */
-const key=()=>!S.ready?'load':!S.dev||!S.me?(S.page?.k==='add'?'page:add':'join'+(S.inv?S.inv.code:'')):!good()?'off':S.page?'page:'+S.page.k:S.room&&roomOf(S.room)?'room:'+S.room:'tab:'+S.tab;
+const key=()=>!S.ready?'load':!S.dev||!S.me?(S.page?.k==='add'?'page:add':S.want?'join-want'+(S.want.no?1:0):'join'+(S.inv?S.inv.code:'')):!good()?'off':S.page?'page:'+S.page.k:S.room&&roomOf(S.room)?'room:'+S.room:'tab:'+S.tab;
 function draw(){
   const k=key(),fresh=k!==shown;shown=k;if(fresh)camStop();
   const n=S.rooms.reduce((a,r)=>a+(r.id===S.room?0:unread(r)),0);document.title=(n?`(${n}) `:'')+APP;try{n?navigator.setAppBadge?.(n):navigator.clearAppBadge?.()}catch{}
@@ -249,10 +265,11 @@ function draw(){
   app.innerHTML=k==='load'?(S.err?LOGO+`<main class="pad mid"><div class="sub">${esc(S.err)}</div><button class="big" onclick="location.reload()">開き直す</button></main>`:'<main class="pad mid"><div class="sub">読み込み中です</div></main>')
     :LOGO+`<main class="pad mid"><div class="h">${S.me.status!=='ok'?'今は使えません':'このスマホでは<br>使えなくなりました'}</div><div class="sub">${S.me.status!=='ok'?'もう一度使うときは、<br>管理の人に伝えてください。':'ほかのスマホに入れ直してあります。<br>心当たりがないときは、管理の人に伝えてください。'}</div></main>`;
 }
-function join(){const[,t,v]=hash(),code=t==='i'?v:'';
+function join(){
+  if(S.want)return app.innerHTML=LOGO+(S.want.no?`<main class="pad mid"><div class="h">今回は、<br>入れませんでした</div><div class="sub">管理の人に確かめてください。</div>${btn('もう一度','unwant','w')}</main>`:`<main class="pad mid">${av(S.want.name,{s:104})}<div class="h">管理の人の<br>許可を待っています</div><div class="sub">許可されると、自動で始まります。<br>この画面は、閉じても大丈夫です。</div>${btn('やり直す','unwant','p')}</main>`);const[,t,v]=hash(),code=t==='i'?v:'';
   if(isIOS&&!alone)return app.innerHTML=LOGO+`<main class="pad"><div class="h">先に、ホーム画面に<br>追加してください</div><div class="box"><ol><li>共有ボタン（四角に上向き矢印）を押す<br><small>見えないときは「…」の中にあります</small></li><li>「ホーム画面に追加」を押す</li><li>ホーム画面にできた「関根商店」を開く</li></ol></div>${code?`<div class="sub">番号を聞かれたら<br><b style="font-size:26px;color:${ME};letter-spacing:.08em">${esc(fmt(code))}</b></div>`:''}</main>`;
   if(S.inv)return app.innerHTML=LOGO+(S.inv.re?`<main class="pad mid"><div class="h">${esc(S.inv.name)}さん、<br>おかえりなさい</div><div class="sub">友だちと会話は、そのまま残っています。<br>前のスマホでは、使えなくなります。</div></main>`
-    :`<main class="pad" style="justify-content:center;min-height:0"><label class="h" for="nm">名字を入れてください</label><input class="in" id="nm" maxlength="12" autocomplete="family-name"><div class="box">関根商店の社員だけが使えます。<br>見えるのは、名字だけ。<br>電話番号もラインも、いりません。</div><div class="box"><ul><li>管理者は、入る人の登録だけ。<br>会話は、管理アプリに出ません。</li><li>急ぎは、無線か電話。<br>運転中は、スマホを触らない。</li></ul></div></main>`)+`<div class="ft">${btn('始める','join')}</div>`;
+    :`<main class="pad" style="justify-content:center;min-height:0"><label class="h" for="nm">名字を入れてください</label><input class="in" id="nm" maxlength="12" autocomplete="family-name"><div class="box">関根商店の社員だけが使えます。<br>見えるのは、名字だけ。<br>電話番号もラインも、いりません。</div><div class="box"><ul><li>管理者は、入る人の登録だけ。<br>会話は、管理アプリに出ません。</li><li>急ぎは、無線か電話。<br>運転中は、スマホを触らない。</li></ul></div></main>`)+`<div class="ft">${S.inv.door?'<div class="sub" style="text-align:center;padding-bottom:10px">管理の人が許可すると、入れます</div>':''}${btn('始める','join')}</div>`;
   if(code&&code!==S.bad){S.bad=code;setTimeout(()=>enterCode(code),0);return app.innerHTML='<main class="pad mid"><div class="sub">確かめています</div></main>'}
   app.innerHTML=LOGO+`<main class="pad" style="justify-content:center">${t==='f'?'<div class="box">友だち追加は、ホーム画面の「関根商店」を開いて、「友だち追加」から写してください。</div>':''}<div class="h">入口のQRコードを<br>写してください</div><div class="sub">管理の人が見せてくれます。</div>${btn('QRコードを写す','add')}<label class="f">番号で入るときは、ここに入れてください<input class="in" id="cd" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false"></label>${btn('番号で入る','code','w')}</main>`;
 }
@@ -271,20 +288,40 @@ function tab(fresh){const t=S.tab,h=TAB[t];
 const filter=()=>{const q=S.q.trim();document.querySelectorAll('main .row[data-n]').forEach(e=>e.hidden=q&&!e.dataset.n.includes(q))};
 const req=(p,name,sub,no,yes,v,y)=>`<div class="req"><div>${p}<span class="rm"><b>${esc(name)}</b><span>${esc(sub)}</span></span></div><div class="bt"><button class="sm q" data-a="${no}" data-v="${esc(v)}">今はしない</button><button class="sm" data-a="${yes}" data-v="${esc(v)}">${y}</button></div></div>`;
 function man(){const f=friends(),g=S.rooms.filter(r=>r.type==='g').sort((a,b)=>ja(a.name,b.name)),a=asks(),o=outs();
-  return meRow()+(a.length?'<h2>友だち追加が届いています</h2>'+a.map(l=>req(av(nameOf(other(l))),nameOf(other(l)),nameOf(other(l))+'さんが友だち追加しました','hide','allow',l.id,'許可する')).join(''):'')
+  return meRow()+stkRow()+(a.length?'<h2>友だち追加が届いています</h2>'+a.map(l=>req(av(nameOf(other(l))),nameOf(other(l)),nameOf(other(l))+'さんが友だち追加しました','hide','allow',l.id,'許可する')).join(''):'')
     +(S.gi.length?'<h2>グループの招待が届いています</h2>'+S.gi.map(x=>req(av(x.name,{g:1}),x.name,x.fname+'さんがグループに招待しました','pass','enter',x.id,'参加する')).join(''):'')
     +(g.length?`<h2>グループ ${g.length}</h2>`+g.map(r=>row(av(r.name,{g:1}),tn(r),'','open',r.id)).join(''):'')
     +(f.length?`<h2>友だち ${f.length}</h2>`+f.map(x=>row(av(x.name),x.name,'','direct',x.id)).join(''):'')
     +(o.length?`<h2>許可を待っています</h2>`+o.map(l=>row(av(nameOf(other(l)),{off:1}),nameOf(other(l)),'','outask',l.id)).join(''):'')
-    +(f.length||g.length||a.length||S.gi.length||o.length?'':`<div class="emp"><div class="h" style="font-size:21px">関根商店の社員だけの<br>トークです</div><div class="sub">まだ友だちがいません。<br>相手のQRコードを写すと、<br>友だち追加できます。</div><button class="sm" data-a="page" data-v="add">QRコードを写す</button></div>`)}
+    +(f.length||g.some(r=>!r.co)||a.length||S.gi.length||o.length?'':`<div class="emp"><div class="h" style="font-size:21px">関根商店の社員だけの<br>トークです</div><div class="sub">まだ友だちがいません。<br>会社の人の名前から選んで、<br>追加できます。</div><button class="sm" data-a="addm">友だち追加</button></div>`)}
+const stkRow=()=>row(STK(t58()),'スタック','使い方は、私に聞いてください','page','stack');
+const t58=()=>S.tab==='talk'?58:52;
 function talk(){const l=S.rooms.filter(r=>r.type==='g'||r.last).sort((a,b)=>b.lt-a.lt);
-  return l.map(r=>{const n=unread(r),g=r.type==='g',x=r.last?(g&&r.last.by!==pid()?nameOf(r.last.by)+'：':'')+r.last.t:'';return row(av(title(r),{g,s:58}),title(r),x,'open',r.id,`<span class="rt">${when(r.lt)}${n?`<span class="n" aria-label="未読${n}件">${n>99?'99+':n}</span>`:''}</span>`)}).join('')
-    ||`<div class="emp"><div class="h" style="font-size:21px">まだトークはありません</div><div class="sub">友だちを押すと、<br>2人だけで話せます。</div><button class="sm" data-a="tab" data-v="man">友だちを見る</button></div>`}
+  return l.map(r=>{const n=unread(r),g=r.type==='g',x=r.last?(g&&r.last.by!==pid()?nameOf(r.last.by)+'：':'')+r.last.t:'';return row(av(title(r),{g,s:58}),title(r),x,'open',r.id,`<span class="rt">${when(r.lt)}${n?`<span class="n" aria-label="未読${n}件">${n>99?'99+':n}</span>`:''}</span>`)}).join('')+stkRow()+(l.length?'':`<div class="emp"><div class="h" style="font-size:21px">まだトークはありません</div><div class="sub">友だちを押すと、<br>2人だけで話せます。</div><button class="sm" data-a="tab" data-v="man">友だちを見る</button></div>`)}
 const li=(t,v,r='')=>`<button class="li" data-a="page" data-v="${v}">${t}<span>${esc(r)} ›</span></button>`;
 const tog=(t,k,on,no)=>`<button class="li" role="switch" aria-checked="${!!on}" data-a="tog" data-v="${k}"${no?' disabled':''}>${t}${no?`<span>${no}</span>`:'<i class="sw"></i>'}</button>`;
-const set=()=>meRow()+'<h2>アプリ</h2>'+li('アプリをインストール','inst',alone?'済み':'')+li('引き継ぎコード','pack')+'<h2>お知らせ</h2>'+tog('通知<small style="flex:1;color:var(--s);font-size:13px">今は、開いている時だけ</small>','note',S.mine.note!==false)+li('着信音','snd',S.mine.snd||SND[0])+tog('バイブ','vib',S.mine.vib!==false,canVib?'':'この機種では使えません')+li('自動再送','again','オン')+'<h2>画面</h2>'+li('画面の色','color',(COL.find(c=>c[1]===S.mine.color)||COL[0])[0])+li('文字の大きさ','size',(SIZ.find(c=>c[1]===S.mine.size)||SIZ[0])[0])+li('フォント','font',(FON.find(c=>c[1]&&c[1]===S.mine.font)||FON[0])[0])+'<h2>その他</h2>'+li('名前','name',S.me.name)+li('マイQRコード','qr')+li('だれに何が見えるか','see')+li('使い方','help')+(asks(1).length?li('保留にした人','held',asks(1).length+'件'):'')+li('版','ver',VER);
+const set=()=>meRow()+'<h2>アプリ</h2>'+li('アプリをインストール','inst',alone?'済み':'')+li('引き継ぎコード','pack')+'<h2>お知らせ</h2>'+'<div class="li">通知<span style="font-size:14px">いつもオン（今は、開いている時だけ）</span></div>'+li('着信音','snd',S.mine.snd||SND[0])+tog('バイブ','vib',S.mine.vib!==false,canVib?'':'この機種では使えません')+li('自動再送','again','オン')+'<h2>画面</h2>'+li('画面の色','color',(COL.find(c=>c[1]===S.mine.color)||COL[0])[0])+li('文字の大きさ','size',(SIZ.find(c=>c[1]===S.mine.size)||SIZ[0])[0])+li('フォント','font',(FON.find(c=>c[1]&&c[1]===S.mine.font)||FON[0])[0])+'<h2>その他</h2>'+li('名前','name',S.me.name)+li('マイQRコード','qr')+li('だれに何が見えるか','see')+li('使い方','help')+(asks(1).length?li('保留にした人','held',asks(1).length+'件'):'')+li('版','ver',VER);
 
 const radio=(l,cur,a)=>l.map(([n,v])=>`<button class="li" role="radio" aria-checked="${v===cur}" data-a="${a}" data-v="${v}">${n}<i class="ck">${svg('ok')}</i></button>`).join('');
+/* ---- スタック：使い方だけに答える。AIは使わず、書いた文はどこにも送らない ---- */
+const QA0=[
+  {q:'グループの作り方',k:'グループ 一斉 みんな',a:'①「トーク」の右上の＋を押す\n②「グループ作成」を押す\n③ 名前を付けて、友だちを選ぶ',go:['page','pick'],c:'group'},
+  {q:'友だちの追加',k:'友だち 友達 追加 つなが',a:'「友だち追加」に、会社の人の名前が出ます。「追加」を押すと相手に届き、相手が許可すると話せます。',go:['addm']},
+  {q:'写真を送りたい',k:'写真 カメラ 画像',a:'会話の左下にあるカメラの印を押して、写真を選びます。'},
+  {q:'着信音を変えたい',k:'着信 音 鳴',a:'「設定」の「着信音」で選べます。押すと、その音が鳴ります。',go:['page','snd']},
+  {q:'文字を大きくしたい',k:'大きく 文字の 小さ 見えない 読めない 老眼',a:'「設定」の「文字の大きさ」で、3つから選べます。',go:['page','size']},
+  {q:'スマホを替えた',k:'機種 替え 変え 引き継 引継 新しい',a:'前のスマホがまだ使えるなら、「引き継ぎコード」を出して、新しいスマホで写します。\n前のスマホが使えない時は、管理の人に頼んでください。',go:['page','pack']},
+  {q:'取り消したい・直したい',k:'取り消 取消 消し 直し まちが 間違',a:'自分が送ったものを押すと、直すか、取り消すかを選べます。'},
+  {q:'だれが読んだか見たい',k:'既読 読んだ',a:'グループでは、「既読」を押すと、読んだ人と、まだの人が出ます。'},
+  {q:'スマホをなくした',k:'なくし 無くし 落とし 紛失 盗',a:'すぐに管理の人へ、電話か無線で伝えてください。そのスマホで使えないように止めます。'},
+  {q:'通知が来ない',k:'通知 知らせ 来ない 届かない',a:'今の版では、アプリを開いている時だけ知らせが出ます。閉じている時の知らせは、準備中です。'},
+  {q:'画面の色を変えたい',k:'色',a:'「設定」の「画面の色」で選べます。変わるのは、自分の画面だけです。',go:['page','color']},
+  {q:'会話はだれに見える？',k:'見られ 見える だれ 誰 会社 秘密 内緒',a:'1対1の会話は、ほかの社員には見えません。グループの会話は、入っている人だけに見えます。くわしくは、次の画面にあります。',go:['page','see']},
+  {q:'急ぎの時は？',k:'急ぎ 緊急 事故 けが 怪我 火事 救急',a:'急ぎは、無線か電話を使ってください。\nけがや火事の時は、先に119番です。'},
+  {q:'名前を直したい',k:'名前 名字',a:'「設定」の「名前」で直せます。',go:['page','name']}];
+const QA=()=>[...(S.app?.qa||[]).map(x=>({q:x.q,k:x.q+' '+(x.k||''),a:x.a,own:1})),...QA0];
+const STK=s=>av('スタック',{g:1,s}),plain=t=>t.normalize('NFKC').toLowerCase().replace(/[\s、。？?！!]/g,'');
+const answer=t=>{const n=plain(t);let b=null,p=0;for(const x of QA()){const s=n===plain(x.q)?999:x.k.split(/[\s、,]+/).filter(Boolean).reduce((a,w)=>a+(n.includes(plain(w))?plain(w).length+(x.own?.5:0):0),0);if(s>p){p=s;b=x}}return b?{t:b.a,go:b.c&&!can(b.c)?null:b.go}:{t:'それは、まだ答えられません。\n管理の人に聞いてください。'}};
 const PAGES={
   inst:{live:1,t:'アプリをインストール',b:()=>`<div class="pad">${alone?'<div class="box">このスマホには、もう入っています。</div>':bip?`<div class="sub">ホーム画面に「関根商店」の印が付きます。</div>${btn('インストールする','inst')}`:OS==='Android'?'<div class="box"><ol><li>画面の右上の、点が3つ並んだ所を押す</li><li>「ホーム画面に追加」を押す</li><li>「インストール」を押す</li></ol></div>':'<div class="box">住所が出ている欄の右はしに、インストールの印が出たら押してください。出ない時は、このまま使えます。</div>'}</div>`},
   pack:{live:1,t:'引き継ぎコード',b:()=>S.pack?`<div class="pad mid"><div id="pq" style="min-height:220px">${S.pack.h}</div><b style="font-size:30px;letter-spacing:.08em">${fmt(S.pack.c)}</b><div class="sub">新しいスマホで写すか、番号を入れてください。<br>1回だけ、1時間使えます。</div></div>`:`<div class="pad"><div class="box">新しいスマホに、名前・友だち・会話をそのまま移します。<br>移すと、このスマホでは使えなくなります。</div><div class="box">印を消したり、スマホを初期化したりする<b>前に</b>出してください。先に消した時は、管理の人に頼んでください。</div>${btn('コードを出す','pack')}</div>`},
@@ -294,13 +331,15 @@ const PAGES={
   talkto:{t:'トークルーム作成',b:()=>'<h2>話す友だちを選ぶ</h2>'+(friends().map(x=>row(av(x.name),x.name,'','direct',x.id)).join('')||'<div class="emp sub">友だちが、まだいません。</div>')},
   qr:{t:'マイQRコード',f:()=>btn('QRコードを写す','page','','add'),b:()=>`<div class="pad mid">${av(S.me.name,{s:84})}<b style="font-size:26px">${esc(S.me.name)}</b><div id="qr" style="min-height:240px"></div><div class="sub">相手に写してもらうと、<br>友だち追加が届きます</div></div>`,async on(){const h=await qrOf(location.href.split('#')[0].replace(/index\.html$/,'')+'#f='+pid());if($('#qr'))$('#qr').innerHTML=h}},
   add:{t:()=>S.me?'友だち追加':'QRコードを写す',raw:1,f:()=>S.me?btn('マイQRコードを見せる','page','','qr'):'',b:()=>`<div class="cam"><video playsinline muted hidden></video>${svg('sc')}<p id="cm"></p></div><div style="text-align:center;padding:16px 20px 4px"><div id="nn" class="box" role="status" style="margin-bottom:18px" hidden>それは「友だちのQRコード」です。<br>このスマホは、まだ会社のアプリに入っていません。<br>管理の人に「入口のQRコード」を見せてもらい、写してください。</div><b style="font-size:19px">${S.me?'相手のQRコードを':'入口のQRコードを'}<br>写してください</b><br><button class="tx" data-a="qrfile" style="font-size:15px">写真から読み取る</button></div>`,on:()=>camStart()},
+  dir:{live:1,t:'友だち追加',f:()=>btn('QRコードで追加','addq','w'),b:()=>S.ros?'<h2>会社の人</h2>'+(dir().map(x=>{const l=linkOf(x.id);return`<div class="row">${av(x.name)}<span class="rm"><b>${esc(x.name)}</b></span>${l?.st==='ok'?'<span class="sub">友だち</span>':l&&l.by===pid()?'<span class="sub">許可待ち</span>':`<button class="sm" data-a="addp" data-v="${esc(x.id)}">${l?'許可する':'追加'}</button>`}</div>`}).join('')||'<div class="emp sub">ほかの人は、まだいません。<br>管理の人が入れると、ここに名前が出ます。</div>'):'<div class="emp sub">読み込み中です</div>',async on(){try{S.ros=await api.roster()}catch(e){S.ros={};fail(e)}draw()}},
+  stack:{t:'スタック',raw:1,f:()=>`<div class="cp" style="padding:0;margin:0 -14px"><textarea id="sx" rows="1" maxlength="200" aria-label="スタックに聞く" placeholder="使い方を聞く"></textarea><button class="ib s" data-a="ssend" aria-label="送る">${svg('send')}</button></div>`,b:()=>`<div id="log" style="flex:1 0 auto">${[{t:'スタックです。\nアプリの使い方なら、すぐ答えます。'},...S.stk].map(m=>`<div class="m${m.me?' me':''}">${m.me?'':STK(44)}<div class="wr"><div class="b">${esc(m.t)}</div>${m.go?`<button class="sm" data-a="${m.go[0]}" data-v="${m.go[1]||''}">その画面を開く</button>`:''}</div></div>`).join('')}<div class="ch">${QA().slice(0,8).map(x=>`<button data-a="sask" data-v="${esc(x.q)}">${esc(x.q)}</button>`).join('')}</div><div class="day">ここに書いた文は、このスマホの外に出ません</div></div>`,on(){const m=$('main');m.scrollTop=m.scrollHeight}},
   pick:{t:'グループ作成',r:()=>'<button class="tx" data-a="mk">作成</button>',b:()=>`<div style="padding:6px 20px 10px;display:flex;align-items:center;gap:14px"><span id="ga">${av('グ',{g:1,s:64})}</span><input id="gn" maxlength="20" placeholder="グループの名前" aria-label="グループの名前" style="flex:1;min-width:0;height:52px;border:0;border-bottom:1px solid #8b95a1;border-radius:0;font-size:20px;font-weight:700;background:none"></div><h2 id="gc">招待する友だち</h2>`+checks(friends())},
   call:{t:'友だちを招待',r:()=>'<button class="tx" data-a="callgo">招待</button>',b:()=>checks(friends().filter(f=>!roomOf(S.room).members.includes(f.id)))},
-  info:{live:1,t:()=>title(roomOf(S.room)||{type:'g',name:''}),b(){const r=roomOf(S.room);if(!r)return'';const mk=r.by===pid();return`<div style="padding:8px 0">${row(`<span class="av off">${svg('plus')}</span>`,'友だちを招待','','page','call')}</div><button class="li" role="switch" aria-checked="${!muted(r.id)}" data-a="mute" data-v="${r.id}">このグループの通知<i class="sw"></i></button><h2>入っている人 ${r.members.length}</h2>`+[...r.members].sort((a,b)=>ja(nameOf(a),nameOf(b))).map(p=>row(av(nameOf(p)),nameOf(p),p===pid()?'自分':'','person',p)).join('')+`<div class="pad">${btn('グループの名前を直す','gname','w')}${btn('グループから抜ける','leave','r')}</div>`}},
+  info:{live:1,t:()=>title(roomOf(S.room)||{type:'g',name:''}),b(){const r=roomOf(S.room);if(!r)return'';const mk=r.by===pid();return`${r.co?'<div class="pad" style="padding-bottom:6px"><div class="box">会社のグループです。<br>入る人は、管理の人が決めます。</div></div>':`<div style="padding:8px 0">${row(`<span class="av off">${svg('plus')}</span>`,'友だちを招待','','page','call')}</div>`}<button class="li" role="switch" aria-checked="${!muted(r.id)}" data-a="mute" data-v="${r.id}">このグループの通知<i class="sw"></i></button><h2>入っている人 ${r.members.length}</h2>`+[...r.members].sort((a,b)=>ja(nameOf(a),nameOf(b))).map(p=>row(av(nameOf(p)),nameOf(p),p===pid()?'自分':'','person',p)).join('')+`${r.co?'':`<div class="pad">${btn('グループの名前を直す','gname','w')}${btn('グループから抜ける','leave','r')}</div>`}`}},
   name:{t:'名前',b:()=>`<div class="pad"><label class="f">友だちに見える名前<input class="in" id="nm" maxlength="12" value="${esc(S.me.name)}"></label><div class="sub">名字だけで大丈夫です。同じ名字の人がいるときは、下の名前も入れてください。</div>${btn('直す','rename')}</div>`},
   color:{live:1,t:'画面の色',b:()=>`<div class="pad"><div class="sub">自分の画面だけが変わります。</div><div class="cl" role="radiogroup" aria-label="画面の色">${COL.map(([n,v])=>`<button role="radio" aria-checked="${v===(S.mine.color||COL[0][1])}" data-a="color" data-v="${v}"><i style="background:${v}">${svg('ok')}</i>${n}</button>`).join('')}</div></div>`},
   size:{live:1,t:'文字の大きさ',b:()=>radio(SIZ,S.mine.size||1,'size')},
-  see:{t:'だれに何が見えるか',b:()=>`<div class="pad"><div class="box"><b>使える人</b><br>会社が登録した社員だけです。<br>社員でない人は、友だちのQRコードを写しても入れません。</div><div class="box"><b>友だち</b><br>見えるのは、名字だけ。<br>電話番号もラインも、だれにも見えません。</div><div class="box"><b>1対1の会話</b><br>ほかの社員には見えません。</div><div class="box"><b>グループの会話</b><br>入っている人だけが見られます。<br>後から入った人にも、前の会話が見えます。</div><div class="box"><b>管理の人</b><br>使っている人の名前だけが見えます。<br>だれとだれが友だちかは、見えません。</div></div>`},
+  see:{t:'だれに何が見えるか',b:()=>`<div class="pad"><div class="box"><b>使える人</b><br>会社が登録した社員だけです。<br>社員でない人は、友だちのQRコードを写しても入れません。</div><div class="box"><b>友だち</b><br>会社の人の一覧に、名字だけが出ます。<br>電話番号もラインも、だれにも見えません。<br>話せるのは、相手が許可した時だけです。</div><div class="box"><b>1対1の会話</b><br>ほかの社員には見えません。</div><div class="box"><b>グループの会話</b><br>入っている人だけが見られます。<br>後から入った人にも、前の会話が見えます。</div><div class="box"><b>管理の人</b><br>見えるのは、使っている人の名前と、<br>緊急連絡を読んだかどうかです。<br>会話と、だれとだれが友だちかは、管理アプリに出ません。</div></div>`},
   help:{t:'使い方',b:()=>`<div class="pad"><div class="box"><b>直す・取り消す</b><br>自分が送ったものを押す</div><div class="box"><b>読んだ人を見る</b><br>グループの「既読」を押す</div><div class="box"><b>グループに入っている人を見る</b><br>会話の右上「…」を押す</div><div class="box"><b>守ること</b><ul><li>運転中は、スマホを触らない</li><li>急ぎは、無線か電話</li><li>本人確認の書類の写真は送らない</li></ul></div></div>`},
   held:{live:1,t:'保留にした人',b:()=>asks(1).map(l=>`<div class="req"><div>${av(nameOf(other(l)))}<span class="rm"><b>${esc(nameOf(other(l)))}</b></span><button class="sm" data-a="allow" data-v="${l.id}">許可する</button></div></div>`).join('')||'<div class="emp sub">ありません</div>'},
   ver:{t:'版',b:()=>`<div class="pad"><div class="box"><b>版 ${VER}</b><br>電波：${navigator.onLine?'つながっています':'切れています'}<br>届くまでの時間：${S.lag?.length?S.lag.map(l=>(Math.max(0,l)/1000).toFixed(1)+'秒').join('、'):'まだ記録がありません'}</div><div class="sub">この版では、アプリを閉じている間のお知らせは、まだ届きません。</div></div>`}
@@ -309,16 +348,16 @@ const checks=l=>l.map(f=>`<button class="row" role="checkbox" aria-checked="fals
 function page(fresh){const p=PAGES[S.page.k],t=typeof p.t==='function'?p.t():p.t;if(S.page.k==='info'&&!roomOf(S.room))return;
   const y=fresh?0:$('main')?.scrollTop||0,h=back(t,p.r?.()||'')+`<main${p.raw?' style="display:flex;flex-direction:column"':''}>${p.b()}</main>${p.f?.()?`<div class="ft">${p.f()}</div>`:''}`;
   if(fresh||app.dataset.p!==h){app.innerHTML=h;app.dataset.p=h;$('main').scrollTop=y}if(fresh)p.on?.()}
-function room(fresh){const r=roomOf(S.room),me0=pid(),oth=r.members.filter(u=>u!==me0),g=r.type==='g',can=g||linkOf(oth[0])?.st==='ok';
+function room(fresh){const r=roomOf(S.room),me0=pid(),oth=r.members.filter(u=>u!==me0),g=r.type==='g',ok1=g||linkOf(oth[0])?.st==='ok';
   if(fresh){app.innerHTML=`<div id="rh"></div><main id="log" aria-live="polite"></main><div class="cp" id="cp"><button class="ib" data-a="cam" aria-label="写真を送る">${svg('cam')}</button><textarea id="tx" rows="1" maxlength="1000" aria-label="メッセージ" placeholder="メッセージ"></textarea><button class="ib s" data-a="send" aria-label="送る">${svg('send')}</button></div><div class="ft sub" id="no" hidden style="text-align:center">友だちではないため、今は送れません</div>`;$('#tx').value=drafts[S.room]||''}
-  $('#cp').hidden=!can;$('#no').hidden=can;
+  $('#cp').hidden=!ok1;$('#no').hidden=ok1;$('#cp [data-a=cam]').hidden=!can('photo');
   const hh=back(tn(r),`<button class="ib" data-a="rmenu" aria-label="${g?'グループの情報':'友だちの情報'}">${svg('dot')}</button>`);if($('#rh').dataset.h!==hh){$('#rh').innerHTML=hh;$('#rh').dataset.h=hh}
   const L=$('#log'),end=fresh||L.scrollHeight-L.scrollTop-L.clientHeight<120,h0=L.scrollHeight,y0=L.scrollTop,ids=new Set(S.old.map(m=>m.id)),all=[...S.old,...S.msgs.filter(m=>!ids.has(m.id))];let dd='';
   const html=(S.more?btn('前の会話を見る','older','w'):'')+(all.length?'':'<div class="day">最初のひとことを送ってください</div>')+all.map(m=>{
     const me=m.by===me0,d=day(m.at),D=d!==dd?`<div class="day">${dd=d}</div>`:'',c=oth.filter(u=>S.read[u]>=m.at).length,x=m.kind==='x';
     const body=x?'<div class="b x">取り消しました</div>':m.kind==='p'?`<button class="ph" data-a="photo" data-v="${m.id}" aria-label="写真を大きく見る"><img src="${esc(/^data:image\//.test(m.th)?m.th:'')}" alt="送られた写真"></button>`:me?`<button class="b" data-a="mine" data-v="${m.id}">${esc(m.t)}</button>`:`<div class="b">${esc(m.t)}</div>`;
     const tm=(m.ed&&m.kind==='t'?'直しました<br>':'')+(me&&m.wait?'送信中':hm(m.at));
-    return D+`<div class="m${me?' me':''}">${me?'':av(nameOf(m.by),{s:44,a:`data-a="person" data-v="${m.by}" aria-label="${esc(nameOf(m.by))}"`})}<div class="wr"${me?' style="align-items:flex-end"':''}>${me||!g?'':`<small>${esc(nameOf(m.by))}</small>`}${body}</div>${me&&!x&&c?`<button class="tm" data-a="who" data-v="${m.id}">既読${g?' '+c:''}<br>${tm}</button>`:`<span class="tm">${tm}</span>`}</div>`}).join('');
+    return D+`<div class="m${me?' me':''}${m.by==='kanri'?' ug':''}">${me?'':av(nameOf(m.by),{s:44,a:`data-a="person" data-v="${m.by}" aria-label="${esc(nameOf(m.by))}"`})}<div class="wr"${me?' style="align-items:flex-end"':''}>${me||!g?'':`<small>${m.by==='kanri'?'管理からの連絡':esc(nameOf(m.by))}</small>`}${body}</div>${me&&!x&&c?`<button class="tm" data-a="who" data-v="${m.id}">既読${g?' '+c:''}<br>${tm}</button>`:`<span class="tm">${tm}</span>`}</div>`}).join('');
   if(L.dataset.h!==html){L.innerHTML=html;L.dataset.h=html;L.scrollTop=end?L.scrollHeight:S.keep?y0+L.scrollHeight-h0:y0;S.keep=false}
 }
 const find=id=>[...S.old,...S.msgs].find(m=>m.id===id);
@@ -349,18 +388,21 @@ async function shrink(f){const im=await load(f);
   return{th:mk(320,24000),full:mk(1280,190000)}}
 
 const push=()=>history.pushState({r:1},'');
-const go=id=>{S.page=null;S.room=id;shown='';api.open(id);draw()};
+const go=id=>{$('#ban').hidden=true;S.page=null;S.room=id;shown='';api.open(id);draw()};
 const picked=()=>[...document.querySelectorAll('[role=checkbox][aria-checked=true]')].map(e=>e.dataset.v);
 const popped=()=>{if(dlg.open)dlg.close();if(S.page)S.page=null;else if(S.room){api.close();S.room=null}draw()};
 async function act(a,v,el){const nm=()=>$('#nm').value.trim();
   switch(a){
-    case'tab':S.tab=v;return draw();
+    case'tab':askNote();S.tab=v;return draw();
     case'back':return history.back();
     case'shut':return dlg.close();
     case'page':dlg.open&&dlg.close();if(!S.page)push();S.pack=null;S.page={k:v};return draw();
     case'add':push();S.page={k:'add'};return draw();
-    case'menu':return sheet(`<div class="mn">${[['talkto','talk','トークルーム作成'],['pick','grp','グループ作成'],['','add','友だち追加'],['qr','qr','マイQRコード'],['add','sc','QRコードを写す']].map(([p,i,t])=>`<button data-a="${p?'page':'addm'}" data-v="${p}"><i>${svg(i)}</i>${t}</button>`).join('')}</div>`,'bs');
-    case'addm':return sheet(ttl('友だち追加')+'<div class="sub">どちらか1人が見せて、もう1人が写します。</div>'+btn('相手のQRコードを写す','page','','add')+btn('自分のQRコードを見せる','page','w','qr')+shut);
+    case'menu':return sheet(`<div class="mn">${[['talkto','talk','トークルーム作成'],...(can('group')?[['pick','grp','グループ作成']]:[]),['','add','友だち追加'],['qr','qr','マイQRコード'],['add','sc','QRコードを写す']].map(([p,i,t])=>`<button data-a="${p?'page':'addm'}" data-v="${p}"><i>${svg(i)}</i>${t}</button>`).join('')}</div>`,'bs');
+    case'addm':dlg.open&&dlg.close();if(!S.page)push();S.page={k:'dir'};shown='';return draw();
+    case'addp':{const l=linkOf(v),n=S.ros[v];el.disabled=true;try{if(l){await api.allow(l.id);toast(n+'さんと友だちになりました')}else{await api.ask(v,n);toast(n+'さんの許可を待っています')}}catch(e){el.disabled=false;fail(e)}return}
+    case'ssend':case'sask':{const t=a==='sask'?v:$('#sx').value.trim();if(!t)return;S.stk=[...S.stk,{me:1,t},answer(t)].slice(-30);shown='';return draw()}
+    case'addq':return sheet(ttl('QRコードで追加')+'<div class="sub">どちらか1人が見せて、もう1人が写します。</div>'+btn('相手のQRコードを写す','page','','add')+btn('自分のQRコードを見せる','page','w','qr')+shut);
     case'inst':{const e=bip;bip=null;await e.prompt();return draw()}
     case'pack':{el.disabled=true;try{const c=await api.pack();S.pack={c,h:await qrOf(location.href.split('#')[0].replace(/index\.html$/,'')+'#i='+c)};draw()}catch(e){el.disabled=false;fail(e)}return}
     case'tog':return api.mine({[v]:S.mine[v]===false});
@@ -369,7 +411,8 @@ async function act(a,v,el){const nm=()=>$('#nm').value.trim();
     case'mute':{const m=S.mine.mute||[];return api.mine({mute:muted(v)?m.filter(x=>x!==v):[...m,v]})}
     case'ban':$('#ban').hidden=true;if(dlg.open)dlg.close();if(!S.page&&!S.room)push();api.close();return go(v);
     case'code':{const c=$('#cd').value.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<8)return toast('番号を確かめてください');el.disabled=true;await enterCode(c);el.disabled=false;return}
-    case'join':{const n=S.inv.re?'':nm();if(!S.inv.re&&!n)return toast('名字を入れてください');el.disabled=true;S.tab='man';try{await api.join(S.inv,n)}catch(e){el.disabled=false;e.code==='permission-denied'?(S.inv=null,toast('このQRコードは、もう使えません。新しいものをもらってください'),draw()):fail(e)}return}
+    case'join':{const n=S.inv.re?'':nm();if(!S.inv.re&&!n)return toast('名字を入れてください');askNote();el.disabled=true;S.tab='man';try{S.inv.door?await api.want(S.inv,n):await api.join(S.inv,n)}catch(e){el.disabled=false;e.code==='permission-denied'?(S.inv=null,toast('このQRコードは、もう使えません。新しいものをもらってください'),draw()):fail(e)}return}
+    case'unwant':S.inv=null;S.want=null;S.bad=S.bad||'';await api.unwant();shown='';return draw();
     case'rename':if(!nm())return toast('名前を入れてください');await api.rename(nm());toast('名前を直しました');return history.back();
     case'color':return api.mine({color:v});
     case'size':return api.mine({size:+v});
@@ -385,7 +428,7 @@ async function act(a,v,el){const nm=()=>$('#nm').value.trim();
     case'mk':{const n=$('#gn').value.trim(),ids=picked();if(!n)return toast('グループの名前を入れてください');if(!ids.length)return toast('招待する友だちを選んでください');el.disabled=true;try{const id=await api.group(n,ids);for(let i=0;i<30&&!roomOf(id);i++)await wait(100);toast('友だちを招待しました');go(id)}catch(e){el.disabled=false;fail(e)}return}
     case'callgo':{const ids=picked(),r=roomOf(S.room);if(!ids.length)return toast('招待する友だちを選んでください');el.disabled=true;await api.call(r.id,r.name,r.members.length,ids);toast('招待しました');S.page={k:'info'};return draw()}
     case'rmenu':{const r=roomOf(S.room);if(r.type==='g'){push();S.page={k:'info'};return draw()}return act('person',r.members.find(u=>u!==pid()))}
-    case'person':{if(v===pid())return;const n=nameOf(v),l=linkOf(v),r=roomOf(S.room),kick=S.page?.k==='info'&&r.by===pid();
+    case'person':{if(v===pid()||v==='kanri')return;const n=nameOf(v),l=linkOf(v),r=roomOf(S.room),kick=S.page?.k==='info'&&r.by===pid();
       return sheet(`<div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0">${av(n,{s:84})}<b style="font-size:24px">${esc(n)}</b></div>${l?.st==='ok'?(r.type==='g'?btn('トーク','direct1','',v):'')+btn('友だちから外す','cut','r',l.id):l&&l.by===pid()?'<div class="sub" style="text-align:center">許可を待っています</div>':btn('友だち追加','askp','',v)}${kick?btn('グループから外す','kick','r',v):''}${shut}`)}
     case'askp':dlg.close();{const l=linkOf(v),n=nameOf(v);if(l){await api.allow(l.id);return toast(n+'さんと友だちになりました')}await api.ask(v,n);return toast(n+'さんの許可を待っています')}
     case'direct1':dlg.close();{const id=await api.direct(v);if(roomOf(id)){if(S.page){S.page=null;history.back();await wait(60)}go(id)}return}
@@ -407,8 +450,8 @@ async function act(a,v,el){const nm=()=>$('#nm').value.trim();
     case'undo':dlg.close();return api.cancel(S.room,find(v));
     case'who':{const m=find(v),r=roomOf(S.room);if(r.type!=='g')return;const o=r.members.filter(u=>u!==pid()),y=o.filter(u=>S.read[u]>=m.at),n=o.filter(u=>!y.includes(u)),l=a=>a.map(u=>esc(nameOf(u))).join('、');return sheet(`<div class="box"><small>読んだ人 ${y.length}</small><br><b style="font-size:19px">${l(y)}</b></div>${n.length?`<div class="box"><small>まだの人 ${n.length}</small><br>${l(n)}</div>`:''}${shut}`)}
   }}
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='tx'){drafts[S.room]=t.value;t.style.height='';t.style.height=Math.min(130,t.scrollHeight)+'px'}if(t.id==='q'){S.q=t.value;filter()}if(t.id==='gn')$('#ga').innerHTML=av(t.value.trim()||'グ',{g:1,s:64})});
-document.addEventListener('keydown',e=>{if(e.target.id==='tx'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();act('send')}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='tx'){drafts[S.room]=t.value;t.style.height='';t.style.height=Math.min(130,t.scrollHeight)+'px'}if(t.id==='q'){S.q=t.value;filter()}if(t.id==='sx'){t.style.height='';t.style.height=Math.min(130,t.scrollHeight)+'px'}if(t.id==='gn')$('#ga').innerHTML=av(t.value.trim()||'グ',{g:1,s:64})});
+document.addEventListener('keydown',e=>{if(e.target.id==='tx'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();act('send')}if(e.target.id==='sx'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();act('ssend')}});
 $('#file').addEventListener('change',async e=>{const f=e.target.files[0],r=S.room,k=e.target.dataset.k;e.target.value='';if(!f)return;
   try{if(k==='qr'){await reader();const im=await load(f),t=[640,1100,1700,2600].reduce((a,z)=>a||scan(im,im.width,im.height,z),"");return t?got(t):toast('QRコードが見つかりませんでした')}
     if(r){toast('写真を送っています');await api.send(r,await shrink(f))}}catch(x){fail(x)}});

@@ -85,6 +85,11 @@ dialog.bs{width:100%;max-width:600px;margin:auto auto 0;border-radius:24px 24px 
 ol,ul{margin:0;padding-left:1.4em}li+li{margin-top:6px}
 @media(display-mode:standalone){header{padding-top:calc(16px + env(safe-area-inset-top))}}
 @media(min-width:601px){html,body{background:#eef1f4}}
+#ps,#pr{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:16px 24px 28px}
+#ps img,#pr img{border-radius:21px}#ps h3,#pr h3{margin:0;font-size:27px;line-height:1.4}#ps p,#pr p{margin:0}#ps ol,#pr ol{text-align:left;margin:0;padding-left:1.4em;line-height:1.9;font-size:17px}
+#pr{display:none}
+select.in{appearance:auto}
+@media print{@page{size:A4;margin:12mm}html,body{height:auto}#app,#toast,dialog{display:none!important}#pr{display:flex;gap:5mm;padding:0;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}#pr img{width:26mm;height:26mm}#pr h3{font-size:27pt}#pr .qr{width:80mm}#pr ol{font-size:16pt;line-height:1.7}#pr p{font-size:14pt}}
 </style>
 </head>
 <body>
@@ -93,7 +98,7 @@ ol,ul{margin:0;padding-left:1.4em}li+li{margin-top:6px}
 <dialog id="dlg"></dialog>
 <script src="config.js"></script>
 <script type="module">
-const CFG=window.TALK_CONFIG||{},FB='https://www.gstatic.com/firebasejs/13.5.1/',VER='12/26-10',SLOW='つながるのに時間がかかっています';
+const CFG=window.TALK_CONFIG||{},FB='https://www.gstatic.com/firebasejs/13.5.1/',VER='12/26-11',SLOW='つながるのに時間がかかっています';
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rid=n=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let o='';while(o.length<n)for(const x of crypto.getRandomValues(new Uint8Array(n)))if(x<248&&o.length<n)o+=a[x%31];return o};
@@ -120,34 +125,99 @@ async function fire(){const[{initializeApp},A,F]=await Promise.all([import(FB+'f
   await au.authStateReady();if(!au.currentUser)await A.signInAnonymously(au);
   return{F,db,uid:au.currentUser.uid,doc:(...p)=>F.doc(db,...p),col:(...p)=>F.collection(db,...p)}}
 
-const S={ready:false,admin:null,people:[],v:'list',id:'',err:''};let api,shown='';
+const S={ready:false,admin:null,people:[],wants:[],cg:[],ros:null,app:{},nav:[{k:'top'}],err:'',got:{},me:''};let api,shown='';
 /* パスワード：開くたびに聞く。5回まちがえたら合言葉から */
 const PK='kanri_pw',pin={get(){try{return JSON.parse(localStorage.getItem(PK))}catch{return null}},set(v){try{v?localStorage.setItem(PK,JSON.stringify(v)):localStorage.removeItem(PK)}catch{}}};
 const mix=async(p,s)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);return[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(s),iterations:200000},k,256))].map(x=>x.toString(16).padStart(2,'0')).join('')};
 let begin=()=>0;
-const lock=()=>{if(!S.open)return;S.open=false;S.v='list';api?.stopWatch();S.code='';S.qr='';if(dlg.open)dlg.close();draw()};
+const page=()=>S.nav.at(-1),go=(k,id='',x={})=>{history.pushState({},'');S.nav.push({k,id,...x});draw()};
+const lock=()=>{if(!S.open)return;S.open=false;S.nav=[{k:'top'}];api?.stopWatch();if(dlg.open)dlg.close();draw()};
 const base=location.href.split(/[?#]/)[0].replace(/[^/]*$/,'');
-async function cloud(){const{F,db,uid,doc,col}=await fire();let un,ui;
-  begin=()=>{un?.();let n=0;un=F.onSnapshot(col('people'),q=>{S.people=q.docs.map(d=>({...d.data(),id:d.id,at:ms(d.data({serverTimestamps:'estimate'}).at)})).sort((a,b)=>a.name.localeCompare(b.name,'ja'));draw()},e=>{console.error(e);if(n++<3)setTimeout(begin,2000)})};
-  api={async login(code){await F.setDoc(doc('admins',uid),{code,at:F.serverTimestamp()});S.admin=true;S.forgot=false;pin.set(null);draw()},
-    async invite(p){const c=rid(8);await F.setDoc(doc('invites',c),{pid:p?p.id:rid(12),re:!!p,name:p?p.name:'',used:'',until:F.Timestamp.fromMillis(Date.now()+864e5),at:F.serverTimestamp()});ui?.();ui=F.onSnapshot(doc('invites',c),d=>{const x=d.data();if(x?.used&&S.code===c){S.done=x.pid;draw()}},console.error);return c},
+const ja=(a,b)=>a.localeCompare(b,'ja'),live=()=>S.people.filter(p=>p.status==='ok'),who=id=>S.people.find(p=>p.id===id),cgOf=id=>S.cg.find(g=>g.id===id);
+const nm=id=>who(id)?.name||'退会した人',same=(a,b)=>a.length===b.length&&[...a].sort().join()===[...b].sort().join();
+const at=t=>md(t)+' '+hm(t),fmt=c=>c.replace(/(.{4})(?=.)/g,'$1-');
+async function cloud(){const{F,db,uid,doc,col}=await fire(),now=F.serverTimestamp;let un=[],ui,done={};S.uid=uid;
+  const L=(k,q,f)=>F.onSnapshot(q,s=>{if(s.metadata?.fromCache&&!(s.docs?s.docs.length:s.exists()))return;f(s);S.got[k]=1;sync();draw()},e=>{console.error(k,e);if(S.n++<4)setTimeout(begin,2000)}),list=s=>s.docs.map(d=>({...d.data({serverTimestamps:'estimate'}),id:d.id}));
+  begin=()=>{un.forEach(f=>f());S.n??=0;S.got={};
+    un=[L('people',col('people'),s=>S.people=list(s).map(p=>({...p,at:ms(p.at)})).sort((a,b)=>ja(a.name,b.name))),
+      L('cg',col('cg'),s=>S.cg=list(s).sort((a,b)=>(b.all?1:0)-(a.all?1:0)||ja(a.name,b.name))),
+      L('wants',col('wants'),s=>S.wants=list(s).map(p=>({...p,at:ms(p.at)})).filter(w=>!w.code&&!w.no).sort((a,b)=>a.at-b.at)),
+      L('ros',doc('pub','roster'),d=>S.ros=d.exists()?d.data().names||{}:{}),L('app',doc('pub','app'),d=>S.app=d.exists()?d.data():{})];name1().catch(console.error)};
+  async function name1(){if(S.me)return;const k=await F.getDoc(doc('kan',uid));if(k.exists())return S.me=k.data().name;let n='管理する人';try{const d=await F.getDoc(doc('devices',uid));if(d.exists())n=(await F.getDoc(doc('people',d.data().pid))).data()?.name||n}catch{}S.me=n;await F.setDoc(doc('kan',uid),{name:n,at:now()});draw()}
+  /* 人が増えたり止めたりしたら、一覧と会社のグループを自動でそろえる */
+  const once=(k,v,f)=>{const j=JSON.stringify(v);if(done[k]===j)return;done[k]=j;f().catch(e=>{done[k]='';console.error(k,e)})};
+  function sync(){if(!S.got.people||!S.got.cg||!S.got.ros)return;const a=live(),ids=a.map(p=>p.id),all={kanri:'管理'};S.people.forEach(p=>all[p.id]=p.name);
+    const want=Object.fromEntries(a.map(p=>[p.id,p.name])),flat=o=>Object.entries(o).map(x=>x.join('=')).sort();
+    if(!same(flat(want),flat(S.ros))||!Object.keys(S.ros).length&&ids.length)once('ros',[want,S.ros],()=>F.setDoc(doc('pub','roster'),{names:want}));
+    if(!cgOf('zenin'))once('zenin',1,async()=>{if(!(await F.getDoc(doc('cg','zenin'))).exists())await makeCg('zenin','全員連絡',ids,true)});
+    for(const g of S.cg){const m=g.all?ids:g.members.filter(x=>ids.includes(x));if(!same(m,g.members))once('g'+g.id,[m,g.members],()=>setCg(g.id,{members:m},all))}}
+  const names=()=>{const o={kanri:'管理'};S.people.forEach(p=>o[p.id]=p.name);return o};
+  async function makeCg(id,name,members,all){const b=F.writeBatch(db);b.set(doc('rooms',id),{type:'g',co:true,all:!!all,name,members,names:names(),by:'kanri',cnt:0,at:now()});b.set(doc('cg',id),{name,members,all:!!all,at:now()});await b.commit()}
+  async function setCg(id,x,all){const b=F.writeBatch(db);b.update(doc('rooms',id),x.members?{...x,names:all||names()}:x);b.update(doc('cg',id),x);await b.commit()}
+  const till=h=>F.Timestamp.fromMillis(Date.now()+h*36e5);
+  api={names,makeCg,setCg,
+    async login(c){const k=c.normalize('NFKC').toLowerCase().replace(/[\s-]/g,'');let v=null;if(/^[a-z0-9]{8}$/.test(k))v=await F.getDoc(doc('invites',k)).catch(()=>null);
+      if(v?.exists()&&v.data().adm){const b=F.writeBatch(db);b.update(doc('invites',k),{used:uid});b.set(doc('admins',uid),{inv:k,at:now()});await b.commit()}else await F.setDoc(doc('admins',uid),{code:c,at:now()});
+      S.admin=true;S.forgot=false;pin.set(null);draw()},
+    log:t=>F.setDoc(F.doc(col('log')),{t,by:S.me||'管理する人',at:now()}).catch(console.error),
+    async invite(p){const c=rid(8);await F.setDoc(doc('invites',c),{pid:p?p.id:rid(12),re:!!p,name:p?p.name:'',k:true,used:'',until:till(24),at:now()});this.watch(c);return c},
+    async adm(){const c=rid(8);await F.setDoc(doc('invites',c),{pid:'',adm:true,name:'',k:true,used:'',until:till(24),at:now()});this.watch(c);return c},
+    watch(c){ui?.();ui=F.onSnapshot(doc('invites',c),d=>{const x=d.data();if(x?.used&&page().code===c){page().done=x.pid||'adm';draw()}},console.error)},
     stopWatch(){ui?.();ui=null},
-    save:(id,x)=>F.updateDoc(doc('people',id),x)};
+    save:(id,x)=>F.updateDoc(doc('people',id),x),
+    async allow(w){const c=rid(8),b=F.writeBatch(db);b.set(doc('invites',c),{pid:rid(12),re:false,name:w.name,for:w.id,k:true,used:'',until:till(24*30),at:now()});b.update(doc('wants',w.id),{code:c});await b.commit()},
+    refuse:w=>F.updateDoc(doc('wants',w.id),{no:true}),
+    async door(){const c=rid(10);await F.setDoc(doc('doors',c),{at:now()});return c},
+    async entries(){const[a,b]=await Promise.all([F.getDocs(col('doors')),F.getDocs(F.query(col('invites'),F.where('k','==',true),F.where('used','==','')))]);return{doors:list(a).map(x=>({...x,at:ms(x.at)})).sort((x,y)=>y.at-x.at),inv:list(b).map(x=>({...x,until:ms(x.until)})).filter(x=>x.until>Date.now())}},
+    drop:(k,c)=>F.deleteDoc(doc(k,c)),
+    app:x=>F.setDoc(doc('pub','app'),x,{merge:true}),
+    async urgent(g,t){const b=F.writeBatch(db);b.set(F.doc(col('rooms',g.id,'messages')),{by:'kanri',at:now(),kind:'t',t});b.update(doc('rooms',g.id),{last:{t:t.slice(0,60),by:'kanri',at:now()},cnt:F.increment(1)});b.set(F.doc(col('sent')),{room:g.id,name:g.name,to:g.members,t,at:now()});await b.commit()},
+    async sent(){const s=list(await F.getDocs(F.query(col('sent'),F.orderBy('at','desc'),F.limit(5)))).map(x=>({...x,at:ms(x.at)})),r={};for(const id of new Set(s.map(x=>x.room))){const d=await F.getDoc(doc('rooms',id,'state','read')).catch(()=>null);r[id]=d?.exists()?d.data():{}}return s.map(x=>({...x,yes:x.to.filter(p=>ms(r[x.room][p])>=x.at)}))},
+    async logs(){return list(await F.getDocs(F.query(col('log'),F.orderBy('at','desc'),F.limit(50)))).map(x=>({...x,at:ms(x.at)}))},
+    async kans(){return list(await F.getDocs(col('kan')))},
+    async myname(n){await F.setDoc(doc('kan',uid),{name:n,at:now()});S.me=n},
+    async unkan(u){const b=F.writeBatch(db);b.delete(doc('admins',u));b.delete(doc('kan',u));await b.commit()},
+    async delCg(id){const b=F.writeBatch(db);b.delete(doc('rooms',id));b.delete(doc('cg',id));await b.commit()}};
   const d=await F.getDoc(doc('admins',uid));S.admin=d.exists();S.forgot=!pin.get();S.ready=true;draw()}
-const who=id=>S.people.find(p=>p.id===id);
-function draw(){const k=!S.ready?'load':!S.admin||S.forgot?'login':!S.open?(pin.get()?'pin':'newpin'):S.v,f=k!==shown;shown=k;const y=f?0:$('main')?.scrollTop||0;
+
+const li=(t,k,s='',id='')=>`<button class="li" data-a="go" data-v="${k}" data-i="${esc(id)}">${t}<span>${esc(s)} ›</span></button>`;
+const pr=(p,o)=>`<button class="row" data-a="go" data-v="one" data-i="${p.id}">${av(p.name,{off:o})}<span class="rm"><b>${esc(p.name)}</b><span>${esc([p.sec,p.os].filter(Boolean).join('　'))}</span></span></button>`;
+const chk=(l,on)=>l.map(p=>`<button class="row" role="checkbox" aria-checked="${on.includes(p.id)}" data-a="chk" data-v="${p.id}">${av(p.name,{s:48})}<span class="rm"><b>${esc(p.name)}</b></span><i class="ck">${svg('ok')}</i></button>`).join('');
+const picked=()=>[...document.querySelectorAll('[role=checkbox][aria-checked=true]')].map(e=>e.dataset.v);
+const sw=(t,k)=>`<button class="li" role="switch" aria-checked="${S.app[k]!==false}" data-a="sw" data-v="${k}">${t}<i class="sw"></i></button>`;
+const wt='<div class="emp sub">読み込み中です</div>',kill=(k,c)=>`<button class="tx" style="color:#b3261e;font-size:16px" data-a="drop" data-v="${k}" data-i="${c}">取り消す</button>`;
+/* 画面。st:1 は、書きかけが消えないように、開いた時だけ描く */
+const V={
+  top:{h:()=>`<header><h1>管理</h1><button class="tx" data-a="lock">閉じる</button></header>`,f:()=>btn('アプリに入ってもらう','inv'),b:()=>`${S.wants.length?`<h2>入りたい人 ${S.wants.length}</h2>`+S.wants.map(w=>`<div class="req"><div>${av(w.name)}<span class="rm"><b>${esc(w.name)}</b><span>紙のQRコードから　${at(w.at)}${S.people.some(p=>p.name===w.name)?'<br><b style="font-size:15px;color:#b3261e">同じ名前の人がいます</b>':''}</span></span></div><div class="bt"><button class="sm q" data-a="no" data-v="${w.id}">断る</button><button class="sm" data-a="yes" data-v="${w.id}">許可する</button></div></div>`).join(''):''}
+    <h2>人</h2>${li('使っている人','ppl',live().length+'人')}${li('止めた人','off',S.people.length-live().length+'人')}${li('入口のQRコード','ent','印刷・取り消し')}
+    <h2>連絡</h2>${li('全員に緊急連絡','em')}${li('会社のグループ','cgs',S.cg.length+'個')}${li('スタックの答え','qa',(S.app.qa||[]).length+'件')}
+    <h2>守り</h2>${li('管理する人','kan')}${li('管理の記録','log')}${li('使える機能','fun')}<h2>版 ${VER}</h2>`},
+  ppl:{t:()=>`使っている人 ${live().length}`,f:()=>btn('アプリに入ってもらう','inv'),b(){const g={};live().forEach(p=>(g[p.sec||'']??=[]).push(p));const k=Object.keys(g).sort((a,b)=>!a-!b||ja(a,b));return k.map(s=>(k.length>1||s?`<h2>${esc(s||'所属なし')}</h2>`:'')+g[s].map(p=>pr(p)).join('')).join('')||'<div class="emp"><div class="h" style="font-size:21px">まだだれもいません</div><div class="sub">下のボタンを押すと、<br>入口のQRコードが出ます。</div></div>'}},
+  off:{t:()=>'止めた人',b:()=>S.people.filter(p=>p.status!=='ok').map(p=>pr(p,1)).join('')||'<div class="emp sub">止めた人はいません</div>'},
+  one:{t:()=>nm(page().id),b(){const p=who(page().id);if(!p)return'';const o=p.status==='ok';return`<div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0 14px">${av(p.name,{s:96,off:!o})}<b style="font-size:26px">${esc(p.name)}</b><span class="sub">入った日　${md(p.at)}　${esc(p.os)}</span></div>${act1('名前を直す','name')}${act1('所属','sec',p.sec||'なし')}${o?act1('スマホを替えた','re','入れ直す')+act1('スマホをなくした','lost','すぐ止める'):''}${o?`<div class="li" style="align-items:center">会社のグループ<span>${esc(S.cg.filter(g=>g.members.includes(p.id)).map(g=>g.name).join('・')||'なし')}</span></div>`:''}<div class="pad">${o?btn('使えなくする','stop','r'):btn('また使えるようにする','start')}<div class="sub">会話の中身と、だれと友だちかは、管理アプリには出ません。</div></div>`}},
+  qr:{t:()=>page().adm?'管理する人を増やす':page().id?nm(page().id)+'さんを入れ直す':'アプリに入ってもらう',f:()=>page().done?(page().id||page().adm?'':btn('続けて、次の人','again'))+btn('終わる','back','p'):btn('新しく出し直す','again','p'),b(){const g=page(),d=who(g.done);return g.done?`<div class="pad mid">${d?av(d.name,{s:104}):''}<div class="h">${d?esc(d.name)+'さんが<br>入りました':g.adm?'管理する人が<br>増えました':'入りました'}</div></div>`:`<div class="pad mid">${g.h||'<div class="sub">作っています</div>'}<div class="h" style="font-size:20px">このQRコードを<br>写してもらってください</div><div class="sub">${g.adm?'スマホのカメラで写し、番号を入れてもらいます。<br>会社で管理を任せる人だけに見せてください。<br>':''}1回だけ、24時間使えます<br>番号　<b style="font-size:22px;letter-spacing:.06em;color:var(--t)">${g.code?fmt(g.code):''}</b></div></div>`}},
+  ent:{t:()=>'入口のQRコード',on:async g=>{g.d=await api.entries()},b(){const d=page().d;return`<h2>作る</h2>${act1('その場で見せる','inv','1回だけ')}${act1('紙に印刷する','door','何人でも')}<h2>今使えるもの</h2>${d?d.doors.map(x=>`<div class="row"><span class="rm"><b>印刷用</b><span>${md(x.at)}に作成　許可がいる</span></span><button class="tx" style="font-size:16px" data-a="go" data-v="paper" data-i="${x.id}">開く</button>${kill('doors',x.id)}</div>`).join('')+d.inv.map(x=>`<div class="row"><span class="rm"><b>${x.adm?'管理する人用':x.name?esc(x.name)+'さん用':'その場で見せる'}</b><span>${fmt(x.id)}　あと${Math.ceil((x.until-Date.now())/36e5)}時間</span></span>${kill('invites',x.id)}</div>`).join('')||'<div class="emp sub">ありません</div>':wt}<div class="pad"><div class="box">紙のQRコードは、写しただけでは入れません。管理する人が許可すると入れます。</div></div>`}},
+  paper:{t:()=>'印刷する紙',on:async g=>{g.h=await qrOf(base+'#i='+g.id)},f:()=>btn('印刷する','print'),b:()=>`<div id="ps"><img src="icon7.png" alt="" width="92" height="92"><h3>関根商店の<br>社員だけのトーク</h3>${page().h||''}<ol><li>スマホのカメラで、QRコードを写す</li><li>ホーム画面に追加して、そこから開く</li><li>名字を入れて「始める」を押す</li><li>通知は「許可」を押す</li><li>管理の人が許可すると、始まる</li></ol><p>番号　<b>${fmt(page().id)}</b></p><p>自分のLINEや電話番号は、いりません。</p></div>`},
+  em:{st:1,t:()=>'緊急連絡',on:async g=>{const s=await api.sent();if(page()!==g)return;$('#se').innerHTML=s.map(x=>`<div class="box"><b>${esc(x.t)}</b><br><small>${at(x.at)}　${esc(x.name)}</small><br>読んだ人　${x.yes.length}人${x.yes.length<x.to.length?`<br><b style="color:#b3261e">まだの人　${esc(x.to.filter(p=>!x.yes.includes(p)).map(nm).join('、'))}</b>`:'（全員）'}</div>`).join('')||'<div class="sub">まだありません</div>'},b:()=>`<div class="pad"><label class="f">送る相手<select class="in" id="eg" style="font-size:18px">${S.cg.map(g=>`<option value="${g.id}">${esc(g.name)}　${g.members.length}人</option>`).join('')}</select></label><label class="f">内容<textarea class="in" id="et" maxlength="500" style="height:130px;padding:14px 18px;font-size:18px;font-weight:500;line-height:1.6"></textarea></label>${btn('送る','em1')}<div class="sub" style="font-size:15px">命にかかわる時は、先に119番です。<br>急ぎは、無線か電話も使ってください。</div><b>前に送ったもの</b><div id="se" style="display:flex;flex-direction:column;gap:12px"><div class="sub">読み込み中です</div></div></div>`},
+  cgs:{t:()=>'会社のグループ',f:()=>btn('グループを作る','newcg'),b:()=>S.cg.map(g=>`<button class="row" data-a="go" data-v="cg" data-i="${g.id}">${av(g.name,{g:1})}<span class="rm"><b>${esc(g.name)}</b><span>${g.members.length}人${g.all?'　社員は自動で入ります':''}</span></span></button>`).join('')+'<div class="pad"><div class="box">入る人は、管理する人が決めます。友だちでない人も、同じグループで話せます。</div></div>'},
+  cg:{st:1,t:()=>cgOf(page().id)?.name||'グループを作る',f:()=>cgOf(page().id)?.all?'':btn(page().id?'直す':'作る','savecg'),b(){const g=cgOf(page().id);return g?.all?`<div class="pad"><div class="box">使っている人が、自動で全員入ります。止めた人は、自動で外れます。</div></div>`+live().map(p=>pr(p)).join(''):`<div class="pad" style="padding-bottom:8px"><label class="f">グループの名前<input class="in" id="gn" maxlength="20" style="font-size:20px" value="${esc(g?.name||'')}"></label></div><h2>入る人</h2>${chk(live(),g?.members||[])}${g?`<div class="pad">${btn('グループをなくす','delcg','r')}</div>`:''}`}},
+  qa:{t:()=>'スタックの答え',f:()=>btn('答えを足す','newqa'),b:()=>`<div class="pad" style="padding-bottom:4px"><div class="box">アプリの使い方は、最初から答えられます。会社のことを足すと、みんなのスタックが答えます。</div></div>`+((S.app.qa||[]).map((x,i)=>`<button class="row" data-a="go" data-v="qa1" data-i="${i}"><span class="rm"><b>${esc(x.q)}</b><span>${esc(x.a)}</span></span></button>`).join('')||'<div class="emp sub">足した答えは、まだありません</div>')},
+  qa1:{st:1,t:()=>'スタックの答え',b(){const x=S.app.qa?.[page().id]||{q:'',k:'',a:''};return`<div class="pad"><label class="f">質問<input class="in" id="q1" maxlength="40" style="font-size:18px" placeholder="例：有休の取り方" value="${esc(x.q)}"></label><label class="f">この言葉が入っていたら答える<input class="in" id="q2" maxlength="60" style="font-size:18px" placeholder="例：有休、有給、休み" value="${esc(x.k)}"></label><label class="f">答え<textarea class="in" id="q3" maxlength="400" style="height:150px;padding:14px 18px;font-size:18px;font-weight:500;line-height:1.6">${esc(x.a)}</textarea></label>${btn('保存する','saveqa')}${page().id!=='new'?btn('この答えを消す','delqa','r'):''}<div class="sub" style="font-size:15px">社員みんなに見えます。お客さんの名前や、個人のことは書かないでください。</div></div>`}},
+  kan:{t:()=>'管理する人',on:async g=>{g.l=await api.kans()},f:()=>btn('管理する人を増やす','adm'),b:()=>page().l?page().l.map(k=>`<div class="row">${av(k.name)}<span class="rm"><b>${esc(k.name)}</b><span>${k.id===S.uid?'この端末':''}</span></span>${k.id===S.uid?'<button class="tx" style="font-size:16px" data-a="myname">名前を直す</button>':`<button class="tx" style="color:#b3261e;font-size:16px" data-a="unkan" data-v="${k.id}">外す</button>`}</div>`).join('')+`<div class="pad"><div class="box">2人にしておくと、休みの時や、端末が壊れた時に困りません。</div></div>`:wt},
+  log:{t:()=>'管理の記録',on:async g=>{g.l=await api.logs()},b(){let d='';return page().l?page().l.map(x=>{const k=md(x.at);return(k!==d?`<h2>${d=k}</h2>`:'')+`<div class="row" style="min-height:58px"><span class="rm"><b style="font-size:17px;white-space:normal">${esc(x.t)}</b><span>${hm(x.at)}　${esc(x.by)}</span></span></div>`}).join('')||'<div class="emp sub">まだありません</div>':wt}},
+  fun:{t:()=>'使える機能',b:()=>sw('写真を送る','photo')+sw('社員がグループを作る','group')+'<div class="pad"><div class="box">切ると、みんなのアプリからボタンが消えます。前に送った写真と、今あるグループは残ります。</div></div>'}
+};
+const act1=(t,a,s='')=>`<button class="li" data-a="${a}">${t}<span>${esc(s)} ›</span></button>`;
+function draw(){const g=page(),k=!S.ready?'load':!S.admin||S.forgot?'login':!S.open?(pin.get()?'pin':'newpin'):g.k+':'+g.id+':'+S.nav.length,f=k!==shown;shown=k;const y=f?0:$('main')?.scrollTop||0;
   if(['login','pin','newpin'].includes(k)&&!f)return;
-  app.innerHTML=({
-    load:()=>`<main class="pad mid"><div class="sub">${S.err||'読み込み中です'}</div>${S.err?'<button class="big" onclick="location.reload()">開き直す</button>':''}</main>`,
-    login:()=>LOGO+`<main class="pad" style="justify-content:center"><div class="h">管理</div><label class="f">合言葉<input class="in" id="cd" autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size:19px"></label>${btn('開く','login')}<div class="sub">この後、パスワードを決めます。</div></main>`,
+  const G={load:()=>`<main class="pad mid"><div class="sub">${S.err||'読み込み中です'}</div>${S.err?'<button class="big" onclick="location.reload()">開き直す</button>':''}</main>`,
+    login:()=>LOGO+`<main class="pad" style="justify-content:center"><div class="h">管理</div><label class="f">合言葉か、管理する人の番号<input class="in" id="cd" autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size:19px"></label>${btn('開く','login')}<div class="sub">この後、パスワードを決めます。</div></main>`,
     pin:()=>LOGO+`<form class="pad" style="flex:1;justify-content:center;margin:0"><div class="h">管理</div>${pwf('p1','パスワード','current-password')}${btn('開く','pw')}<button type="button" class="big p" data-a="forgot">パスワードを忘れた</button></form>`,
     newpin:()=>LOGO+`<form class="pad" style="flex:1;justify-content:center;margin:0"><div class="h">パスワードを<br>決めてください</div>${pwf('p1','パスワード（10文字以上、英字と数字を入れる）','new-password')}${pwf('p2','もう一度、同じもの','new-password')}<label style="display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px"><input type="checkbox" id="sh" style="width:24px;height:24px">文字を見せる</label>${btn('決める','newpw')}<div class="sub">次から、開くたびに聞きます。</div></form>`,
-    list(){const a=S.people.filter(p=>p.status==='ok'),b=S.people.filter(p=>p.status!=='ok'),r=(p,o)=>`<button class="row" data-a="see" data-v="${p.id}">${av(p.name,{off:o})}<span class="rm"><b>${esc(p.name)}</b></span></button>`;
-      return`<header><h1>管理</h1><button class="tx" data-a="lock">閉じる</button></header><main>${a.length?`<h2>使っている人 ${a.length}　（名前を押すと、直す・入れ直す・止める）</h2>`+a.map(p=>r(p)).join(''):'<div class="emp"><div class="h" style="font-size:21px">まだだれもいません</div><div class="sub">下のボタンを押すと、<br>入口のQRコードが出ます。</div></div>'}${b.length?`<h2>止めた人 ${b.length}</h2>`+b.map(p=>r(p,1)).join(''):''}<h2>版 ${VER}</h2></main><div class="ft">${btn('アプリに入ってもらう','inv')}</div>`},
-    one(){const p=who(S.id);if(!p)return back('')+'<main></main>';const o=p.status==='ok';return back(p.name)+`<main class="pad"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0 14px">${av(p.name,{s:104,off:!o})}<b style="font-size:28px">${esc(p.name)}</b><span class="sub">入った日　${md(p.at)}　${esc(p.os)}</span></div>${btn('名前を直す','name','w')}${o?btn('スマホを替えたので、入れ直す','re','w')+btn('使えなくする','stop','r'):btn('また使えるようにする','start','')}<div class="sub">会話の中身と、だれと友だちかは、管理アプリには出ません。</div></main>`},
-    qr(){const p=S.re&&who(S.re),d=S.done&&who(S.done);return back(p?p.name+'さんを入れ直す':'アプリに入ってもらう')+(S.done?`<main class="pad mid">${d?av(d.name,{s:104}):''}<div class="h">${d?esc(d.name)+'さんが<br>入りました':'入りました'}</div></main><div class="ft">${btn('続けて、次の人','inv')}${btn('終わる','back','p')}</div>`
-      :`<main class="pad mid">${S.qr||'<div class="sub">作っています</div>'}<div class="h" style="font-size:20px">このQRコードを<br>写してもらってください</div><div class="sub">1回だけ、24時間使えます<br>番号　<b style="font-size:22px;letter-spacing:.06em;color:var(--t)">${S.code?S.code.slice(0,4)+'-'+S.code.slice(4):''}</b></div></main><div class="ft">${btn('新しく出し直す','again','p')}</div>`)}
-  })[k]();if($('main'))$('main').scrollTop=y}
+  };
+  if(G[k])return app.innerHTML=G[k]();const v=V[g.k];if(v.st&&!f)return;const ft=v.f?.();
+  app.innerHTML=(v.h?.()||back(v.t()))+`<main>${v.b()}</main>${ft?`<div class="ft">${ft}</div>`:''}`;$('main').scrollTop=y;
+  if(f&&v.on)Promise.resolve(v.on(g)).then(()=>{if(page()===g&&!v.st)draw()}).catch(fail)}
 const pwf=(id,t,ac)=>`<label class="f">${t}<input class="in" id="${id}" type="password" maxlength="64" autocomplete="${ac}" autocapitalize="off" spellcheck="false" style="font-size:20px"></label>`;
 document.addEventListener('submit',e=>e.preventDefault());
 document.addEventListener('change',e=>{if(e.target.id==='sh')for(const i of['#p1','#p2'])$(i).type=e.target.checked?'text':'password'});
@@ -157,24 +227,50 @@ async function setPw(el){const a=$('#p1').value.normalize('NFKC'),b=$('#p2').val
 async function openPw(el){const v=$('#p1').value.normalize('NFKC'),p=pin.get();if(!v)return toast('パスワードを入れてください');el.disabled=true;
   if(p.h===await mix(v,p.s)){pin.set({...p,n:0});S.open=true;begin();return draw()}
   p.n++;el.disabled=false;$('#p1').value='';if(p.n>=5){pin.set(null);S.forgot=true;draw();return toast('5回まちがえたので、合言葉を入れてください')}pin.set(p);toast(`パスワードがちがいます（あと${5-p.n}回）`)}
-let ht;document.addEventListener('visibilitychange',()=>{if(document.hidden)ht=Date.now();else if(ht&&Date.now()-ht>60000)lock()});
-async function make(p){S.code='';S.qr='';S.done='';S.re=p?.id||'';if(S.v!=='qr')history.pushState({},'');S.v='qr';draw();try{const c=await api.invite(p),h=await qrOf(base+'#i='+c);S.code=c;S.qr=h;draw()}catch(e){fail(e);history.back()}}
-addEventListener('popstate',()=>{if(dlg.open)dlg.close();api?.stopWatch();S.v=S.v==='qr'&&S.re?'one':'list';S.code='';draw()});
-async function act(a,v,el){const p=who(S.id);switch(a){
-  case'login':{const c=$('#cd').value.trim();if(!c)return toast('合言葉を入れてください');el.disabled=true;try{await api.login(c)}catch(e){el.disabled=false;e.code==='permission-denied'?toast('合言葉がちがいます'):fail(e)}return}
+let ht;document.addEventListener('visibilitychange',()=>{if(document.hidden)ht=Date.now();else if(ht&&Date.now()-ht>600000)lock()});
+async function make(g){g.code='';g.h='';g.done='';draw();try{const p=g.id&&who(g.id),c=g.adm?await api.adm():await api.invite(p),h=await qrOf(g.adm?base+'kanri.html#a='+c:base+'#i='+c);g.code=c;g.h=h;draw()}catch(e){fail(e);history.back()}}
+addEventListener('popstate',()=>{if(dlg.open)dlg.close();api?.stopWatch();if(S.nav.length>1)S.nav.pop();const g=page();if(V[g.k].on)shown='';draw()});
+async function act(a,v,el){const g=page(),p=who(g.id),i=el?.dataset.i||'',say=(t,l)=>{api.log(l||t);toast(t)};switch(a){
+  case'login':{const c=$('#cd').value.trim();if(!c)return toast('合言葉を入れてください');el.disabled=true;try{await api.login(c)}catch(e){el.disabled=false;e.code==='permission-denied'?toast('合言葉か番号がちがいます'):fail(e)}return}
   case'pw':return openPw(el);case'newpw':return setPw(el);case'lock':return lock();case'forgot':S.forgot=true;return draw();
   case'back':return history.back();case'shut':return dlg.close();
-  case'see':history.pushState({},'');S.v='one';S.id=v;return draw();
-  case'inv':return make();case'again':return make(S.re?who(S.re):null);
+  case'go':if(v==='paper'||v!=='qr')return go(v,i);return;
+  case'inv':go('qr');return make(page());case'again':return make(g);
+  case'adm':go('qr','',{adm:1});return make(page());
+  case'door':{el.disabled=true;const c=await api.door();api.log('印刷用のQRコードを作った');return go('paper',c)}
+  case'print':{const e=document.createElement('div');e.id='pr';e.innerHTML=$('#ps').innerHTML;$('#pr')?.remove();document.body.append(e);return window.print()}
+  case'drop':return sheet(ttl('このQRコードを取り消しますか？')+`<div class="sub">${v==='doors'?'貼ってある紙は、使えなくなります。':'もう入れなくなります。'}もう入った人には、影響しません。</div><button class="big r" data-a="drop2" data-v="${v}" data-i="${i}">取り消す</button>`+shut);
+  case'drop2':dlg.close();await api.drop(v,i);say('QRコードを取り消しました','QRコードを取り消した');shown='';return draw();
+  case'yes':{const w=S.wants.find(x=>x.id===v);el.disabled=true;await api.allow(w);return say(w.name+'さんを許可しました',w.name+'さんを許可した')}
+  case'no':{const w=S.wants.find(x=>x.id===v);return sheet(ttl(esc(w.name)+'さんを断りますか？')+btn('断る','no2','r',v)+shut)}
+  case'no2':{const w=S.wants.find(x=>x.id===v);dlg.close();await api.refuse(w);return say('断りました',w.name+'さんを断った')}
   case're':return sheet(ttl(`${esc(p.name)}さんのスマホを替えますか？`)+'<div class="sub">友だちと会話は、そのまま残ります。新しいスマホで写すと、前のスマホは使えなくなります。</div>'+btn('入れ直すQRコードを出す','re2')+shut);
-  case're2':dlg.close();return make(p);
+  case're2':dlg.close();api.log(p.name+'さんの入れ直しQRコードを出した');go('qr',p.id);return make(page());
   case'name':return sheet(`<label class="f">名前<input class="in" id="nm" maxlength="12" value="${esc(p.name)}"></label>${btn('直す','name2')}${shut}`);
-  case'name2':{const n=$('#nm').value.trim();if(!n)return toast('名前を入れてください');dlg.close();await api.save(p.id,{name:n});return toast('名前を直しました')}
+  case'name2':{const n=$('#nm').value.trim(),o=p.name;if(!n)return toast('名前を入れてください');dlg.close();await api.save(p.id,{name:n});return say('名前を直しました',`${o}さんの名前を、${n}に直した`)}
+  case'sec':return sheet(`<label class="f">所属<input class="in" id="nm" maxlength="12" list="sl" placeholder="例：現場、事務所" value="${esc(p.sec||'')}"></label><datalist id="sl">${[...new Set(S.people.map(x=>x.sec).filter(Boolean))].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>${btn('決める','sec2')}${shut}`);
+  case'sec2':{const n=$('#nm').value.trim();dlg.close();await api.save(p.id,{sec:n});return say('所属を直しました',`${p.name}さんの所属を、${n||'なし'}にした`)}
+  case'lost':return sheet(ttl(`${esc(p.name)}さんのスマホを、すぐ止めますか？`)+'<div class="sub">なくしたスマホでは、会話を見られなくなります。友だちと会話は残ります。<br>新しいスマホが用意できたら、「また使えるようにする」を押してから、「スマホを替えた」で入れ直してください。</div>'+btn('すぐ止める','lost2','r')+shut);
+  case'lost2':dlg.close();await api.save(p.id,{status:'out'});return say('止めました',p.name+'さんがスマホをなくしたため、止めた');
   case'stop':return sheet(ttl(`${esc(p.name)}さんを使えなくしますか？`)+'<div class="sub">すぐに会話を見られなくなります。後で、また使えるように戻せます。</div>'+btn('使えなくする','stop2','r')+shut);
-  case'stop2':dlg.close();await api.save(p.id,{status:'out'});return toast('使えなくしました');
-  case'start':await api.save(p.id,{status:'ok'});return toast('使えるようになりました')}}
+  case'stop2':dlg.close();await api.save(p.id,{status:'out'});return say('使えなくしました',p.name+'さんを使えなくした');
+  case'start':await api.save(p.id,{status:'ok'});return say('使えるようになりました',p.name+'さんを、また使えるようにした');
+  case'chk':return el.setAttribute('aria-checked',el.getAttribute('aria-checked')!=='true');
+  case'newcg':return go('cg');case'newqa':return go('qa1','new');
+  case'savecg':{const n=$('#gn').value.trim(),m=picked();if(!n)return toast('グループの名前を入れてください');if(!m.length)return toast('入る人を選んでください');el.disabled=true;try{g.id?await api.setCg(g.id,{name:n,members:m}):await api.makeCg(rid(12),n,m,false)}catch(e){el.disabled=false;throw e}say(g.id?'直しました':'グループを作りました',`会社のグループ「${n}」を${g.id?'直した':'作った'}`);return history.back()}
+  case'delcg':return sheet(ttl('グループをなくしますか？')+'<div class="sub">みんなの画面から消えて、前の会話も見られなくなります。元には戻せません。</div>'+btn('なくす','delcg2','r')+shut);
+  case'delcg2':{const n=cgOf(g.id).name;dlg.close();await api.delCg(g.id);say('なくしました',`会社のグループ「${n}」をなくした`);return history.back()}
+  case'em1':{const t=$('#et').value.trim(),x=cgOf($('#eg').value);if(!t)return toast('内容を入れてください');if(!x?.members.length)return toast('送る相手がいません');return sheet(ttl(`${esc(x.name)}の${x.members.length}人に送りますか？`)+`<div class="box">${esc(t)}</div>`+btn('送る','em2')+shut)}
+  case'em2':{const t=$('#et').value.trim(),x=cgOf($('#eg').value);el.disabled=true;await api.urgent(x,t);dlg.close();say(x.members.length+'人に送りました',`「${x.name}」に緊急連絡を送った`);shown='';return draw()}
+  case'saveqa':{const q=$('#q1').value.trim(),k=$('#q2').value.trim(),t=$('#q3').value.trim();if(!q||!t)return toast('質問と答えを入れてください');const l=[...(S.app.qa||[])],x={q,k,a:t};g.id==='new'?l.push(x):l[g.id]=x;if(l.length>40)return toast('答えは40件までです');await api.app({qa:l});say('保存しました',`スタックの答え「${q}」を保存した`);return history.back()}
+  case'delqa':{const l=[...S.app.qa],[x]=l.splice(+g.id,1);await api.app({qa:l});say('消しました',`スタックの答え「${x.q}」を消した`);return history.back()}
+  case'sw':{const n=S.app[v]===false;await api.app({[v]:n});return api.log(`「${v==='photo'?'写真を送る':'社員がグループを作る'}」を${n?'使えるように':'使えなく'}した`)}
+  case'myname':return sheet(`<label class="f">管理の記録に残る名前<input class="in" id="nm" maxlength="12" value="${esc(S.me)}"></label>${btn('直す','myname2')}${shut}`);
+  case'myname2':{const n=$('#nm').value.trim();if(!n)return toast('名前を入れてください');dlg.close();await api.myname(n);shown='';return draw()}
+  case'unkan':return sheet(ttl(esc(g.l.find(x=>x.id===v)?.name)+'さんを、管理から外しますか？')+'<div class="sub">合言葉を知っている人は、また入れます。その時は、合言葉も変えてください。</div>'+btn('外す','unkan2','r',v)+shut);
+  case'unkan2':{const n=g.l.find(x=>x.id===v)?.name;dlg.close();await api.unkan(v);say('外しました',n+'さんを、管理する人から外した');shown='';return draw()}}}
 if(!isIOS){const l=document.createElement('link');l.rel='manifest';l.href='kanri.json';document.head.append(l)}
-draw();try{await cloud()}catch(e){console.error(e);S.err='つながりませんでした。電波を確かめて、開き直してください';draw()}
+draw();try{await cloud();const c=location.hash.match(/^#a=([a-z0-9]{8})$/);if(c&&$('#cd')){$('#cd').value=c[1];history.replaceState(null,'',location.pathname)}}catch(e){console.error(e);S.err='つながりませんでした。電波を確かめて、開き直してください';draw()}
 </script>
 </body>
 </html>
