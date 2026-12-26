@@ -51,7 +51,7 @@ nav .n{position:absolute;top:0;left:calc(50% + 6px)}
 .pad>*{flex:none}
 .big{min-height:58px;padding:8px 20px;border:1px solid var(--c);border-radius:14px;background:var(--c);color:#fff;font-size:18px;font-weight:700;width:100%}
 .big.w{background:#fff;color:var(--c)}.big.r{background:#fff;color:#b3261e;border-color:#b3261e}.big.p{border-color:transparent;background:none;color:#45505e;font-weight:500}
-.big:disabled{opacity:.5}
+.big{word-break:auto-phrase}.big:disabled{opacity:.5}
 .ft{padding:10px 24px calc(24px + env(safe-area-inset-bottom));flex:none}
 .h{font-size:25px;line-height:1.45;font-weight:700}
 .sub{color:#45505e;font-size:16px;line-height:1.75;word-break:auto-phrase}.box,.h{word-break:auto-phrase}
@@ -65,6 +65,8 @@ label.f{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:50
 .sm.q{background:none;color:#45505e;font-weight:500;padding:0 10px}
 .li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;width:calc(100% - 32px);margin:0 16px;padding:0;border:0;border-bottom:1px solid var(--l);background:none;font-size:18px;text-align:left}
 .li span{font-size:16px;color:var(--s)}
+.sw{width:52px;height:32px;flex:none;border-radius:16px;background:#a9b2bc;position:relative}.sw::after{content:'';position:absolute;width:26px;height:26px;left:3px;top:3px;border-radius:50%;background:#fff}[aria-checked=true] .sw{background:var(--c)}[aria-checked=true] .sw::after{left:23px}
+#ban{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(94vw,560px);z-index:8;border:0;border-radius:18px;background:#fff;box-shadow:0 4px 20px rgba(23,33,46,.28);display:flex;align-items:center;gap:12px;padding:10px 14px;text-align:left}
 .ck{width:28px;height:28px;flex:none;border:1px solid #8b95a1;border-radius:50%;color:#fff;padding:3px}
 [aria-checked=true] .ck{background:var(--c);border-color:var(--c)}
 .ck svg{width:20px;height:20px;stroke-width:3}
@@ -72,8 +74,8 @@ dialog{border:0;border-radius:20px;padding:24px;width:min(92vw,420px);max-height
 dialog::backdrop{background:rgba(23,33,46,.42)}
 dialog .st{display:flex;flex-direction:column;gap:12px;zoom:var(--z)}
 dialog.bs{width:100%;max-width:600px;margin:auto auto 0;border-radius:24px 24px 0 0;padding:26px 16px calc(34px + env(safe-area-inset-bottom))}
-.mn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.mn button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:15px;font-weight:700;padding:0;white-space:nowrap}
+.mn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 4px}
+.mn button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;font-weight:700;padding:0;line-height:1.3;word-break:auto-phrase}
 .mn i{width:68px;height:68px;border:1px solid var(--c);border-radius:50%;color:var(--c);display:flex;align-items:center;justify-content:center}
 .qr{width:min(64vw,250px);margin:0 auto}.qr svg{width:100%;height:auto;stroke:none}
 .emp{padding:70px 28px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
@@ -110,6 +112,7 @@ dialog.pic .big{border-radius:0}
 .cl button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;padding:0}
 .cl i{width:58px;height:58px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center}
 .cl [aria-checked=false] svg{visibility:hidden}
+.mn button{min-height:112px}.li:disabled{color:var(--s)}
 </style>
 </head>
 <body>
@@ -117,9 +120,10 @@ dialog.pic .big{border-radius:0}
 <div id="toast" role="status" hidden></div>
 <dialog id="dlg"></dialog>
 <input id="file" type="file" accept="image/*" hidden aria-label="写真を選ぶ">
+<button id="ban" data-a="ban" hidden></button>
 <script src="config.js"></script>
 <script type="module">
-const CFG=window.TALK_CONFIG||{},FB='https://www.gstatic.com/firebasejs/13.5.1/',VER='12/26-5',SLOW='つながるのに時間がかかっています';
+const CFG=window.TALK_CONFIG||{},FB='https://www.gstatic.com/firebasejs/13.5.1/',VER='12/26-6',SLOW='つながるのに時間がかかっています';
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rid=n=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let o='';while(o.length<n)for(const x of crypto.getRandomValues(new Uint8Array(n)))if(x<248&&o.length<n)o+=a[x%31];return o};
@@ -165,7 +169,16 @@ const outs=()=>S.links.filter(l=>l.st==='wait'&&l.by===pid());
 const unread=r=>Math.max(0,(r.cnt||0)-(seen[r.id]||0));
 const day=t=>{const d=new Date(t),n=new Date(),k=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),g=Math.round((k(n)-k(d))/864e5);return g===0?'今日':g===1?'昨日':g>1&&g<7?'日月火水木金土'[d.getDay()]+'曜日':md(t)};
 const when=t=>!t?'':day(t)==='今日'?hm(t):day(t);
-const look=()=>{const r=document.documentElement.style;r.setProperty('--c',S.mine.color||COL[0][1]);r.setProperty('--z',S.mine.size||1)};look();
+const FON=[['標準',''],['読みやすい文字','BIZ UDPGothic'],['丸い文字','Zen Maru Gothic'],['明朝','Noto Serif JP']],SND=['ポン','チリン','ピコン','木琴','ひかえめ'];
+let bip=null,ac=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;shown&&draw()});addEventListener('appinstalled',()=>{bip=null;toast('ホーム画面に追加しました')});
+/* 着信音は、その場で音を作って鳴らす（音のファイルは使わない） */
+const wake=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch{}};['pointerdown','keydown'].forEach(k=>addEventListener(k,wake,{passive:true}));
+const ring=n=>{if(!ac)return;const P={'ポン':[[660,0,.25,'sine']],'チリン':[[1568,0,.5,'sine'],[2093,.08,.6,'sine']],'ピコン':[[880,0,.12,'triangle'],[1319,.12,.3,'triangle']],'木琴':[[523,0,.15,'triangle'],[659,.13,.15,'triangle'],[784,.26,.3,'triangle']],'ひかえめ':[[440,0,.18,'sine']]}[n]||[];
+  for(const[f,at,d,w]of P){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at+.02;o.type=w;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(n==='ひかえめ'?.12:.35,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}};
+const canVib=!isIOS&&'vibrate'in navigator,muted=id=>!!S.mine.mute?.includes(id);
+let bt;const arrive=r=>{if(S.mine.note===false||muted(r.id)||(S.room===r.id&&!document.hidden))return;ring(S.mine.snd||SND[0]);if(canVib&&S.mine.vib!==false)navigator.vibrate([120,60,120]);
+  const b=$('#ban');b.dataset.v=r.id;b.innerHTML=av(title(r),{g:r.type==='g',s:44})+`<span class="rm"><b>${esc(title(r))}</b><span>${esc((r.type==='g'?nameOf(r.last.by)+'：':'')+r.last.t)}</span></span>`;b.hidden=false;clearTimeout(bt);bt=setTimeout(()=>b.hidden=true,4000)};
+const look=()=>{const f=FON.some(x=>x[1]&&x[1]===S.mine.font)?S.mine.font:'';if(f&&!document.getElementById('fo'+f)){const l=document.createElement('link');l.id='fo'+f;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+':wght@400;700&display=swap';document.head.append(l)}document.body.style.fontFamily=f?`"${f}","Hiragino Sans","Noto Sans JP",sans-serif`:'';const r=document.documentElement.style;r.setProperty('--c',S.mine.color||COL[0][1]);r.setProperty('--z',S.mine.size||1)};look();
 
 /* ---- 置き場所とのやりとり ---- */
 async function cloud(){
@@ -176,9 +189,9 @@ async function cloud(){
   const msg=d=>{const x=at(d);return{...x,id:d.id,at:ms(x.at),snap:d,wait:d.metadata.hasPendingWrites}};
   function begin(){if(started)return;started=true;const p=pid(),W=(c,k,o)=>F.query(col(c),F.where(k,o,p));
     un=[all(W('links','m','array-contains'),a=>S.links=a),all(W('gi','to','=='),a=>S.gi=a),
-      all(W('rooms','members','array-contains'),a=>{S.rooms=a.map(x=>({...x,lt:ms(x.last?.at)||ms(x.at)}));api.mark()}),
+      all(W('rooms','members','array-contains'),a=>{const o=S.rooms,first=!S.got;S.got=true;S.rooms=a.map(x=>({...x,lt:ms(x.last?.at)||ms(x.at)}));if(!first)for(const r of S.rooms){const b=o.find(x=>x.id===r.id);if(r.last&&r.last.by!==pid()&&(r.cnt||0)>(b?.cnt||0)&&Date.now()-ms(r.last.at)<120000)arrive(r)}api.mark()}),
       F.onSnapshot(doc('mine',p),d=>{if(d.exists()){S.mine=d.data();ls.set('mine',S.mine);look()}draw()},lost)]}
-  const stop=()=>{un.forEach(f=>f());un=[];started=false};
+  const stop=()=>{un.forEach(f=>f());un=[];started=false;S.got=false};
   /* 名前を直したら、友だちと部屋の表示もそろえる */
   function names(){const p=pid(),n=S.me?.name;if(!good())return;for(const[c,a]of[['links',S.links],['rooms',S.rooms]])for(const x of a)if(x.names?.[p]!==n&&!told.has(x.id+n)){told.add(x.id+n);F.updateDoc(doc(c,x.id),{['names.'+p]:n}).catch(console.error)}}
   const slow=setTimeout(()=>{if(!S.ready){S.err=SLOW;draw()}},12000),ready=()=>{S.ready=true;clearTimeout(slow);S.err='';draw()};
@@ -196,6 +209,7 @@ async function cloud(){
     async peek(c){const d=await F.getDoc(doc('invites',c));if(!d.exists())return null;const x=d.data();return x.used||ms(x.until)<Date.now()?null:{code:c,pid:x.pid,re:x.re,name:x.name}},
     async join(v,name){const b=F.writeBatch(db);b.update(doc('invites',v.code),{used:uid});b.set(doc('devices',uid),{pid:v.pid,code:v.code,os:OS,at:now()});
       v.re?b.update(doc('people',v.pid),{dev:uid,os:OS}):b.set(doc('people',v.pid),{name,status:'ok',dev:uid,os:OS,at:now()});await b.commit()},
+    async pack(){const c=rid(8);await F.setDoc(doc('invites',c),{pid:pid(),re:true,name:S.me.name,used:'',until:F.Timestamp.fromMillis(Date.now()+36e5),at:now()});return c},
     rename:name=>F.updateDoc(doc('people',pid()),{name}),
     async who(p){const d=await F.getDoc(doc('people',p));return d.exists()&&d.data().status==='ok'?d.data().name:null},
     async ask(p,name){const m=[pid(),p].sort();await F.setDoc(doc('links',lid(...m)),{m,names:{[pid()]:S.me.name,[p]:name},by:pid(),st:'wait',at:now()})},
@@ -238,7 +252,7 @@ function draw(){
 function join(){const[,t,v]=hash(),code=t==='i'?v:'';
   if(isIOS&&!alone)return app.innerHTML=LOGO+`<main class="pad"><div class="h">先に、ホーム画面に<br>追加してください</div><div class="box"><ol><li>共有ボタン（四角に上向き矢印）を押す<br><small>見えないときは「…」の中にあります</small></li><li>「ホーム画面に追加」を押す</li><li>ホーム画面にできた「関根商店」を開く</li></ol></div>${code?`<div class="sub">番号を聞かれたら<br><b style="font-size:26px;color:${ME};letter-spacing:.08em">${esc(fmt(code))}</b></div>`:''}</main>`;
   if(S.inv)return app.innerHTML=LOGO+(S.inv.re?`<main class="pad mid"><div class="h">${esc(S.inv.name)}さん、<br>おかえりなさい</div><div class="sub">友だちと会話は、そのまま残っています。<br>前のスマホでは、使えなくなります。</div></main>`
-    :`<main class="pad" style="justify-content:center;min-height:0"><label class="h" for="nm">名字を入れてください</label><input class="in" id="nm" maxlength="12" autocomplete="family-name"><div class="box">関根商店の社員だけが使えます。<br>見えるのは、名字だけ。<br>電話番号もラインも、いりません。</div><div class="box"><ul><li>管理者は、入る人の登録だけ。<br>ふだん、会話は見ません。</li><li>急ぎは、無線か電話。<br>運転中は、スマホを触らない。</li></ul></div></main>`)+`<div class="ft">${btn('始める','join')}</div>`;
+    :`<main class="pad" style="justify-content:center;min-height:0"><label class="h" for="nm">名字を入れてください</label><input class="in" id="nm" maxlength="12" autocomplete="family-name"><div class="box">関根商店の社員だけが使えます。<br>見えるのは、名字だけ。<br>電話番号もラインも、いりません。</div><div class="box"><ul><li>管理者は、入る人の登録だけ。<br>会話は、管理アプリに出ません。</li><li>急ぎは、無線か電話。<br>運転中は、スマホを触らない。</li></ul></div></main>`)+`<div class="ft">${btn('始める','join')}</div>`;
   if(code&&code!==S.bad){S.bad=code;setTimeout(()=>enterCode(code),0);return app.innerHTML='<main class="pad mid"><div class="sub">確かめています</div></main>'}
   app.innerHTML=LOGO+`<main class="pad" style="justify-content:center">${t==='f'?'<div class="box">友だち追加は、ホーム画面の「関根商店」を開いて、「友だち追加」から写してください。</div>':''}<div class="h">入口のQRコードを<br>写してください</div><div class="sub">管理の人が見せてくれます。</div>${btn('QRコードを写す','add')}<label class="f">番号で入るときは、ここに入れてください<input class="in" id="cd" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false"></label>${btn('番号で入る','code','w')}</main>`;
 }
@@ -249,7 +263,7 @@ const row=(p,name,sub,a,v,r='')=>`<button class="row" data-a="${a}" data-v="${es
 const meRow=()=>`<button class="row mine" data-a="page" data-v="qr" aria-label="${esc(S.me.name)}　マイQRコード">${av(S.me.name,{s:64})}<span class="rm"><b>${esc(S.me.name)}</b></span>${svg('qr')}</button>`;
 const TAB={man:['友だち','add','友だち追加'],talk:['トーク','plus','追加'],set:['設定']};
 function tab(fresh){const t=S.tab,h=TAB[t];
-  if(fresh){S.q='';app.innerHTML=`<header><h1>${h[0]}</h1>${h[1]?`<button class="ib" data-a="${t==='man'?'page':'menu'}" data-v="add" aria-label="${h[2]}">${svg(h[1])}</button>`:''}</header>${t==='set'?'':`<label class="sr">${svg('se')}<input id="q" type="search" placeholder="検索" aria-label="検索" autocomplete="off"></label>`}<main></main><nav aria-label="切りかえ"></nav>`}
+  if(fresh){S.q='';app.innerHTML=`<header><h1>${h[0]}</h1>${h[1]?`<button class="ib" data-a="${t==='man'?'addm':'menu'}" aria-label="${h[2]}">${svg(h[1])}</button>`:''}</header>${t==='set'?'':`<label class="sr">${svg('se')}<input id="q" type="search" placeholder="検索" aria-label="検索" autocomplete="off"></label>`}<main></main><nav aria-label="切りかえ"></nav>`}
   const m=$('main'),html={man,talk,set}[t]();if(m.dataset.h!==html){const y=m.scrollTop;m.innerHTML=html;m.dataset.h=html;m.scrollTop=y}filter();
   const u=S.rooms.reduce((a,r)=>a+unread(r),0),w=asks().length+S.gi.length;
   $('nav').innerHTML=[['man','man','友だち',w],['talk','talk','トーク',u],['set','set','設定',0]].map(([k,i,l,n])=>`<button data-a="tab" data-v="${k}"${t===k?' aria-current="page"':''}>${svg(i)}${l}${n?`<span class="n" aria-label="${n}件">${n>99?'99+':n}</span>`:''}</button>`).join('');
@@ -267,21 +281,28 @@ function talk(){const l=S.rooms.filter(r=>r.type==='g'||r.last).sort((a,b)=>b.lt
   return l.map(r=>{const n=unread(r),g=r.type==='g',x=r.last?(g&&r.last.by!==pid()?nameOf(r.last.by)+'：':'')+r.last.t:'';return row(av(title(r),{g,s:58}),title(r),x,'open',r.id,`<span class="rt">${when(r.lt)}${n?`<span class="n" aria-label="未読${n}件">${n>99?'99+':n}</span>`:''}</span>`)}).join('')
     ||`<div class="emp"><div class="h" style="font-size:21px">まだトークはありません</div><div class="sub">友だちを押すと、<br>2人だけで話せます。</div><button class="sm" data-a="tab" data-v="man">友だちを見る</button></div>`}
 const li=(t,v,r='')=>`<button class="li" data-a="page" data-v="${v}">${t}<span>${esc(r)} ›</span></button>`;
-const set=()=>meRow()+li('名前','name',S.me.name)+li('マイQRコード','qr')+li('画面の色','color',(COL.find(c=>c[1]===S.mine.color)||COL[0])[0])+li('文字の大きさ','size',(SIZ.find(c=>c[1]===S.mine.size)||SIZ[0])[0])+li('だれに何が見えるか','see')+li('使い方','help')+(asks(1).length?li('今はしない、にした友だち追加','held',asks(1).length+'件'):'')+li('版','ver',VER);
+const tog=(t,k,on,no)=>`<button class="li" role="switch" aria-checked="${!!on}" data-a="tog" data-v="${k}"${no?' disabled':''}>${t}${no?`<span>${no}</span>`:'<i class="sw"></i>'}</button>`;
+const set=()=>meRow()+'<h2>アプリ</h2>'+li('アプリをインストール','inst',alone?'済み':'')+li('引き継ぎコード','pack')+'<h2>お知らせ</h2>'+tog('通知<small style="flex:1;color:var(--s);font-size:13px">今は、開いている時だけ</small>','note',S.mine.note!==false)+li('着信音','snd',S.mine.snd||SND[0])+tog('バイブ','vib',S.mine.vib!==false,canVib?'':'この機種では使えません')+li('自動再送','again','オン')+'<h2>画面</h2>'+li('画面の色','color',(COL.find(c=>c[1]===S.mine.color)||COL[0])[0])+li('文字の大きさ','size',(SIZ.find(c=>c[1]===S.mine.size)||SIZ[0])[0])+li('フォント','font',(FON.find(c=>c[1]&&c[1]===S.mine.font)||FON[0])[0])+'<h2>その他</h2>'+li('名前','name',S.me.name)+li('マイQRコード','qr')+li('だれに何が見えるか','see')+li('使い方','help')+(asks(1).length?li('保留にした人','held',asks(1).length+'件'):'')+li('版','ver',VER);
 
 const radio=(l,cur,a)=>l.map(([n,v])=>`<button class="li" role="radio" aria-checked="${v===cur}" data-a="${a}" data-v="${v}">${n}<i class="ck">${svg('ok')}</i></button>`).join('');
 const PAGES={
+  inst:{live:1,t:'アプリをインストール',b:()=>`<div class="pad">${alone?'<div class="box">このスマホには、もう入っています。</div>':bip?`<div class="sub">ホーム画面に「関根商店」の印が付きます。</div>${btn('インストールする','inst')}`:OS==='Android'?'<div class="box"><ol><li>画面の右上の、点が3つ並んだ所を押す</li><li>「ホーム画面に追加」を押す</li><li>「インストール」を押す</li></ol></div>':'<div class="box">住所が出ている欄の右はしに、インストールの印が出たら押してください。出ない時は、このまま使えます。</div>'}</div>`},
+  pack:{live:1,t:'引き継ぎコード',b:()=>S.pack?`<div class="pad mid"><div id="pq" style="min-height:220px">${S.pack.h}</div><b style="font-size:30px;letter-spacing:.08em">${fmt(S.pack.c)}</b><div class="sub">新しいスマホで写すか、番号を入れてください。<br>1回だけ、1時間使えます。</div></div>`:`<div class="pad"><div class="box">新しいスマホに、名前・友だち・会話をそのまま移します。<br>移すと、このスマホでは使えなくなります。</div><div class="box">印を消したり、スマホを初期化したりする<b>前に</b>出してください。先に消した時は、管理の人に頼んでください。</div>${btn('コードを出す','pack')}</div>`},
+  snd:{live:1,t:'着信音',b:()=>`<div class="pad" style="padding-bottom:4px"><div class="sub">押すと、音が鳴ります。</div></div>`+radio(SND.map(x=>[x,x]),S.mine.snd||SND[0],'snd')},
+  again:{t:'自動再送',b:()=>`<div class="pad"><div class="box"><b>いつもオンです</b><br>電波がない所で送っても、「送信中」のまま残ります。電波が戻ると、自動で送り直します。</div><div class="box">アプリを閉じていた時は、次に開いた時に送ります。</div></div>`},
+  font:{live:1,t:'フォント',b:()=>radio(FON,S.mine.font||'','font')+'<div class="pad"><div class="box">明日は7時に集合です。<br>ヘルメットを忘れずに。</div></div>'},
+  talkto:{t:'トークルーム作成',b:()=>'<h2>話す友だちを選ぶ</h2>'+(friends().map(x=>row(av(x.name),x.name,'','direct',x.id)).join('')||'<div class="emp sub">友だちが、まだいません。</div>')},
   qr:{t:'マイQRコード',f:()=>btn('QRコードを写す','page','','add'),b:()=>`<div class="pad mid">${av(S.me.name,{s:84})}<b style="font-size:26px">${esc(S.me.name)}</b><div id="qr" style="min-height:240px"></div><div class="sub">相手に写してもらうと、<br>友だち追加が届きます</div></div>`,async on(){const h=await qrOf(location.href.split('#')[0].replace(/index\.html$/,'')+'#f='+pid());if($('#qr'))$('#qr').innerHTML=h}},
   add:{t:()=>S.me?'友だち追加':'QRコードを写す',raw:1,f:()=>S.me?btn('マイQRコードを見せる','page','','qr'):'',b:()=>`<div class="cam"><video playsinline muted hidden></video>${svg('sc')}<p id="cm"></p></div><div style="text-align:center;padding:16px 20px 4px"><b style="font-size:19px">${S.me?'相手のQRコードを':'入口のQRコードを'}<br>写してください</b><br><button class="tx" data-a="qrfile" style="font-size:15px">写真から読み取る</button></div>`,on:()=>camStart()},
   pick:{t:'グループ作成',r:()=>'<button class="tx" data-a="mk">作成</button>',b:()=>`<div style="padding:6px 20px 10px;display:flex;align-items:center;gap:14px"><span id="ga">${av('グ',{g:1,s:64})}</span><input id="gn" maxlength="20" placeholder="グループの名前" aria-label="グループの名前" style="flex:1;min-width:0;height:52px;border:0;border-bottom:1px solid #8b95a1;border-radius:0;font-size:20px;font-weight:700;background:none"></div><h2 id="gc">招待する友だち</h2>`+checks(friends())},
   call:{t:'友だちを招待',r:()=>'<button class="tx" data-a="callgo">招待</button>',b:()=>checks(friends().filter(f=>!roomOf(S.room).members.includes(f.id)))},
-  info:{live:1,t:()=>title(roomOf(S.room)||{type:'g',name:''}),b(){const r=roomOf(S.room);if(!r)return'';const mk=r.by===pid();return`<div style="padding:8px 0">${row(`<span class="av off">${svg('plus')}</span>`,'友だちを招待','','page','call')}</div><h2>入っている人 ${r.members.length}</h2>`+[...r.members].sort((a,b)=>ja(nameOf(a),nameOf(b))).map(p=>row(av(nameOf(p)),nameOf(p),p===pid()?'自分':'','person',p)).join('')+`<div class="pad">${btn('グループの名前を直す','gname','w')}${btn('グループから抜ける','leave','r')}</div>`}},
+  info:{live:1,t:()=>title(roomOf(S.room)||{type:'g',name:''}),b(){const r=roomOf(S.room);if(!r)return'';const mk=r.by===pid();return`<div style="padding:8px 0">${row(`<span class="av off">${svg('plus')}</span>`,'友だちを招待','','page','call')}</div><button class="li" role="switch" aria-checked="${!muted(r.id)}" data-a="mute" data-v="${r.id}">このグループの通知<i class="sw"></i></button><h2>入っている人 ${r.members.length}</h2>`+[...r.members].sort((a,b)=>ja(nameOf(a),nameOf(b))).map(p=>row(av(nameOf(p)),nameOf(p),p===pid()?'自分':'','person',p)).join('')+`<div class="pad">${btn('グループの名前を直す','gname','w')}${btn('グループから抜ける','leave','r')}</div>`}},
   name:{t:'名前',b:()=>`<div class="pad"><label class="f">友だちに見える名前<input class="in" id="nm" maxlength="12" value="${esc(S.me.name)}"></label><div class="sub">名字だけで大丈夫です。同じ名字の人がいるときは、下の名前も入れてください。</div>${btn('直す','rename')}</div>`},
   color:{live:1,t:'画面の色',b:()=>`<div class="pad"><div class="sub">自分の画面だけが変わります。</div><div class="cl" role="radiogroup" aria-label="画面の色">${COL.map(([n,v])=>`<button role="radio" aria-checked="${v===(S.mine.color||COL[0][1])}" data-a="color" data-v="${v}"><i style="background:${v}">${svg('ok')}</i>${n}</button>`).join('')}</div></div>`},
   size:{live:1,t:'文字の大きさ',b:()=>radio(SIZ,S.mine.size||1,'size')},
-  see:{t:'だれに何が見えるか',b:()=>`<div class="pad"><div class="box"><b>使える人</b><br>会社が登録した社員だけです。<br>社員でない人は、友だちのQRコードを写しても入れません。</div><div class="box"><b>友だち</b><br>見えるのは、名字だけ。<br>電話番号もラインも、だれにも見えません。</div><div class="box"><b>1対1の会話</b><br>ほかの社員には見えません。<br>会社も、ふだんは見ません。大きな問題が起きたときだけ、確かめることがあります。</div><div class="box"><b>グループの会話</b><br>入っている人だけが見られます。<br>後から入った人にも、前の会話が見えます。</div><div class="box"><b>管理の人</b><br>使っている人の名前だけが見えます。<br>だれとだれが友だちかは、見えません。</div></div>`},
+  see:{t:'だれに何が見えるか',b:()=>`<div class="pad"><div class="box"><b>使える人</b><br>会社が登録した社員だけです。<br>社員でない人は、友だちのQRコードを写しても入れません。</div><div class="box"><b>友だち</b><br>見えるのは、名字だけ。<br>電話番号もラインも、だれにも見えません。</div><div class="box"><b>1対1の会話</b><br>ほかの社員には見えません。</div><div class="box"><b>グループの会話</b><br>入っている人だけが見られます。<br>後から入った人にも、前の会話が見えます。</div><div class="box"><b>管理の人</b><br>使っている人の名前だけが見えます。<br>だれとだれが友だちかは、見えません。</div></div>`},
   help:{t:'使い方',b:()=>`<div class="pad"><div class="box"><b>直す・取り消す</b><br>自分が送ったものを押す</div><div class="box"><b>読んだ人を見る</b><br>グループの「既読」を押す</div><div class="box"><b>グループに入っている人を見る</b><br>会話の右上「…」を押す</div><div class="box"><b>守ること</b><ul><li>運転中は、スマホを触らない</li><li>急ぎは、無線か電話</li><li>本人確認の書類の写真は送らない</li></ul></div></div>`},
-  held:{live:1,t:'今はしない、にした人',b:()=>asks(1).map(l=>`<div class="req"><div>${av(nameOf(other(l)))}<span class="rm"><b>${esc(nameOf(other(l)))}</b></span><button class="sm" data-a="allow" data-v="${l.id}">許可する</button></div></div>`).join('')||'<div class="emp sub">ありません</div>'},
+  held:{live:1,t:'保留にした人',b:()=>asks(1).map(l=>`<div class="req"><div>${av(nameOf(other(l)))}<span class="rm"><b>${esc(nameOf(other(l)))}</b></span><button class="sm" data-a="allow" data-v="${l.id}">許可する</button></div></div>`).join('')||'<div class="emp sub">ありません</div>'},
   ver:{t:'版',b:()=>`<div class="pad"><div class="box"><b>版 ${VER}</b><br>電波：${navigator.onLine?'つながっています':'切れています'}<br>届くまでの時間：${S.lag?.length?S.lag.map(l=>(Math.max(0,l)/1000).toFixed(1)+'秒').join('、'):'まだ記録がありません'}</div><div class="sub">この版では、アプリを閉じている間のお知らせは、まだ届きません。</div></div>`}
 };
 const checks=l=>l.map(f=>`<button class="row" role="checkbox" aria-checked="false" data-a="chk" data-v="${f.id}">${av(f.name,{s:48})}<span class="rm"><b>${esc(f.name)}</b></span><i class="ck">${svg('ok')}</i></button>`).join('')||'<div class="emp sub">招待できる友だちが、まだいません。</div>';
@@ -336,9 +357,17 @@ async function act(a,v,el){const nm=()=>$('#nm').value.trim();
     case'tab':S.tab=v;return draw();
     case'back':return history.back();
     case'shut':return dlg.close();
-    case'page':dlg.open&&dlg.close();if(!S.page)push();S.page={k:v};return draw();
+    case'page':dlg.open&&dlg.close();if(!S.page)push();S.pack=null;S.page={k:v};return draw();
     case'add':push();S.page={k:'add'};return draw();
-    case'menu':return sheet(`<div class="mn">${[['add','add','友だち追加'],['pick','grp','グループ作成'],['qr','qr','マイQRコード']].map(([p,i,t])=>`<button data-a="page" data-v="${p}"><i>${svg(i)}</i>${t}</button>`).join('')}</div>`,'bs');
+    case'menu':return sheet(`<div class="mn">${[['talkto','talk','トークルーム作成'],['pick','grp','グループ作成'],['','add','友だち追加'],['qr','qr','マイQRコード'],['add','sc','QRコードを写す']].map(([p,i,t])=>`<button data-a="${p?'page':'addm'}" data-v="${p}"><i>${svg(i)}</i>${t}</button>`).join('')}</div>`,'bs');
+    case'addm':return sheet(ttl('友だち追加')+'<div class="sub">どちらか1人が見せて、もう1人が写します。</div>'+btn('相手のQRコードを写す','page','','add')+btn('自分のQRコードを見せる','page','w','qr')+shut);
+    case'inst':{const e=bip;bip=null;await e.prompt();return draw()}
+    case'pack':{el.disabled=true;try{const c=await api.pack();S.pack={c,h:await qrOf(location.href.split('#')[0].replace(/index\.html$/,'')+'#i='+c)};draw()}catch(e){el.disabled=false;fail(e)}return}
+    case'tog':return api.mine({[v]:S.mine[v]===false});
+    case'snd':wake();ring(v);return api.mine({snd:v});
+    case'font':return api.mine({font:v});
+    case'mute':{const m=S.mine.mute||[];return api.mine({mute:muted(v)?m.filter(x=>x!==v):[...m,v]})}
+    case'ban':$('#ban').hidden=true;if(dlg.open)dlg.close();if(!S.page&&!S.room)push();api.close();return go(v);
     case'code':{const c=$('#cd').value.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'');if(c.length<8)return toast('番号を確かめてください');el.disabled=true;await enterCode(c);el.disabled=false;return}
     case'join':{const n=S.inv.re?'':nm();if(!S.inv.re&&!n)return toast('名字を入れてください');el.disabled=true;S.tab='man';try{await api.join(S.inv,n)}catch(e){el.disabled=false;e.code==='permission-denied'?(S.inv=null,toast('このQRコードは、もう使えません。新しいものをもらってください'),draw()):fail(e)}return}
     case'rename':if(!nm())return toast('名前を入れてください');await api.rename(nm());toast('名前を直しました');return history.back();
