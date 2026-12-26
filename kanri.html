@@ -91,7 +91,7 @@ ol,ul{margin:0;padding-left:1.4em}li+li{margin-top:6px}
 <dialog id="dlg"></dialog>
 <script src="config.js"></script>
 <script type="module">
-const CFG=window.TALK_CONFIG||{},FB='https://www.gstatic.com/firebasejs/13.5.1/',VER='12/26-1',SLOW='つながるのに時間がかかっています';
+const CFG=window.TALK_CONFIG||{},FB='https://www.gstatic.com/firebasejs/13.5.1/',VER='12/26-5',SLOW='つながるのに時間がかかっています';
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rid=n=>{const a='abcdefghjkmnpqrstuvwxyz23456789';let o='';while(o.length<n)for(const x of crypto.getRandomValues(new Uint8Array(n)))if(x<248&&o.length<n)o+=a[x%31];return o};
@@ -119,30 +119,48 @@ async function fire(){const[{initializeApp},A,F]=await Promise.all([import(FB+'f
   return{F,db,uid:au.currentUser.uid,doc:(...p)=>F.doc(db,...p),col:(...p)=>F.collection(db,...p)}}
 
 const S={ready:false,admin:null,people:[],v:'list',id:'',err:''};let api,shown='';
+/* パスワード：開くたびに聞く。5回まちがえたら合言葉から */
+const PK='kanri_pw',pin={get(){try{return JSON.parse(localStorage.getItem(PK))}catch{return null}},set(v){try{v?localStorage.setItem(PK,JSON.stringify(v)):localStorage.removeItem(PK)}catch{}}};
+const mix=async(p,s)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);return[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(s),iterations:200000},k,256))].map(x=>x.toString(16).padStart(2,'0')).join('')};
+let begin=()=>0;
+const lock=()=>{if(!S.open)return;S.open=false;S.v='list';api?.stopWatch();S.code='';S.qr='';if(dlg.open)dlg.close();draw()};
 const base=location.href.split(/[?#]/)[0].replace(/[^/]*$/,'');
 async function cloud(){const{F,db,uid,doc,col}=await fire();let un,ui;
-  const begin=()=>{un?.();let n=0;un=F.onSnapshot(col('people'),q=>{S.people=q.docs.map(d=>({...d.data(),id:d.id,at:ms(d.data({serverTimestamps:'estimate'}).at)})).sort((a,b)=>a.name.localeCompare(b.name,'ja'));draw()},e=>{console.error(e);if(n++<3)setTimeout(begin,2000)})};
-  api={async login(code){await F.setDoc(doc('admins',uid),{code,at:F.serverTimestamp()});S.admin=true;begin();draw()},
+  begin=()=>{un?.();let n=0;un=F.onSnapshot(col('people'),q=>{S.people=q.docs.map(d=>({...d.data(),id:d.id,at:ms(d.data({serverTimestamps:'estimate'}).at)})).sort((a,b)=>a.name.localeCompare(b.name,'ja'));draw()},e=>{console.error(e);if(n++<3)setTimeout(begin,2000)})};
+  api={async login(code){await F.setDoc(doc('admins',uid),{code,at:F.serverTimestamp()});S.admin=true;S.forgot=false;pin.set(null);draw()},
     async invite(p){const c=rid(8);await F.setDoc(doc('invites',c),{pid:p?p.id:rid(12),re:!!p,name:p?p.name:'',used:'',until:F.Timestamp.fromMillis(Date.now()+864e5),at:F.serverTimestamp()});ui?.();ui=F.onSnapshot(doc('invites',c),d=>{const x=d.data();if(x?.used&&S.code===c){S.done=x.pid;draw()}},console.error);return c},
     stopWatch(){ui?.();ui=null},
     save:(id,x)=>F.updateDoc(doc('people',id),x)};
-  const d=await F.getDoc(doc('admins',uid));S.admin=d.exists();S.ready=true;if(S.admin)begin();draw()}
+  const d=await F.getDoc(doc('admins',uid));S.admin=d.exists();S.forgot=!pin.get();S.ready=true;draw()}
 const who=id=>S.people.find(p=>p.id===id);
-function draw(){const k=!S.ready?'load':!S.admin?'login':S.v,f=k!==shown;shown=k;const y=f?0:$('main')?.scrollTop||0;
-  if(k==='login'&&!f)return;
+function draw(){const k=!S.ready?'load':!S.admin||S.forgot?'login':!S.open?(pin.get()?'pin':'newpin'):S.v,f=k!==shown;shown=k;const y=f?0:$('main')?.scrollTop||0;
+  if(['login','pin','newpin'].includes(k)&&!f)return;
   app.innerHTML=({
     load:()=>`<main class="pad mid"><div class="sub">${S.err||'読み込み中です'}</div>${S.err?'<button class="big" onclick="location.reload()">開き直す</button>':''}</main>`,
-    login:()=>LOGO+`<main class="pad" style="justify-content:center"><div class="h">管理</div><label class="f">合言葉<input class="in" id="cd" autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size:19px"></label>${btn('開く','login')}<div class="sub">このスマホやパソコンで、1回だけ入れます。</div></main>`,
+    login:()=>LOGO+`<main class="pad" style="justify-content:center"><div class="h">管理</div><label class="f">合言葉<input class="in" id="cd" autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size:19px"></label>${btn('開く','login')}<div class="sub">この後、パスワードを決めます。</div></main>`,
+    pin:()=>LOGO+`<form class="pad" style="flex:1;justify-content:center;margin:0"><div class="h">管理</div>${pwf('p1','パスワード','current-password')}${btn('開く','pw')}<button type="button" class="big p" data-a="forgot">パスワードを忘れた</button></form>`,
+    newpin:()=>LOGO+`<form class="pad" style="flex:1;justify-content:center;margin:0"><div class="h">パスワードを<br>決めてください</div>${pwf('p1','パスワード（10文字以上、英字と数字を入れる）','new-password')}${pwf('p2','もう一度、同じもの','new-password')}<label style="display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px"><input type="checkbox" id="sh" style="width:24px;height:24px">文字を見せる</label>${btn('決める','newpw')}<div class="sub">次から、開くたびに聞きます。</div></form>`,
     list(){const a=S.people.filter(p=>p.status==='ok'),b=S.people.filter(p=>p.status!=='ok'),r=(p,o)=>`<button class="row" data-a="see" data-v="${p.id}">${av(p.name,{off:o})}<span class="rm"><b>${esc(p.name)}</b></span></button>`;
-      return`<header><h1>管理</h1></header><main>${a.length?`<h2>使っている人 ${a.length}</h2>`+a.map(p=>r(p)).join(''):'<div class="emp"><div class="h" style="font-size:21px">まだだれもいません</div><div class="sub">下のボタンを押すと、<br>入口のQRコードが出ます。</div></div>'}${b.length?`<h2>止めた人 ${b.length}</h2>`+b.map(p=>r(p,1)).join(''):''}<h2>版 ${VER}</h2></main><div class="ft">${btn('アプリに入ってもらう','inv')}</div>`},
-    one(){const p=who(S.id);if(!p)return back('')+'<main></main>';const o=p.status==='ok';return back(p.name)+`<main class="pad"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0 14px">${av(p.name,{s:104,off:!o})}<b style="font-size:28px">${esc(p.name)}</b><span class="sub">入った日　${md(p.at)}　${esc(p.os)}</span></div>${btn('名前を直す','name','w')}${o?btn('スマホを替えたので、入れ直す','re','w')+btn('使えなくする','stop','r'):btn('また使えるようにする','start','')}<div class="sub">会話の中身と、だれと友だちかは、ここには出ません。</div></main>`},
+      return`<header><h1>管理</h1><button class="tx" data-a="lock">閉じる</button></header><main>${a.length?`<h2>使っている人 ${a.length}</h2>`+a.map(p=>r(p)).join(''):'<div class="emp"><div class="h" style="font-size:21px">まだだれもいません</div><div class="sub">下のボタンを押すと、<br>入口のQRコードが出ます。</div></div>'}${b.length?`<h2>止めた人 ${b.length}</h2>`+b.map(p=>r(p,1)).join(''):''}<h2>版 ${VER}</h2></main><div class="ft">${btn('アプリに入ってもらう','inv')}</div>`},
+    one(){const p=who(S.id);if(!p)return back('')+'<main></main>';const o=p.status==='ok';return back(p.name)+`<main class="pad"><div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0 14px">${av(p.name,{s:104,off:!o})}<b style="font-size:28px">${esc(p.name)}</b><span class="sub">入った日　${md(p.at)}　${esc(p.os)}</span></div>${btn('名前を直す','name','w')}${o?btn('スマホを替えたので、入れ直す','re','w')+btn('使えなくする','stop','r'):btn('また使えるようにする','start','')}<div class="sub">会話の中身と、だれと友だちかは、管理アプリには出ません。</div></main>`},
     qr(){const p=S.re&&who(S.re),d=S.done&&who(S.done);return back(p?p.name+'さんを入れ直す':'アプリに入ってもらう')+(S.done?`<main class="pad mid">${d?av(d.name,{s:104}):''}<div class="h">${d?esc(d.name)+'さんが<br>入りました':'入りました'}</div></main><div class="ft">${btn('続けて、次の人','inv')}${btn('終わる','back','p')}</div>`
       :`<main class="pad mid">${S.qr||'<div class="sub">作っています</div>'}<div class="h" style="font-size:20px">このQRコードを<br>写してもらってください</div><div class="sub">1回だけ、24時間使えます<br>番号　<b style="font-size:22px;letter-spacing:.06em;color:var(--t)">${S.code?S.code.slice(0,4)+'-'+S.code.slice(4):''}</b></div></main><div class="ft">${btn('新しく出し直す','again','p')}</div>`)}
   })[k]();if($('main'))$('main').scrollTop=y}
+const pwf=(id,t,ac)=>`<label class="f">${t}<input class="in" id="${id}" type="password" maxlength="64" autocomplete="${ac}" autocapitalize="off" spellcheck="false" style="font-size:20px"></label>`;
+document.addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('change',e=>{if(e.target.id==='sh')for(const i of['#p1','#p2'])$(i).type=e.target.checked?'text':'password'});
+async function setPw(el){const a=$('#p1').value.normalize('NFKC'),b=$('#p2').value.normalize('NFKC');
+  if([...a].length<10)return toast('10文字以上にしてください');if(!/[a-z]/i.test(a)||!/[0-9]/.test(a))return toast('英字と数字の両方を入れてください');if(new Set(a).size<5)return toast('同じ文字が多すぎます。別のものにしてください');if(a!==b)return toast('2つの欄がちがいます');
+  el.disabled=true;const s=rid(16);pin.set({s,h:await mix(a,s),n:0});S.open=true;begin();draw()}
+async function openPw(el){const v=$('#p1').value.normalize('NFKC'),p=pin.get();if(!v)return toast('パスワードを入れてください');el.disabled=true;
+  if(p.h===await mix(v,p.s)){pin.set({...p,n:0});S.open=true;begin();return draw()}
+  p.n++;el.disabled=false;$('#p1').value='';if(p.n>=5){pin.set(null);S.forgot=true;draw();return toast('5回まちがえたので、合言葉を入れてください')}pin.set(p);toast(`パスワードがちがいます（あと${5-p.n}回）`)}
+let ht;document.addEventListener('visibilitychange',()=>{if(document.hidden)ht=Date.now();else if(ht&&Date.now()-ht>60000)lock()});
 async function make(p){S.code='';S.qr='';S.done='';S.re=p?.id||'';if(S.v!=='qr')history.pushState({},'');S.v='qr';draw();try{const c=await api.invite(p),h=await qrOf(base+'#i='+c);S.code=c;S.qr=h;draw()}catch(e){fail(e);history.back()}}
 addEventListener('popstate',()=>{if(dlg.open)dlg.close();api?.stopWatch();S.v=S.v==='qr'&&S.re?'one':'list';S.code='';draw()});
 async function act(a,v,el){const p=who(S.id);switch(a){
   case'login':{const c=$('#cd').value.trim();if(!c)return toast('合言葉を入れてください');el.disabled=true;try{await api.login(c)}catch(e){el.disabled=false;e.code==='permission-denied'?toast('合言葉がちがいます'):fail(e)}return}
+  case'pw':return openPw(el);case'newpw':return setPw(el);case'lock':return lock();case'forgot':S.forgot=true;return draw();
   case'back':return history.back();case'shut':return dlg.close();
   case'see':history.pushState({},'');S.v='one';S.id=v;return draw();
   case'inv':return make();case'again':return make(S.re?who(S.re):null);
